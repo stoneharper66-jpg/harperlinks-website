@@ -834,7 +834,7 @@
 
     <div class="packs reveal d3">
       <h3>Launch Packs</h3>
-      <p class="credits-lede">The first month is the heavy one — reading your site, setting up your brand voice, rebuilding the site and writing your first round of posts. A Launch Pack covers that work, and the credits it uses don't touch your monthly allowance.</p>
+      <p class="credits-lede">The first month is the heavy one — reading your site, setting up your brand voice, rebuilding the site and writing your first round of posts. A Launch Pack covers that work, and the credits it uses don't touch your monthly allowance. Add one when you sign up, or any time after, from your dashboard.</p>
       <div class="pack-grid">
         <div class="pack"><div class="pack-top"><b>Starter Launch</b><span>A$299</span></div>
           <p>Business profile and brand voice · website refresh up to 5 pages, security-scanned · 2-week plan with 14 posts written and scheduled · socials connected · handover video</p></div>
@@ -855,7 +855,7 @@
         <div class="topup"><b>5,000</b><span>A$59</span><i>Best for a video month</i></div>
         <div class="topup"><b>15,000</b><span>A$149</span><i>Best value</i></div>
       </div>
-      <p class="credits-foot">Business gets 10% off top-ups, Enterprise 20%. Top-up credits never expire while your plan is active.</p>
+      <p class="credits-foot">Business gets 10% off top-ups, Enterprise 20%. Top-up credits never expire while your plan is active. You buy them inside your dashboard, in a couple of taps, with your discount already applied.</p>
     </div>
 
     <div class="price-note reveal d3"><b>Getting set up:</b> the heavy first-month work is a one-off <a href="#pricing">Launch Pack</a>, included free on Enterprise. Your monthly credits stay for your own day-to-day work.</div>
@@ -906,7 +906,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" id="faq-q-launchpack" aria-expanded="false" aria-controls="faq-a-launchpack">What's a Launch Pack?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="faq-a" id="faq-a-launchpack" role="region" aria-labelledby="faq-q-launchpack" aria-hidden="true"><div class="faq-a-inner"><p>A one-off setup, done by us. The first month is the heavy one — reading your site, setting up your brand voice, rebuilding the site and writing your first round of posts. A Launch Pack covers that work, and the credits it uses don't touch your monthly allowance. It's included free on Enterprise.</p></div></div>
+        <div class="faq-a" id="faq-a-launchpack" role="region" aria-labelledby="faq-q-launchpack" aria-hidden="true"><div class="faq-a-inner"><p>A one-off setup, done by us. The first month is the heavy one — reading your site, setting up your brand voice, rebuilding the site and writing your first round of posts. A Launch Pack covers that work, and the credits it uses don't touch your monthly allowance. Add one when you sign up, or any time after, from your dashboard. It's included free on Enterprise.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" id="faq-q-who" aria-expanded="false" aria-controls="faq-a-who">Who builds HarperLinks?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
@@ -1020,8 +1020,12 @@
     // Deliberately EMPTY. "Talk to us" must open a conversation, not charge
     // A$999 on the spot — the no-link fallback below does exactly that.
     enterprise:   "",
-    // Starter has no payment link yet either, so it takes the same path
-    // rather than pointing at a button that goes nowhere.
+    // PASTE THE STARTER PAYMENT LINK HERE when it exists in Stripe. It is
+    // the only product still missing one: everything else a customer buys
+    // after signing up (top-ups, Launch Packs, add-ons) is now checked out
+    // from inside the dashboard, which prices it for their plan.
+    // Until it is filled in, the button takes them to the sign-up form with
+    // Starter already selected, which is a worse sale but not a dead end.
     starter:      "",
   };
   (function(){
