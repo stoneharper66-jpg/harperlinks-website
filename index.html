@@ -1020,29 +1020,61 @@
     // Deliberately EMPTY. "Talk to us" must open a conversation, not charge
     // A$999 on the spot — the no-link fallback below does exactly that.
     enterprise:   "",
-    // PASTE THE STARTER PAYMENT LINK HERE when it exists in Stripe. It is
-    // the only product still missing one: everything else a customer buys
-    // after signing up (top-ups, Launch Packs, add-ons) is now checked out
-    // from inside the dashboard, which prices it for their plan.
-    // Until it is filled in, the button takes them to the sign-up form with
-    // Starter already selected, which is a worse sale but not a dead end.
+    // Also empty, deliberately, and not waiting for a link any more: Starter
+    // checks out through the dashboard, which prices it from the one catalog
+    // the whole product reads. A pre-made Stripe link per plan is what had
+    // this site selling four plans while Stripe only had three, with the
+    // entry price unbuyable.
     starter:      "",
   };
+
+  // Plans with no Stripe link that should still be buyable. Everything else
+  // with no link opens a conversation instead.
+  var CHECKOUT_API = "https://harperlinks-dashboard-production.up.railway.app/api/public/checkout";
+  var BUYABLE_VIA_API = { starter: true };
+
   (function(){
     document.querySelectorAll('a.price-cta[data-plan]').forEach(function(a){
-      var url = (STRIPE_LINKS[a.dataset.plan] || "").trim();
+      var plan = a.dataset.plan;
+      var url = (STRIPE_LINKS[plan] || "").trim();
+
+      if(!url && BUYABLE_VIA_API[plan]){
+        a.addEventListener('click', function(e){
+          e.preventDefault();
+          if(a.dataset.busy) return;
+          a.dataset.busy = "1";
+          var was = a.textContent;
+          a.textContent = "Opening\u2026";
+          fetch(CHECKOUT_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ plan: plan })
+          }).then(function(r){ return r.json(); }).then(function(out){
+            if(out && out.url){ window.location.href = out.url; return; }
+            throw new Error((out && out.error) || "Couldn't open the checkout.");
+          }).catch(function(err){
+            a.dataset.busy = "";
+            a.textContent = was;
+            // Never a dead end: if checkout can't open, the sign-up form is
+            // right there with the plan already chosen.
+            var sel = document.getElementById('suPlan');
+            if(sel) sel.value = plan;
+            location.hash = "#launch";
+            if(window.HLBot) HLBot.ask("I tried to start the " + plan + " plan and it didn't open — can you help?");
+          });
+        });
+        return;
+      }
+
       if(!url){
-        // No Stripe link yet (Starter and Enterprise). The button keeps its
-        // href to #launch and additionally pre-selects the plan in the form
-        // and puts the cursor in it — clicking "Start with Starter" and then
-        // having to pick Starter again from a list was the old behaviour.
+        // Enterprise. The button keeps its href to #launch and pre-selects
+        // the plan in the form — clicking "Talk to us" and then having to
+        // pick Enterprise again from a list was the old behaviour.
         a.addEventListener('click', function(){
           var sel = document.getElementById('suPlan');
-          if(sel && [].some.call(sel.options, function(o){ return o.value === a.dataset.plan; })){
-            sel.value = a.dataset.plan;
+          if(sel && [].some.call(sel.options, function(o){ return o.value === plan; })){
+            sel.value = plan;
           }
-          // After the smooth scroll settles, not before, or the focus jump
-          // cancels it.
           setTimeout(function(){
             var name = document.getElementById('suName');
             if(name && !name.value) name.focus({preventScroll:true});
@@ -1050,6 +1082,7 @@
         });
         return;
       }
+
       a.setAttribute('href', url);
       a.setAttribute('target','_blank');
       a.setAttribute('rel','noopener');
