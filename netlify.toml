@@ -6,6 +6,11 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    # Nothing on this site loads from another origin: no external scripts,
+    # fonts or images, and the only outbound call is to the dashboard. The
+    # inline script and style blocks are why 'unsafe-inline' is still here —
+    # moving those into files would let it come out.
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://harperlinks-dashboard-production.up.railway.app; form-action 'self'; upgrade-insecure-requests"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
@@ -15,3 +20,17 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# One canonical URL per page. Both /privacy and /privacy.html answered 200
+# before this, which is two addresses for one document.
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true

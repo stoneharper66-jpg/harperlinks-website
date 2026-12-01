@@ -94,7 +94,7 @@
   .logo-word{font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:-0.01em}
   .logo-word b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:700}
   .nav-links-desk{display:flex;gap:32px;position:absolute;left:50%;transform:translateX(-50%)}
-  .nav-links-desk a{position:relative;font-size:14px;color:var(--muted);font-weight:500;padding:4px 2px;
+  .nav-links-desk a{position:relative;font-size:14px;color:var(--muted);font-weight:500;padding:9px 2px;display:inline-flex;align-items:center;min-height:32px;
     transition:color .25s,transform .25s var(--ease-out);animation:linkIn .6s var(--ease-out) both}
   .nav-links-desk a:nth-child(1){animation-delay:.15s}.nav-links-desk a:nth-child(2){animation-delay:.24s}
   .nav-links-desk a:nth-child(3){animation-delay:.33s}.nav-links-desk a:nth-child(4){animation-delay:.42s}
@@ -106,6 +106,9 @@
   nav.scrolled .nav-links-desk a:hover{color:var(--text)}
   .nav-links-desk a:hover::after{transform:scaleX(1)}
   .nav-right{display:flex;align-items:center;gap:10px}
+  /* The sign-in link is plain text beside a padded button, so it had
+     no height of its own and ended up a 17px-tall tap target. */
+  .js-signin{display:inline-flex;align-items:center;min-height:34px;padding:0 6px;font-size:14px}
   .nav-cta{padding:10px 20px;border-radius:12px;font-size:13.5px;font-weight:650;letter-spacing:-.01em;color:#fff;animation:linkIn .6s .5s var(--ease-out) both;
     background:linear-gradient(100deg,#0A84FF,#7B5CFF,#FF2D92,#7B5CFF,#0A84FF);background-size:260% 100%;background-position:0% 0;
     box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 16px -4px rgba(10,132,255,.45);
@@ -193,7 +196,7 @@
     transition:transform var(--t-mid) var(--ease-out),box-shadow .3s,border-color .3s}
   .pipe-node:hover{transform:translateY(-4px);border-color:rgba(10,109,216,.26);
     box-shadow:0 1px 2px rgba(14,17,22,.05),0 18px 40px -16px rgba(10,109,216,.3)}
-  .pipe-node .pnum{font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.09em;
+  .pipe-node .pnum{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.09em;
     background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .pipe-node .pico{width:38px;height:38px;border-radius:12px;background:var(--ink-soft);
     display:flex;align-items:center;justify-content:center}
@@ -327,7 +330,7 @@
   /* copy — brighter so it actually reads */
   .sidefeat h3{font-size:20px;font-weight:600;margin-bottom:10px;color:var(--text);letter-spacing:-.015em}
   .sidefeat p{color:var(--muted);font-weight:400;font-size:14.5px;line-height:1.65;max-width:38ch;margin:0}
-  .soon-tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;font-size:10.5px;font-weight:600;
+  .soon-tag{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;
     font-family:var(--head);color:#A8155A;background:rgba(216,27,114,.08);border:1px solid rgba(216,27,114,.25);
     vertical-align:2px}
   @media(prefers-reduced-motion:reduce){
@@ -366,7 +369,7 @@
     border:1.5px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1.5px rgba(10,109,216,.35),0 18px 50px rgba(10,109,216,.14),0 24px 60px rgba(0,0,0,.5)}
   .price-card.featured:hover{box-shadow:0 0 0 1.5px rgba(216,27,114,.45),0 24px 60px rgba(216,27,114,.16)}
   .price-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;
-    background:var(--grad);color:#fff;font-size:11.5px;font-weight:600;font-family:var(--head);
+    background:var(--grad);color:#fff;font-size:12px;font-weight:600;font-family:var(--head);
     padding:6px 16px;border-radius:99px;box-shadow:0 6px 20px rgba(10,109,216,.28)}
   .price-name{font-family:var(--head);font-weight:600;font-size:18px;color:var(--text)}
   .price-for{font-size:12.5px;color:var(--dmuted);margin-top:3px;min-height:2.4em}
@@ -393,7 +396,10 @@
   .price-note b{color:var(--accent);font-family:var(--head)}
   @media(max-width:900px){
     .price-grid{grid-template-columns:1fr;max-width:420px;gap:22px}
-    .price-card.featured{order:-1}
+    /* Pulling the featured card to the top is right with three plans and
+       wrong with four: it made the stack read A$499, A$99, A$249, A$999.
+       The badge and the border already mark it out. */
+    .price-grid:not(.four) .price-card.featured{order:-1}
   }
 
   /* ===== faq ===== */
@@ -465,7 +471,7 @@
   .hw-ptitle i:empty{display:none}
   .price-list li.is-soon{color:var(--dim,#7A8494)}
   .price-list li.is-soon svg{stroke:var(--dim,#7A8494);fill:none;stroke-width:2;stroke-linecap:round}
-  .soon-pill{margin-left:7px;font-size:10px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
+  .soon-pill{margin-left:7px;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;
     padding:2px 7px;border-radius:999px;background:rgba(10,109,216,.09);color:#0A6DD8;white-space:nowrap}
 
   /* ===== sign-up form ===== */
@@ -585,7 +591,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-right">
-      <a href="#" class="js-signin" style="display:none">Sign in</a>
+      <a href="https://harperlinks-dashboard-production.up.railway.app" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
       <a href="#launch" class="nav-cta">Get started</a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
@@ -600,7 +606,7 @@
   <a href="#how">How it works</a>
   <a href="#pricing">Pricing</a>
   <a href="#faq">FAQ</a>
-  <a href="#" class="js-signin" style="display:none">Sign in</a>
+  <a href="https://harperlinks-dashboard-production.up.railway.app" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
   <a href="#launch" class="menu-cta">Get started</a>
 </div>
 
@@ -860,24 +866,24 @@
     </div>
     <div class="faq reveal d1" id="faqList">
       <div class="faq-item open">
-        <button class="faq-q" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">What exactly does HarperLinks do?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false"><div class="faq-a-inner"><p>It gives your business an AI workforce in one dashboard: an AI team that learns your business from your website, writes and schedules your social content, captures and follows up leads in a CRM, books clash-checked appointments, and runs automations — with a daily report telling you what happened and what needs attention.</p></div></div>
+        <button class="faq-q" id="faq-q-what" aria-expanded="true" aria-controls="faq-a-what">What exactly does HarperLinks do?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a" id="faq-a-what" role="region" aria-labelledby="faq-q-what" aria-hidden="false"><div class="faq-a-inner"><p>It gives your business an AI workforce in one dashboard: an AI team that learns your business from your website, writes and schedules your social content, captures and follows up leads in a CRM, books clash-checked appointments, and runs automations — with a daily report telling you what happened and what needs attention.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">Does it really post to Instagram and TikTok by itself?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true"><div class="faq-a-inner"><p>Yes, once your accounts are linked during setup — the scheduler fires posts exactly on time. Until a platform is connected, posts run in preview mode: they're written and scheduled for real, but not sent. The dashboard always shows which is which. We'll never tell you something was posted when it wasn't.</p></div></div>
+        <button class="faq-q" id="faq-q-posting" aria-expanded="false" aria-controls="faq-a-posting">Does it really post to Instagram and TikTok by itself?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a" id="faq-a-posting" role="region" aria-labelledby="faq-q-posting" aria-hidden="true"><div class="faq-a-inner"><p>Yes, once your accounts are linked during setup — the scheduler fires posts exactly on time. Until a platform is connected, posts run in preview mode: they're written and scheduled for real, but not sent. The dashboard always shows which is which. We'll never tell you something was posted when it wasn't.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">How much control do I keep over the AI?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true"><div class="faq-a-inner"><p>Total control. Every AI employee has three modes — Assisted (drafts and asks you), Supervised (handles routine work, escalates big calls) and Autonomous (runs only the workflows you've approved). Sensitive actions always need your sign-off, and everything is logged.</p></div></div>
+        <button class="faq-q" id="faq-q-control" aria-expanded="false" aria-controls="faq-a-control">How much control do I keep over the AI?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a" id="faq-a-control" role="region" aria-labelledby="faq-q-control" aria-hidden="true"><div class="faq-a-inner"><p>Total control. Every AI employee has three modes — Assisted (drafts and asks you), Supervised (handles routine work, escalates big calls) and Autonomous (runs only the workflows you've approved). Sensitive actions always need your sign-off, and everything is logged.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">Do I need any marketing or tech skills?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><div class="faq-a-inner"><p>No. You paste your website address and chat in plain English — "write me posts about our spring special", "book Jane in for Tuesday 2pm". The AI handles the strategy, writing and timing.</p></div></div>
+        <button class="faq-q" id="faq-q-skills" aria-expanded="false" aria-controls="faq-a-skills">Do I need any marketing or tech skills?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a" id="faq-a-skills" role="region" aria-labelledby="faq-q-skills" aria-hidden="true"><div class="faq-a-inner"><p>No. You paste your website address and chat in plain English — "write me posts about our spring special", "book Jane in for Tuesday 2pm". The AI handles the strategy, writing and timing.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">What's working today, and what's still coming?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true"><div class="faq-a-inner"><p><b>Working now:</b> learning your business from your website, writing and scheduling social content, branded images and videos, your CRM and lead capture, clash-checked appointment booking, automation workflows, a built-and-published website, and your daily AI report.</p><p><b>In development:</b> the AI phone receptionist, SMS, email sending and social DMs. We mark these clearly everywhere rather than quietly implying they're live — if a feature isn't connected, your dashboard says so.</p></div></div>
+        <button class="faq-q" id="faq-q-roadmap" aria-expanded="false" aria-controls="faq-a-roadmap">What's working today, and what's still coming?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a" id="faq-a-roadmap" role="region" aria-labelledby="faq-q-roadmap" aria-hidden="true"><div class="faq-a-inner"><p><b>Working now:</b> learning your business from your website, writing and scheduling social content, branded images and videos, your CRM and lead capture, clash-checked appointment booking, automation workflows, a built-and-published website, and your daily AI report.</p><p><b>In development:</b> the AI phone receptionist, SMS, your AI sending email on your behalf, and social DMs. We mark these clearly everywhere rather than quietly implying they're live — if a feature isn't connected, your dashboard says so.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" id="faq-q-credits" aria-expanded="false" aria-controls="faq-a-credits">What are credits?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
@@ -896,8 +902,8 @@
         <div class="faq-a" id="faq-a-launchpack" role="region" aria-labelledby="faq-q-launchpack" aria-hidden="true"><div class="faq-a-inner"><p>A one-off setup, done by us. The first month is the heavy one — reading your site, setting up your brand voice, rebuilding the site and writing your first round of posts. A Launch Pack covers that work, and the credits it uses don't touch your monthly allowance. It's included free on Enterprise.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">Who builds HarperLinks?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
-        <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true"><div class="faq-a-inner"><p>HarperLinks is a father-and-son build from Perth, Western Australia. We build it, we use it ourselves, and we answer our own support messages.</p></div></div>
+        <button class="faq-q" id="faq-q-who" aria-expanded="false" aria-controls="faq-a-who">Who builds HarperLinks?<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="faq-a" id="faq-a-who" role="region" aria-labelledby="faq-q-who" aria-hidden="true"><div class="faq-a-inner"><p>HarperLinks is a father-and-son build from Perth, Western Australia. We build it, we use it ourselves, and we answer our own support messages.</p></div></div>
       </div>
     </div>
   </div>
@@ -923,6 +929,7 @@
       <div class="su-row">
         <select id="suPlan" aria-label="Which plan interests you">
           <option value="not sure">Not sure yet — talk me through it</option>
+          <option value="starter">Starter · A$99/mo</option>
           <option value="professional">Professional · A$249/mo</option>
           <option value="business">Business · A$499/mo</option>
           <option value="enterprise">Enterprise · A$999/mo</option>
@@ -967,9 +974,9 @@
       <h4>Company</h4>
       <a href="#faq">FAQ</a>
       <a href="#launch">Get started</a>
-      <a href="#" class="js-signin" style="display:none">Sign in</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="https://harperlinks-dashboard-production.up.railway.app" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
     </div>
   </div>
   <div class="foot-bottom">© 2026 HarperLinks. All rights reserved.</div>
@@ -1014,12 +1021,21 @@
     document.querySelectorAll('a.price-cta[data-plan]').forEach(function(a){
       var url = (STRIPE_LINKS[a.dataset.plan] || "").trim();
       if(!url){
-        // no Stripe link yet — the button opens the assistant with the plan
-        // already typed in, so clicking it still goes somewhere useful
-        var names = {starter:"Starter (A$99/mo)", professional:"Professional (A$249/mo)", business:"Business (A$499/mo)", enterprise:"Enterprise (A$999/mo)"};
-        a.addEventListener('click', function(e){
-          e.preventDefault();
-          if(window.HLBot) HLBot.ask("I'm interested in the "+(names[a.dataset.plan]||a.dataset.plan)+" plan — what happens next?");
+        // No Stripe link yet (Starter and Enterprise). The button keeps its
+        // href to #launch and additionally pre-selects the plan in the form
+        // and puts the cursor in it — clicking "Start with Starter" and then
+        // having to pick Starter again from a list was the old behaviour.
+        a.addEventListener('click', function(){
+          var sel = document.getElementById('suPlan');
+          if(sel && [].some.call(sel.options, function(o){ return o.value === a.dataset.plan; })){
+            sel.value = a.dataset.plan;
+          }
+          // After the smooth scroll settles, not before, or the focus jump
+          // cancels it.
+          setTimeout(function(){
+            var name = document.getElementById('suName');
+            if(name && !name.value) name.focus({preventScroll:true});
+          }, 600);
         });
         return;
       }
@@ -1143,7 +1159,11 @@
     SOCIALS.forEach(function(s){
       var live=!!(s.url && s.url.trim());
       if(live) anyLive=true;
-      var a=document.createElement('a');
+      // A not-yet-live account is not a link. It used to render as
+      // <a href="#" aria-disabled>, which screen readers still announce as
+      // a link and keyboards still tab into, for somewhere that does not
+      // exist. A span says what it is.
+      var a=document.createElement(live? 'a' : 'span');
       a.className='soc';
       a.setAttribute('data-id',s.id);
       a.innerHTML=s.icon+'<span>'+(live? s.name : s.name+' · soon')+'</span>';
@@ -1154,10 +1174,9 @@
         a.setAttribute('aria-label',s.name);
         a.title=s.name;
       }else{
-        a.href='#'; a.setAttribute('aria-disabled','true');
-        a.setAttribute('aria-label',s.name+' — coming soon');
+        a.setAttribute('role','img');
+        a.setAttribute('aria-label',s.name+' — account coming soon');
         a.title=s.name+' — account coming soon';
-        a.addEventListener('click',function(e){ e.preventDefault(); });
       }
       socWrap.appendChild(a);
     });
@@ -1304,7 +1323,7 @@
     background:linear-gradient(100deg,color-mix(in srgb,var(--hwa,#3E7BEA) 12%,#fff),rgba(216,27,114,.05));
     border-bottom:2px solid color-mix(in srgb,var(--hwa,#3E7BEA) 35%,rgba(14,17,22,.08));
     font-weight:700;font-size:14.5px;color:var(--text)}
-  .hw-head button{background:none;border:none;color:var(--dim);font-size:19px;cursor:pointer;line-height:1}
+  .hw-head button{background:none;border:none;color:var(--dim);font-size:19px;cursor:pointer;line-height:1;min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center}
   .hw-head button:hover{color:var(--text)}
   .hw-msgs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     padding:14px;display:flex;flex-direction:column;gap:9px}
@@ -1336,7 +1355,7 @@
   @keyframes hwSpin{to{transform:rotate(360deg)}}
   .hw-owner{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#17A673;background:rgba(23,166,115,.1);
     border:1px solid rgba(23,166,115,.3);padding:3px 9px;border-radius:99px;margin-left:8px;vertical-align:1px}
-  #hwSound{background:none;border:none;cursor:pointer;font-size:14px;padding:6px 8px;margin-right:4px;
+  #hwSound{background:none;border:none;cursor:pointer;font-size:14px;padding:6px 8px;margin-right:4px;min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;
     opacity:.7;transition:opacity .2s;border-radius:6px}
   #hwSound:hover{opacity:1;background:rgba(0,0,0,.05)}
   #hwSound.muted{opacity:.4}
@@ -1351,7 +1370,7 @@
     .hw-form input{font-size:16px;padding:12px}
     .hw-head{padding:10px 12px;font-size:13.5px}
     .hw-m{max-width:90%;padding:8px 12px;font-size:13px}
-    #hwSound{padding:5px 6px;font-size:13px;margin-right:2px}
+    #hwSound{padding:5px 6px;font-size:13px;margin-right:2px;min-width:34px;min-height:34px}
   }
   @media(max-width:380px){
     .hw-fab{width:48px;height:58px}
@@ -1521,14 +1540,24 @@
     get_website_html:"Reading your website", build_website:"Building your website",
     edit_website:"Editing your website"
   };
-  fetch(AGENT_URL+'/api/auth/me',{credentials:'include'}).then(function(r){
-    if(r.ok){owner=true;
-      var head=document.querySelector('.hw-head');
-      if(head)head.firstChild.textContent='Ask HarperLinks ';
-      var tag=document.createElement('span');tag.className='hw-owner';tag.textContent='OWNER';
-      head.insertBefore(tag,head.querySelector('#hwClose'));
-    }
-  }).catch(function(){});
+  /* Owner check. It only decides whether the chat header wears an OWNER
+     badge, so it waits until the chat is actually opened rather than firing
+     a credentialed cross-origin request on every pageview from every
+     visitor — most of whom never open the chat, and all of whom were
+     collecting a 401 for it. */
+  var ownerChecked=false;
+  function checkOwner(){
+    if(ownerChecked) return; ownerChecked=true;
+    fetch(AGENT_URL+'/api/auth/me',{credentials:'include'}).then(function(r){
+      if(r.ok){owner=true;
+        var head=document.querySelector('.hw-head');
+        if(!head) return;
+        if(head.firstChild) head.firstChild.textContent='Ask HarperLinks ';
+        var tag=document.createElement('span');tag.className='hw-owner';tag.textContent='OWNER';
+        head.insertBefore(tag,head.querySelector('#hwClose'));
+      }
+    }).catch(function(){});
+  }
 
   function sseStream(path, body, onEvent){
     return fetch(AGENT_URL+path,{method:'POST',credentials:'include',
@@ -1813,6 +1842,7 @@
       currentPersona='general';
       themePanel(currentPersona);
       panel.classList.add('open');fab.classList.add('active');
+      checkOwner();
       greetIfNew(currentPersona);
       setTimeout(function(){input.focus();},180);
     }else{
@@ -1824,6 +1854,7 @@
     placePanel(clamp(fab.offsetLeft,fab.offsetTop));
     themePanel(id);
     if(!panel.classList.contains('open')){panel.classList.add('open');fab.classList.add('active');}
+    checkOwner();
     greetIfNew(id);
     setTimeout(function(){input.focus();},180);
   }

@@ -6,3 +6,5 @@ Disallow: /app
 # have no business showing up in search results for the business.
 Disallow: /ghl
 Disallow: /tools
+
+Sitemap: https://harperlinks.com/sitemap.xml
