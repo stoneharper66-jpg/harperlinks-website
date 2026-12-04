@@ -165,7 +165,8 @@
     50%{filter:drop-shadow(0 0 36px color-mix(in srgb, var(--accent) 75%, transparent)) drop-shadow(0 0 70px color-mix(in srgb, var(--accent) 27%, transparent))}}
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:15ch;margin:0 auto;color:var(--text)}
-  .hero h1 .gr{background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  .hero h1 .gr{white-space:nowrap;
+    background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -181,6 +182,8 @@
   .hero-cta:hover::after{left:120%}
   .hero-cta:active{transform:translateY(0) scale(.985)}
   .hero-cta svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .hero-link{display:inline-flex;align-items:center;padding:16px 10px;font-family:var(--head);font-weight:600;font-size:15px;color:var(--muted);transition:color .2s}
+  .hero-link:hover{color:var(--text)}
   .hero-cta2{display:inline-flex;align-items:center;gap:9px;padding:16px 28px;border-radius:14px;font-family:var(--head);font-weight:650;font-size:16px;letter-spacing:-.01em;
     color:var(--text);background:#FFFFFF;border:1px solid var(--border);
     box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(14,17,22,.05);
@@ -564,7 +567,7 @@
     /* fixed nav measures 90px tall on phones, so 120px of hero top padding is dead white space */
     .hero{padding-top:calc(112px + env(safe-area-inset-top));padding-bottom:76px}
     .hero-ctas{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
-    .hero-cta,.hero-cta2{justify-content:center}
+    .hero-cta,.hero-cta2,.hero-link{justify-content:center}
     .foot-inner{grid-template-columns:1fr}
   }
   @media(min-width:1500px){.wrap{max-width:1240px;padding:0 40px}}
@@ -632,15 +635,15 @@
   <div class="hero-glow2"></div>
   <div class="wrap">
     <span class="hero-logo-wrap"><svg class="hero-mark reveal" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="hmg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2E7CF6"/><stop offset="100%" stop-color="#7C5CFF"/></linearGradient></defs><path d="M15 21l6-6" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>
-    <h1 class="reveal d1">Six AI Specialists<br><span class="gr">Who Know Your Business Inside Out.</span></h1>
-    <p class="sub reveal d2">Trained on your website, services and voice, they deliver content, follow-ups, bookings and support at the highest professional standard, around the clock.</p>
+    <h1 class="reveal d1">Six AI specialists who know your business <span class="gr">inside out.</span></h1>
+    <p class="sub reveal d2">Trained on your website and your voice. Content, follow-ups, bookings and support — around the clock.</p>
     <div class="hero-ctas reveal d3">
       <a class="hero-cta" href="#launch">Get started
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="hero-cta2" href="#how">See how it works</a>
+      <a class="hero-link" href="#how">See how it works →</a>
     </div>
-    <p class="trial-line reveal d3"><span class="trial-pip">7 days free</span>Try the whole thing for a week. Cancel before it ends and you won't be charged.</p>
+    <p class="trial-line reveal d3">Free for 7 days · cancel anytime</p>
 
     <div class="pipeline reveal d4" aria-label="What happens after you sign up">
       <div class="pipe-node">
