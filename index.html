@@ -149,11 +149,8 @@
   .hero-glow2{position:absolute;top:-160px;right:12%;width:620px;height:620px;border-radius:50%;pointer-events:none;
     background:radial-gradient(circle,color-mix(in srgb, var(--accent) 6%, transparent),transparent 62%)}
   .hero .wrap{position:relative}
-  .hero-lockup,.cta-lockup{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--text);margin:0 auto 26px}
-  .hero-lockup svg,.cta-lockup svg{width:clamp(44px,5.5vw,58px);height:auto;display:block}
-  .hero-lockup b,.cta-lockup b{font-family:var(--head);font-weight:500;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em}
-  .hero-lockup i,.cta-lockup i{font-style:normal;font-weight:800}
-  .cta-lockup{margin-bottom:18px}
+  .hero-mark{display:block;width:clamp(56px,7vw,76px);height:auto;margin:0 auto 26px;
+    filter:drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 25%, transparent))}
   .hero-logo{position:relative;width:clamp(190px,27vw,280px);height:auto;margin:-10px auto 6px;display:block;
     animation:logoFloat 7s ease-in-out infinite;
     filter:drop-shadow(0 10px 30px color-mix(in srgb, var(--accent) 22%, transparent)) drop-shadow(0 4px 20px color-mix(in srgb, var(--accent) 8.4%, transparent))}
@@ -275,7 +272,7 @@
 
   /* ===== sections ===== */
   section{position:relative;z-index:2;padding:clamp(76px,10vw,112px) 0}
-  .pill{display:inline-flex;align-items:center;padding:7px 17px;border:1px solid color-mix(in srgb, var(--accent) 28.000000000000004%, transparent);border-radius:11px;background:color-mix(in srgb, var(--accent) 5%, transparent);
+  .pill{display:inline-flex;align-items:center;padding:0;border:none;background:none;letter-spacing:.12em;text-transform:uppercase;
     font-size:13.5px;color:var(--accent);background:color-mix(in srgb, var(--accent) 7.000000000000001%, transparent);font-family:var(--head);font-weight:600}
   .sec-head{text-align:center;max-width:680px;margin:0 auto 54px}
   .sec-head .pill{margin-bottom:22px}
@@ -634,7 +631,7 @@
   <div class="hero-glow1"></div>
   <div class="hero-glow2"></div>
   <div class="wrap">
-    <span class="hero-logo-wrap"><span class="hero-lockup reveal" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" focusable="false"><path d="M15 21l6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><b>Harper<i>Links</i></b></span></span>
+    <span class="hero-logo-wrap"><svg class="hero-mark reveal" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="hmg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2E7CF6"/><stop offset="100%" stop-color="#7C5CFF"/></linearGradient></defs><path d="M15 21l6-6" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>
     <h1 class="reveal d1">Six AI Specialists<br><span class="gr">Who Know Your Business Inside Out.</span></h1>
     <p class="sub reveal d2">Trained on your website, services and voice, they deliver content, follow-ups, bookings and support at the highest professional standard, around the clock.</p>
     <div class="hero-ctas reveal d3">
@@ -933,7 +930,7 @@
 <section class="cta" id="launch">
   <div class="cta-glow"></div>
   <div class="wrap">
-    <span class="cta-lockup reveal" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" focusable="false"><path d="M15 21l6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><b>Harper<i>Links</i></b></span>
+    
     <h2 class="reveal d1">Stop doing the busywork.<br><span class="gr">Hire your AI team.</span></h2>
     <p class="reveal d2">HarperLinks writes, schedules, follows up and books — while you do the work only you can do.</p>
     <form class="signup-card reveal d3" id="signupForm" novalidate>
@@ -978,7 +975,6 @@
           <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
         </svg>
-        <span class="logo-word">Harper<b>Links</b></span>
       </a>
       <p>Your business. Your AI workforce. One platform. A father &amp; son build from Perth, WA.</p>
       <div class="socials" id="socials" aria-label="HarperLinks on social media"></div>
