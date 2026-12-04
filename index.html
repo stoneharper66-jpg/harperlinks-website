@@ -33,15 +33,15 @@
        scheme, so every section that referenced them flips in one place.
        --dark is the page canvas, --dtext body copy on it, and so on. */
     --dark:#FFFFFF; --dark2:#F7F9FC; --dtext:#0E1116; --dmuted:#55606E;
-    --accent:#16181D; --accent2:#16181D; --on-accent:#FFFFFF;
+    --accent:#0A6DD8; --accent2:#4458D8; --on-accent:#FFFFFF;
     --border:rgba(14,17,22,0.10); --dborder:rgba(14,17,22,0.10);
     --card:#F7F9FC; --dcard:#FFFFFF;
     --ink-soft:#F2F5F9; --ink-line:rgba(14,17,22,.08);
     --head:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
     --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
     --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1); --t-fast:.16s; --t-mid:.32s;
-    --accent-border:rgba(22,24,29,.30); --accent-tint:rgba(22,24,29,.06);
-    --grad:linear-gradient(135deg,#2B2F37 0%,#121418 100%);
+    --accent-border:rgba(10,109,216,.32); --accent-tint:rgba(10,109,216,.08);
+    --grad:linear-gradient(135deg,#0A6DD8 0%,#4458D8 100%);
   }
   *{box-sizing:border-box}
   /* canvas = footer end colour so iOS overscroll / short viewports below the footer never flash white.
@@ -168,7 +168,7 @@
     50%{filter:drop-shadow(0 0 36px color-mix(in srgb, var(--accent) 75%, transparent)) drop-shadow(0 0 70px color-mix(in srgb, var(--accent) 27%, transparent))}}
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:15ch;margin:0 auto;color:var(--text)}
-  .hero h1 .gr{background:linear-gradient(100deg,var(--text) 0%,var(--muted) 115%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  .hero h1 .gr{background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -276,7 +276,7 @@
   /* ===== sections ===== */
   section{position:relative;z-index:2;padding:clamp(76px,10vw,112px) 0}
   .pill{display:inline-flex;align-items:center;padding:7px 17px;border:1px solid color-mix(in srgb, var(--accent) 28.000000000000004%, transparent);border-radius:11px;background:color-mix(in srgb, var(--accent) 5%, transparent);
-    font-size:13.5px;color:var(--text);background:color-mix(in srgb, var(--accent) 7.000000000000001%, transparent);font-family:var(--head);font-weight:600}
+    font-size:13.5px;color:var(--accent);background:color-mix(in srgb, var(--accent) 7.000000000000001%, transparent);font-family:var(--head);font-weight:600}
   .sec-head{text-align:center;max-width:680px;margin:0 auto 54px}
   .sec-head .pill{margin-bottom:22px}
   .sec-head h2{font-size:clamp(30px,4.8vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1.06;margin-bottom:16px;color:var(--text)}
@@ -343,7 +343,7 @@
   .sidefeat h3{font-size:20px;font-weight:600;margin-bottom:10px;color:var(--text);letter-spacing:-.015em}
   .sidefeat p{color:var(--muted);font-weight:400;font-size:14.5px;line-height:1.65;max-width:38ch;margin:0}
   .soon-tag{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;
-    font-family:var(--head);color:var(--muted);background:color-mix(in srgb, var(--accent) 8%, transparent);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    font-family:var(--head);color:var(--accent2);background:color-mix(in srgb, var(--accent) 8%, transparent);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
     vertical-align:2px}
   @media(prefers-reduced-motion:reduce){
     .sidefeat{filter:none!important;transition:opacity .3s}
@@ -387,7 +387,7 @@
   .price-for{font-size:12.5px;color:var(--dmuted);margin-top:3px;min-height:2.4em}
   .price-amt{display:flex;align-items:baseline;gap:6px;margin:16px 0 2px}
   .price-amt b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-0.03em;line-height:1;color:var(--text)}
-  .price-card.featured .price-amt b{background:linear-gradient(100deg,var(--text) 0%,var(--muted) 115%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .price-card.featured .price-amt b{background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .price-amt span{color:var(--dmuted);font-size:14px}
   .price-sub{color:var(--dmuted);font-size:12.5px;margin-bottom:20px}
   .price-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
@@ -440,7 +440,7 @@
   .cta .wrap{position:relative}
   .cta-logo{display:none}
   .cta h2{font-size:clamp(32px,5.2vw,58px);font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
-  .cta h2 .gr{background:linear-gradient(100deg,var(--text) 0%,var(--muted) 115%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .cta h2 .gr{background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .cta p{color:var(--muted);font-size:clamp(16px,2.1vw,20px);max-width:580px;margin:0 auto 36px;line-height:1.6}
 
   /* footer carries the CTA's glow down and fades it out — no flat black slab */
@@ -1798,7 +1798,7 @@
     hurtT=setTimeout(function(){botEl.classList.remove('hurt');},ms||500);
   }
   var dustLayer=null;
-  var DUST_INKS=["#9AA3AF","#C6CCD4","#3A3F47","#16181D"];
+  var DUST_INKS=["#4D7CF0","#8FB2F8","#5FE9F7","#4458D8"];
   function dust(cx,cy,dvx,dvy,n,spread){
     if(isMobile)n=Math.ceil(n*.5);
     if(!dustLayer){dustLayer=document.createElement('div');
