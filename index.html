@@ -34,7 +34,7 @@
        scheme, so every section that referenced them flips in one place.
        --dark is the page canvas, --dtext body copy on it, and so on. */
     --dark:#FFFFFF; --dark2:#F7F9FC; --dtext:#0E1116; --dmuted:#55606E;
-    --accent:#0A6DD8; --accent2:#7C5CFF; --on-accent:#FFFFFF;
+    --accent:#0A6DD8; --accent2:#CC1A6B; --on-accent:#FFFFFF;
     --r-xs:4px; --r-sm:10px; --r-md:13px; --r-lg:17px; --r-xl:21px; --r-pill:999px;
     --t-1:.15s; --t-2:.22s; --t-3:.32s; --t-4:.5s;
     --border:rgba(14,17,22,0.10); --dborder:rgba(14,17,22,0.10);
@@ -44,7 +44,7 @@
     --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
     --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1); --t-fast:.16s; --t-mid:.32s;
     --accent-border:rgba(10,109,216,.32); --accent-tint:rgba(10,109,216,.08);
-    --grad:linear-gradient(120deg,#2E7CF6 0%,#7C5CFF 100%);
+    --grad:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);
   }
   *{box-sizing:border-box}
   /* canvas = footer end colour so iOS overscroll / short viewports below the footer never flash white.
@@ -100,7 +100,7 @@
   nav.scrolled{padding:calc(10px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 10px calc(18px + env(safe-area-inset-left))}
   .logo-slot{display:flex;align-items:center;gap:9px;flex-shrink:0;transition:transform var(--t-3) cubic-bezier(.34,1.56,.64,1)}
   .logo-slot:hover{transform:scale(1.04)}
-  .logo-mark{width:34px;height:34px;display:block;color:var(--text)}
+  .logo-mark{width:34px;height:34px;display:block;color:var(--text);filter:drop-shadow(0 0 10px rgba(10,132,255,.35)) drop-shadow(0 0 16px rgba(255,45,146,.25))}
   .logo-word{font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:-0.01em}
   .logo-word b{color:var(--text);font-weight:800}
   .nav-links-desk{display:flex;gap:32px;position:absolute;left:50%;transform:translateX(-50%)}
@@ -152,8 +152,17 @@
   .hero-glow2{position:absolute;top:-160px;right:12%;width:620px;height:620px;border-radius:50%;pointer-events:none;
     background:radial-gradient(circle,color-mix(in srgb, var(--accent) 6%, transparent),transparent 62%)}
   .hero .wrap{position:relative}
-  .hero-mark{display:block;width:clamp(56px,7vw,76px);height:auto;margin:0 auto 26px;
-    filter:drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 25%, transparent))}
+  /* The hero lockup: gradient mark over the wordmark. This used to be a PNG
+     (assets/logo-alpha.png) that got deleted in a clean-up, which is how four
+     pages ended up pointing at a missing file. Drawn inline instead — it stays
+     sharp at any size, follows the theme, and there is no asset to lose. */
+  .hero-lockup{display:block;margin:0 auto 30px;text-align:center}
+  .hero-lockup-mark{display:block;width:clamp(64px,8.5vw,92px);height:auto;margin:0 auto 14px;
+    animation:logoFloat 7s ease-in-out infinite;
+    filter:drop-shadow(0 0 20px rgba(10,132,255,.40)) drop-shadow(0 0 44px rgba(255,45,146,.25))}
+  .hero-lockup-word{display:block;font-family:var(--head);font-weight:800;
+    font-size:clamp(26px,3.4vw,38px);letter-spacing:-0.022em;color:var(--text);line-height:1}
+  .hero-lockup-word b{font-weight:800;color:var(--accent)}
   .hero-logo{position:relative;width:clamp(190px,27vw,280px);height:auto;margin:-10px auto 6px;display:block;
     animation:logoFloat 7s ease-in-out infinite;
     filter:drop-shadow(0 10px 30px color-mix(in srgb, var(--accent) 22%, transparent)) drop-shadow(0 4px 20px color-mix(in srgb, var(--accent) 8.4%, transparent))}
@@ -169,7 +178,7 @@
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:15ch;margin:0 auto;color:var(--text)}
   .hero h1 .gr{white-space:nowrap;
-    background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    background:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -390,7 +399,7 @@
   .price-for{font-size:12.5px;color:var(--dmuted);margin-top:3px;min-height:2.4em}
   .price-amt{display:flex;align-items:baseline;gap:6px;margin:16px 0 2px}
   .price-amt b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-0.03em;line-height:1;color:var(--text)}
-  .price-card.featured .price-amt b{background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .price-card.featured .price-amt b{background:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .price-amt span{color:var(--dmuted);font-size:14px}
   .price-sub{color:var(--dmuted);font-size:12.5px;margin-bottom:20px}
   .price-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
@@ -443,7 +452,7 @@
   .cta .wrap{position:relative}
   .cta-logo{display:none}
   .cta h2{font-size:clamp(32px,5.2vw,58px);font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
-  .cta h2 .gr{background:linear-gradient(100deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .cta h2 .gr{background:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .cta p{color:var(--muted);font-size:clamp(16px,2.1vw,20px);max-width:580px;margin:0 auto 36px;line-height:1.6}
 
   /* footer carries the CTA's glow down and fades it out — no flat black slab */
@@ -667,7 +676,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="gradStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="currentColor"/><stop offset="100%" stop-color="currentColor"/>
+      <stop offset="0%" stop-color="#0A84FF"/><stop offset="100%" stop-color="#FF2D92"/>
     </linearGradient>
   </defs>
 </svg>
@@ -677,9 +686,9 @@
     <span class="nav-glass" aria-hidden="true"></span>
     <a href="#top" class="logo-slot" aria-label="HarperLinks home">
       <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-        <path d="M15 21l6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M15 21l6-6" stroke="url(#gradStroke)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="#0A84FF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="#FF2D92" stroke-width="2.6" stroke-linecap="round" fill="none"/>
       </svg>
       <span class="logo-word" style="color:var(--text)">Harper<b>Links</b></span>
     </a>
@@ -714,6 +723,16 @@
   <div class="hero-glow1"></div>
   <div class="hero-glow2"></div>
   <div class="wrap">
+    <span class="hero-logo-wrap">
+      <span class="hero-lockup">
+        <svg class="hero-lockup-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
+          <path d="M15 21l6-6" stroke="url(#gradStroke)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="#0A84FF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="#FF2D92" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="hero-lockup-word">Harper<b>Links</b></span>
+      </span>
+    </span>
         <h1 class="reveal d1">Your business, <span class="gr">on autopilot.</span></h1>
     <p class="sub reveal d2">Six AI specialists handle your content, leads, bookings and support — trained on your business, working around the clock.</p>
     <div class="hero-ctas reveal d3">
@@ -1053,9 +1072,9 @@
     <div class="foot-brand">
       <a href="#top" class="logo-slot" aria-label="HarperLinks home">
         <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-          <path d="M15 21l6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M15 21l6-6" stroke="url(#gradStroke)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="#0A84FF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="#FF2D92" stroke-width="2.6" stroke-linecap="round" fill="none"/>
         </svg>
       </a>
       <p>Your business. Your AI workforce. One platform. A father &amp; son build from Perth, WA.</p>
