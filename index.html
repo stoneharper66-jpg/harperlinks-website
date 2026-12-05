@@ -1389,13 +1389,35 @@
     document.querySelectorAll('.reveal, .sidefeat').forEach(function(el){io.observe(el);});
     // Belt to that braces: if anything above this has left content hidden
     // three seconds after load, show it rather than sell nothing.
-    window.setTimeout(function(){
-      var stuck = [].filter.call(document.querySelectorAll('.reveal'), function(el){
+    var SWEEP = '.reveal, .sidefeat';
+    function sweep(){
+      var stuck = [].filter.call(document.querySelectorAll(SWEEP), function(el){
+        if (el.classList.contains('in')) return false;
         var r = el.getBoundingClientRect();
-        return !el.classList.contains('in') && r.top < window.innerHeight && r.bottom > 0;
+        return r.top < window.innerHeight + 80 && r.bottom > -80;
       });
-      if(stuck.length) stuck.forEach(function(el){ el.classList.add('in'); });
-    }, 3000);
+      stuck.forEach(function(el){ el.classList.add('in'); });
+      if (!document.querySelector(SWEEP + ':not(.in)')) {
+        window.removeEventListener('scroll', onSweep);
+        window.removeEventListener('resize', onSweep);
+      }
+    }
+    function onSweep(){ sweep(); }
+    window.addEventListener('scroll', onSweep, { passive: true });
+    window.addEventListener('resize', onSweep, { passive: true });
+    window.setTimeout(function(){
+      document.querySelectorAll(SWEEP + ':not(.in)').forEach(function(el){ el.classList.add('in'); });
+      window.removeEventListener('scroll', onSweep);
+      window.removeEventListener('resize', onSweep);
+    }, 2500);
+    var sweepTicks = 0;
+    var sweepTimer = window.setInterval(function(){
+      sweep();
+      if (++sweepTicks > 20 || !document.querySelector(SWEEP + ':not(.in)')) {
+        window.clearInterval(sweepTimer);
+      }
+    }, 250);
+    sweep();
   }
 
   var faqList=document.getElementById('faqList');
