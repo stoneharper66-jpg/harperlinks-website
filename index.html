@@ -8,7 +8,8 @@
            script puts it back. Without this the site is blank to anybody
            whose JavaScript did not run — which on a page that takes money
            is the worst possible failure, and a silent one. -->
-      <style>.reveal,.sidefeat{opacity:1!important;transform:none!important}</style>
+      <style>.reveal,.sidefeat{opacity:1!important;transform:none!important}
+</style>
     </noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="HarperLinks automates your business — AI employees that learn your website, write your content, run your calendar, capture leads and book appointments." />
@@ -578,7 +579,81 @@
     .faq-a{transition:none}
     .hero-logo{animation:none}
   }
-</style>
+
+  /* ===== design pass v2 ===== */
+  /* logo lockup: wordmark first, the mark raised after it — the new brand */
+  .logo-slot{flex-direction:row-reverse;gap:3px}
+  .logo-slot .logo-mark{width:15px;height:15px;align-self:flex-start;margin-top:1px;color:var(--text)}
+  /* nav: settles in on load, tightens on scroll */
+  #nav{transition:padding .4s var(--ease),box-shadow .4s var(--ease);animation:navDrop .6s var(--ease-out) both}
+  @keyframes navDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  nav.scrolled{box-shadow:0 12px 32px -18px rgba(14,17,22,.28)}
+  /* buttons: full round, light under the cursor */
+  .hero-cta,.nav-cta,.menu-cta,.su-btn,.price-cta,.hero-cta2{border-radius:999px}
+  .hero-cta,.nav-cta,.su-btn,.price-cta{transition:transform .22s var(--ease-out),box-shadow .25s,filter .2s}
+  .hero-cta:hover,.nav-cta:hover,.su-btn:hover,.price-cta:hover{transform:translateY(-1.5px);box-shadow:0 10px 26px -8px color-mix(in srgb, var(--accent) 55%, transparent);filter:brightness(1.04)}
+  .hero-cta:active,.nav-cta:active,.su-btn:active,.price-cta:active{transform:translateY(0) scale(.985)}
+  /* steps: quiet chips instead of shouting numerals */
+  .snum{font-size:14px;font-weight:700;letter-spacing:.06em;width:44px;height:44px;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    background:color-mix(in srgb, var(--accent) 9%, transparent);
+    border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    -webkit-text-fill-color:var(--accent);color:var(--accent)}
+  .step h3{font-size:19px;min-height:0}
+  .step:not(:last-child)::after{opacity:.3;top:22px}
+  /* signup: one card that feels bought, not borrowed */
+  .signup-card{border-radius:26px}
+  .signup-card input,.signup-card select,.signup-card textarea{border-radius:14px;padding:14px 16px;
+    transition:border-color .2s,box-shadow .2s}
+  .signup-card input:focus,.signup-card select:focus,.signup-card textarea:focus{
+    border-color:var(--accent);box-shadow:0 0 0 3.5px color-mix(in srgb, var(--accent) 13%, transparent)}
+  /* socials: quiet ink chips — the brands don't get to shout in our footer */
+  .soc{background:none;border:1px solid var(--border,rgba(14,17,22,.12));border-radius:12px;color:#6B7280;box-shadow:none}
+  .soc svg path{fill:currentColor!important}
+  .soc:hover{color:var(--text);border-color:rgba(14,17,22,.3);transform:translateY(-2px)}
+  /* the agent sheet: half the screen, sliding in, text fading up after it */
+  .agent-veil{position:fixed;inset:0;z-index:94;background:rgba(11,12,18,.38);backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:opacity .4s}
+  .agent-veil.open{opacity:1;pointer-events:auto}
+  .agent-panel{position:fixed;top:0;right:0;height:100dvh;width:min(50vw,540px);z-index:95;
+    background:var(--panel,#fff);box-shadow:-24px 0 60px -30px rgba(14,17,22,.35);
+    padding:56px 48px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;
+    transform:translateX(103%);transition:transform .5s var(--ease-out)}
+  .agent-panel.open{transform:none}
+  .agent-panel::before{content:"";position:absolute;inset:0 0 auto;height:160px;pointer-events:none;
+    background:radial-gradient(ellipse 90% 100% at 50% -20%,color-mix(in srgb, var(--ap-accent,#5B4BE8) 16%, transparent),transparent 70%)}
+  .ap-close{position:absolute;top:18px;right:20px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(14,17,22,.12);
+    background:#fff;font-size:19px;color:#6B7280;cursor:pointer;transition:color .2s,transform .2s}
+  .ap-close:hover{color:var(--text);transform:rotate(90deg)}
+  .ap-face{width:96px;height:96px}
+  .ap-face svg{width:100%;height:100%}
+  .ap-name{font-family:var(--head);font-size:30px;font-weight:750;letter-spacing:-.02em}
+  .ap-role{font-size:14px;font-weight:650;color:var(--ap-accent,#5B4BE8);margin:-6px 0 6px}
+  .ap-list{list-style:none;padding:0;margin:4px 0 10px;display:flex;flex-direction:column;gap:11px}
+  .ap-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.55;color:var(--dmuted,#55606E)}
+  .ap-list li::before{content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;
+    background:var(--ap-accent,#5B4BE8)}
+  .ap-ask{margin-top:auto;justify-content:center;background:var(--ap-accent,#5B4BE8)!important}
+  .agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,.agent-panel .ap-list,.agent-panel .ap-ask{
+    opacity:0;transform:translateY(12px);transition:opacity .45s,transform .5s var(--ease-out)}
+  .agent-panel.open .ap-face{opacity:1;transform:none;transition-delay:.18s}
+  .agent-panel.open .ap-name{opacity:1;transform:none;transition-delay:.26s}
+  .agent-panel.open .ap-role{opacity:1;transform:none;transition-delay:.33s}
+  .agent-panel.open .ap-list{opacity:1;transform:none;transition-delay:.4s}
+  .agent-panel.open .ap-ask{opacity:1;transform:none;transition-delay:.5s}
+  @media(max-width:720px){.agent-panel{width:100%;padding:48px 26px}}
+  /* crown sparkles: three dots, transform+opacity only — nothing the GPU
+     can't do in its sleep, and they pause with the tab like all CSS motion */
+  .fab-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#F6C445;pointer-events:none;z-index:2;
+    box-shadow:0 0 6px 1px rgba(246,196,69,.8);opacity:0;will-change:transform,opacity}
+  .fab-spark.s1{left:28%;top:-6px;animation:sparkle 2.4s ease-in-out infinite}
+  .fab-spark.s2{left:52%;top:-11px;animation:sparkle 3.1s .6s ease-in-out infinite}
+  .fab-spark.s3{left:72%;top:-5px;animation:sparkle 2.7s 1.2s ease-in-out infinite}
+  @keyframes sparkle{0%,100%{opacity:0;transform:translateY(2px) scale(.5)}45%{opacity:1;transform:translateY(-7px) scale(1)}70%{opacity:.4;transform:translateY(-11px) scale(.7)}}
+  @media (prefers-reduced-motion: reduce){.fab-spark{animation:none;opacity:0}#nav{animation:none}}
+
+  </style>
 </head>
 <body>
 
@@ -634,9 +709,8 @@
   <div class="hero-glow1"></div>
   <div class="hero-glow2"></div>
   <div class="wrap">
-    <span class="hero-logo-wrap"><svg class="hero-mark reveal" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="hmg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2E7CF6"/><stop offset="100%" stop-color="#7C5CFF"/></linearGradient></defs><path d="M15 21l6-6" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="url(#hmg)" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span>
-    <h1 class="reveal d1">Six AI specialists who know your business <span class="gr">inside out.</span></h1>
-    <p class="sub reveal d2">Trained on your website and your voice. Content, follow-ups, bookings and support — around the clock.</p>
+        <h1 class="reveal d1">Your business, <span class="gr">on autopilot.</span></h1>
+    <p class="sub reveal d2">Six AI specialists handle your content, leads, bookings and support — trained on your business, working around the clock.</p>
     <div class="hero-ctas reveal d3">
       <a class="hero-cta" href="#launch">Get started
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -679,45 +753,45 @@
       <p>Content, enquiries, leads, bookings and reporting — each handled by a dedicated AI employee you switch on when you're ready.</p>
     </div>
     <div class="showcase-card reveal d1">
-      <div class="sidefeat boss" data-ai="general" data-crown="1" role="button" tabindex="0" aria-label="HarperLinks, the buddy that runs the whole team. Tap to change its colours.">
+      <div class="sidefeat boss" data-ai="general" data-crown="1" role="button" tabindex="0" aria-label="HarperLinks, the buddy that runs the whole team. Tap to meet them.">
         <div class="ai-face" data-face="general" data-crown="1"></div>
-        <span class="ai-chat-hint">Tap to recolour</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>HarperLinks, the one in charge</h3>
         <p>Your main buddy. It knows what every other employee is up to, answers anything about your business, and is the one you talk to when you don't know who to ask.</p>
       </div>
-      <div class="sidefeat" data-ai="sage" role="button" tabindex="0" aria-label="Sage, the content AI. Tap to change its colours.">
+      <div class="sidefeat" data-ai="sage" role="button" tabindex="0" aria-label="Sage, the content AI. Tap to meet them.">
         <div class="ai-face" data-face="sage"></div>
-        <span class="ai-chat-hint">Tap to recolour</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Content on autopilot</h3>
         <p>Sage learns your voice from your website, writes your posts and hashtags, plans the week and runs the publishing calendar.</p>
       </div>
-      <div class="sidefeat" data-ai="flynn" role="button" tabindex="0" aria-label="Flynn, the leads AI. Tap to change its colours.">
+      <div class="sidefeat" data-ai="flynn" role="button" tabindex="0" aria-label="Flynn, the leads AI. Tap to meet them.">
         <div class="ai-face" data-face="flynn"></div>
-        <span class="ai-chat-hint">Tap to recolour</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Leads that never slip</h3>
         <p>Flynn captures every enquiry into your CRM, scores it, drafts the follow-up and keeps the pipeline moving to Won.</p>
       </div>
-      <div class="sidefeat" data-ai="harper" role="button" tabindex="0" aria-label="Harper, the bookings AI. Tap to change its colours.">
+      <div class="sidefeat" data-ai="harper" role="button" tabindex="0" aria-label="Harper, the bookings AI. Tap to meet them.">
         <div class="ai-face" data-face="harper"></div>
-        <span class="ai-chat-hint">Tap to recolour</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Bookings, clash-checked</h3>
         <p>Appointments book straight into your calendar — the AI checks availability first, so double-bookings simply can't happen.</p>
       </div>
-      <div class="sidefeat" data-ai="riley" role="button" tabindex="0" aria-label="Riley, the support AI. Tap to change its colours.">
+      <div class="sidefeat" data-ai="riley" role="button" tabindex="0" aria-label="Riley, the support AI. Tap to meet them.">
         <div class="ai-face" data-face="riley"></div>
-        <span class="ai-chat-hint">Tap to recolour</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Support that knows your stuff</h3>
         <p>Riley answers customer questions straight from your knowledge base — services, prices, hours — and escalates anything tricky to you instead of guessing.</p>
       </div>
-      <div class="sidefeat" data-ai="indi" role="button" tabindex="0" aria-label="Indi, the website AI. Tap to change its colours.">
+      <div class="sidefeat" data-ai="indi" role="button" tabindex="0" aria-label="Indi, the website AI. Tap to meet them.">
         <div class="ai-face" data-face="indi"></div>
-        <span class="ai-chat-hint">Tap to recolour</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>A website, built and guarded</h3>
         <p>Indi writes you a complete site, edits it on request, and security-scans every change — nothing goes live until it passes.</p>
       </div>
-      <div class="sidefeat" data-ai="darcy" role="button" tabindex="0" aria-label="Darcy, the automations AI. Tap to change its colours.">
+      <div class="sidefeat" data-ai="darcy" role="button" tabindex="0" aria-label="Darcy, the automations AI. Tap to meet them.">
         <div class="ai-face" data-face="darcy"></div>
-        <span class="ai-chat-hint">Tap to recolour</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Automations that run<span class="soon-tag">+ calls soon</span></h3>
         <p>When a lead lands, workflows fire: follow-ups created, outreach drafted, you notified. AI phone answering is next on the roadmap.</p>
       </div>
@@ -934,7 +1008,7 @@
   <div class="cta-glow"></div>
   <div class="wrap">
     
-    <h2 class="reveal d1">Stop doing the busywork.<br><span class="gr">Hire your AI team.</span></h2>
+    <h2 class="reveal d1">Hire your <span class="gr">AI team.</span></h2>
     <p class="reveal d2">HarperLinks writes, schedules, follows up and books — while you do the work only you can do.</p>
     <form class="signup-card reveal d3" id="signupForm" novalidate>
       <div class="su-row">
@@ -1461,11 +1535,21 @@
   @media(prefers-reduced-motion:reduce){
     .hw-fab,.hw-fab .px-bot,.hw-fab .px-arm,.hw-fab .px-u,.hw-fab::after,.hw-panel{animation:none!important;transition:none!important}
   }
+
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
 <div class="hw-panel" id="hwPanel" role="dialog" aria-label="HarperLinks assistant">
-  <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><i id="hwRole"></i></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)">🔊</button><button id="hwClose" aria-label="Close chat">×</button></div>
+  <div class="agent-veil" id="agentVeil" aria-hidden="true"></div>
+<aside class="agent-panel" id="agentPanel" role="dialog" aria-modal="true" aria-label="About this AI employee">
+  <button class="ap-close" aria-label="Close">×</button>
+  <div class="ap-face" aria-hidden="true"></div>
+  <h3 class="ap-name"></h3>
+  <p class="ap-role"></p>
+  <ul class="ap-list"></ul>
+  <button class="ap-ask hero-cta"></button>
+</aside>
+<div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><i id="hwRole"></i></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)">🔊</button><button id="hwClose" aria-label="Close chat">×</button></div>
   <div class="hw-msgs" id="hwMsgs"></div>
   <form class="hw-form" id="hwForm">
     <input id="hwInput" type="text" placeholder="What would you like to know?" maxlength="500" autocomplete="off" />
@@ -1488,20 +1572,20 @@
   var TEAM = {
     general:{ name:"Ask HarperLinks", role:"the whole team", accent:"#5B4BE8",
       pal:{B:"#5B4BE8",L:"#9A90F5",D:"#3E2FC7",P:"#E84393"}, greet:null },
-    sage:{ name:"Sage", role:"Social Media Manager", accent:"#E84393",
-      pal:{B:"#E84393",L:"#F27DB8",D:"#BE2A72",P:"#3E7BEA"},
+    sage:{ name:"Sage", role:"Social Media Manager", accent:"#22C55E",
+      pal:{B:"#22C55E",L:"#7DE6A8",D:"#168945",P:"#3E7BEA"},
       greet:"Hey! I'm Sage — I write posts, plan content weeks and run publishing calendars. Ask me anything about content, or paste your website and I'll pitch you post ideas in YOUR voice." },
     flynn:{ name:"Flynn", role:"Sales & Leads", accent:"#F59E0B",
       pal:{B:"#F59E0B",L:"#FBC55A",D:"#C57F07",P:"#E84393"},
       greet:"G'day — Flynn. Leads, follow-ups, pipelines: my thing. Ask me why leads go cold, or share your website and I'll tell you where enquiries are probably slipping." },
-    harper:{ name:"Harper", role:"AI Receptionist", accent:"#14B8A6",
-      pal:{B:"#14B8A6",L:"#5BD6C6",D:"#0E8A7B",P:"#E84393"},
+    harper:{ name:"Harper", role:"AI Receptionist", accent:"#3E7BEA",
+      pal:{B:"#3E7BEA",L:"#82ACF6",D:"#2E5BC2",P:"#E84393"},
       greet:"Hi, Harper here — bookings and the front desk are mine. Double-bookings, no-shows, after-hours enquiries… ask away, or show me your website and I'll sketch your booking flow." },
-    riley:{ name:"Riley", role:"Customer Support", accent:"#0EA5E9",
-      pal:{B:"#0EA5E9",L:"#67CDF5",D:"#0777AE",P:"#E84393"},
-      greet:"Hey, Riley here — customer questions are my job. Ask how AI support actually works, or what happens when a question's too tricky (answer: it comes straight to you, never a guess)." },
-    indi:{ name:"Indi", role:"Website Builder", accent:"#EF4444",
+    riley:{ name:"Riley", role:"Customer Support", accent:"#EF4444",
       pal:{B:"#EF4444",L:"#F79090",D:"#BE2626",P:"#3E7BEA"},
+      greet:"Hey, Riley here — customer questions are my job. Ask how AI support actually works, or what happens when a question's too tricky (answer: it comes straight to you, never a guess)." },
+    indi:{ name:"Indi", role:"Website Builder", accent:"#E84393",
+      pal:{B:"#E84393",L:"#F27DB8",D:"#BE2A72",P:"#3E7BEA"},
       greet:"Indi — I build websites. Complete one-pagers, edited on request, security-scanned before anything goes live. Show me your current site and I'll tell you what I'd improve." },
     darcy:{ name:"Darcy", role:"Automations & Reports", accent:"#8B5CF6",
       pal:{B:"#8B5CF6",L:"#B39BF8",D:"#6A3ED2",P:"#E84393"},
@@ -1590,7 +1674,7 @@
     var hurt="";
     [[6,9],[6,11],[7,10],[8,9],[8,11],[6,14],[6,16],[7,15],[8,14],[8,16],[10,11],[10,12],[10,13],[10,14]]
       .forEach(function(c){hurt+='<rect x="'+c[1]+'" y="'+c[0]+'" width="1" height="1" fill="#FF6B81"/>';});
-    fab.innerHTML='<span class="px-wrap"><svg class="px-bot" viewBox="0 0 28 28" shape-rendering="crispEdges" aria-hidden="true"><g>'+body+'</g><g class="face-normal">'+face+'</g><g class="face-hurt">'+hurt+'</g><g class="px-arm">'+arm+'</g></svg></span><div class="hw-hint">Drag • Click • Throw</div>';
+    fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span><svg class="px-bot" viewBox="0 0 28 28" shape-rendering="crispEdges" aria-hidden="true"><g>'+body+crownRects()+'</g><g class="face-normal">'+face+'</g><g class="face-hurt">'+hurt+'</g><g class="px-arm">'+arm+'</g></svg></span><div class="hw-hint">Drag • Click • Throw</div>';
   })();
   /* the floating guy wears the brand by default, and takes on whichever
      employee is open so you always know who you're talking to */
@@ -1966,18 +2050,44 @@
   }
   document.querySelectorAll('.ai-face').forEach(paintFace);
 
+  /* clicking an employee opens their card — a half-screen sheet, not a
+     repaint. Short: who they are, what they do, three things they handle. */
+  var AGENT_BULLETS = {
+    general:["Answers anything about your business","Knows what every employee is doing","Your first stop when you don't know who to ask"],
+    sage:["Writes posts in your voice","Plans the week's content","Runs the publishing calendar"],
+    flynn:["Captures every enquiry","Scores and follows up leads","Keeps the pipeline moving"],
+    harper:["Books appointments, clash-checked","Handles reschedules","Covers the front desk after hours"],
+    riley:["Answers customer questions","Works from your knowledge base","Escalates anything tricky to you"],
+    indi:["Builds your one-page site","Edits it on request","Security-checks before it goes live"],
+    darcy:["Builds when-this-then-that automations","Runs your daily report","Finds the busywork worth deleting"],
+  };
+  var apEl = document.getElementById('agentPanel'), apVeil = document.getElementById('agentVeil');
+  function openAgent(key){
+    var t = TEAM[key]; if(!t || !apEl) return;
+    apEl.style.setProperty('--ap-accent', t.accent);
+    apEl.querySelector('.ap-face').innerHTML = botPixels(t.pal, { crown: key === 'general' });
+    apEl.querySelector('.ap-name').textContent = key === 'general' ? 'HarperLinks' : t.name;
+    apEl.querySelector('.ap-role').textContent = key === 'general' ? 'The one in charge' : t.role;
+    var ul = apEl.querySelector('.ap-list'); ul.innerHTML = '';
+    (AGENT_BULLETS[key]||[]).forEach(function(b){ var li=document.createElement('li'); li.textContent=b; ul.appendChild(li); });
+    var ask = apEl.querySelector('.ap-ask');
+    ask.textContent = 'Chat with ' + (key==='general' ? 'HarperLinks' : t.name);
+    ask.onclick = function(){ closeAgent(); if(window.HLBot){ switchPersona(key); openPersona(key); } };
+    apEl.classList.add('open'); apVeil.classList.add('open');
+    document.documentElement.style.overflow='hidden';
+  }
+  function closeAgent(){
+    if(!apEl) return;
+    apEl.classList.remove('open'); apVeil.classList.remove('open');
+    document.documentElement.style.overflow='';
+  }
+  if (apVeil) apVeil.addEventListener('click', closeAgent);
+  if (apEl) apEl.querySelector('.ap-close').addEventListener('click', closeAgent);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && apEl && apEl.classList.contains('open')) closeAgent(); });
   document.querySelectorAll('.sidefeat[data-ai]').forEach(function(card){
-    var face = card.querySelector('.ai-face');
-    function recolour(){
-      if(!face) return;
-      face._coat = face._coat == null ? 0 : (face._coat + 1) % COATS.length;
-      paintFace(face);
-      face.classList.remove('repaint');
-      void face.offsetWidth;          // restart the flash
-      face.classList.add('repaint');
-    }
-    card.addEventListener('click',recolour);
-    card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();recolour();} });
+    function open(){ openAgent(card.dataset.ai); }
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
   });
 
   var soundBtn = document.getElementById('hwSound');
