@@ -9,7 +9,7 @@
            whose JavaScript did not run — which on a page that takes money
            is the worst possible failure, and a silent one. -->
       <style>.reveal,.sidefeat{opacity:1!important;transform:none!important}
-</style>
+  </style>
     </noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="HarperLinks automates your business — AI employees that learn your website, write your content, run your calendar, capture leads and book appointments." />
@@ -86,7 +86,7 @@
      Both are gone — the pill now just fades its own opacity, which the
      compositor handles without touching layout. That was the scroll lag. */
   .nav-glass{position:absolute;inset:0;border-radius:inherit;opacity:0;
-    background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+    background:rgba(255,255,255,.92);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
     border:1px solid var(--border);box-shadow:0 6px 24px rgba(14,17,22,.1);
     transition:opacity .3s var(--ease);pointer-events:none;will-change:opacity}
   nav.scrolled .nav-glass{opacity:1}
@@ -653,6 +653,8 @@
   @keyframes sparkle{0%,100%{opacity:0;transform:translateY(2px) scale(.5)}45%{opacity:1;transform:translateY(-7px) scale(1)}70%{opacity:.4;transform:translateY(-11px) scale(.7)}}
   @media (prefers-reduced-motion: reduce){.fab-spark{animation:none;opacity:0}#nav{animation:none}}
 
+    /* perf: the buddy idles on his own compositor layer */
+  #hwFab .px-wrap{will-change:transform}
   </style>
 </head>
 <body>
