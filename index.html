@@ -100,7 +100,15 @@
   nav.scrolled{padding:calc(10px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 10px calc(18px + env(safe-area-inset-left))}
   .logo-slot{display:flex;align-items:center;gap:9px;flex-shrink:0;transition:transform var(--t-3) cubic-bezier(.34,1.56,.64,1)}
   .logo-slot:hover{transform:scale(1.04)}
-  .logo-mark{width:34px;height:34px;display:block;color:var(--text);filter:drop-shadow(0 0 10px rgba(10,132,255,.35)) drop-shadow(0 0 16px rgba(255,45,146,.25))}
+  /* The real brand mark. What used to sit here was a simplified 36x36
+     stand-in drawn inline; the actual artwork is the interlocking glossy
+     link that lived at assets/logo-alpha.png until a clean-up deleted it —
+     recovered from git, trimmed and resized. It is 3:2, so a square box
+     would letterbox it, and it carries its own glow, so no drop-shadow. */
+  .brandmark{display:inline-block;background:url("assets/logo-mark-sm.png") center/contain no-repeat;
+    aspect-ratio:721/529}
+  .hero-lockup-mark.brandmark{background-image:url("assets/logo-mark.png")}
+  .logo-mark{width:30px;height:22px;display:block}
   .logo-word{font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:-0.01em}
   .logo-word b{color:var(--text);font-weight:800}
   .nav-links-desk{display:flex;gap:32px;position:absolute;left:50%;transform:translateX(-50%)}
@@ -157,9 +165,10 @@
      pages ended up pointing at a missing file. Drawn inline instead — it stays
      sharp at any size, follows the theme, and there is no asset to lose. */
   .hero-lockup{display:block;margin:0 auto 30px;text-align:center}
-  .hero-lockup-mark{display:block;width:clamp(64px,8.5vw,92px);height:auto;margin:0 auto 14px;
-    animation:logoFloat 7s ease-in-out infinite;
-    filter:drop-shadow(0 0 20px rgba(10,132,255,.40)) drop-shadow(0 0 44px rgba(255,45,146,.25))}
+  /* no drop-shadow: the artwork has its own glow baked in, and stacking a
+     second one on top turns the edges muddy */
+  .hero-lockup-mark{display:block;width:clamp(124px,15vw,186px);height:auto;margin:0 auto 10px;
+    animation:logoFloat 7s ease-in-out infinite}
   .hero-lockup-word{display:block;font-family:var(--head);font-weight:800;
     font-size:clamp(26px,3.4vw,38px);letter-spacing:-0.022em;color:var(--text);line-height:1}
   .hero-lockup-word b{font-weight:800;color:var(--accent)}
@@ -595,7 +604,7 @@
   /* ===== design pass v2 ===== */
   /* logo lockup: wordmark first, the mark raised after it — the new brand */
   .logo-slot{flex-direction:row-reverse;gap:3px;min-height:44px;align-items:center}
-  .logo-slot .logo-mark{width:15px;height:15px;align-self:flex-start;margin-top:1px;color:var(--text)}
+  .logo-slot .logo-mark{width:21px;height:15px;align-self:flex-start;margin-top:1px}
   /* nav: settles in on load, tightens on scroll */
   #nav{transition:padding var(--t-4) var(--ease),box-shadow var(--t-4) var(--ease);animation:navDrop .6s var(--ease-out) both}
   @keyframes navDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
@@ -685,11 +694,7 @@
   <div class="nav-inner">
     <span class="nav-glass" aria-hidden="true"></span>
     <a href="#top" class="logo-slot" aria-label="HarperLinks home">
-      <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-        <path d="M15 21l6-6" stroke="url(#gradStroke)" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="#0A84FF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="#FF2D92" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-      </svg>
+      <span class="logo-mark brandmark" aria-hidden="true"></span>
       <span class="logo-word" style="color:var(--text)">Harper<b>Links</b></span>
     </a>
     <div class="nav-links-desk">
@@ -725,11 +730,7 @@
   <div class="wrap">
     <span class="hero-logo-wrap">
       <span class="hero-lockup">
-        <svg class="hero-lockup-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-          <path d="M15 21l6-6" stroke="url(#gradStroke)" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="#0A84FF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="#FF2D92" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        </svg>
+        <span class="hero-lockup-mark brandmark" aria-hidden="true"></span>
         <span class="hero-lockup-word">Harper<b>Links</b></span>
       </span>
     </span>
@@ -1071,11 +1072,7 @@
   <div class="wrap foot-inner">
     <div class="foot-brand">
       <a href="#top" class="logo-slot" aria-label="HarperLinks home">
-        <svg class="logo-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true" focusable="false">
-          <path d="M15 21l6-6" stroke="url(#gradStroke)" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M13 23l-2.5 2.5a5 5 0 01-7-7L8 14a5 5 0 017 0" stroke="#0A84FF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M23 13l2.5-2.5a5 5 0 017 7L28 22a5 5 0 01-7 0" stroke="#FF2D92" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        </svg>
+        <span class="logo-mark brandmark" aria-hidden="true"></span>
       </a>
       <p>Your business. Your AI workforce. One platform. A father &amp; son build from Perth, WA.</p>
       <div class="socials" id="socials" aria-label="HarperLinks on social media"></div>
