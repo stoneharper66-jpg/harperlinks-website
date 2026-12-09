@@ -1891,11 +1891,42 @@
     var roomBelow=innerHeight-(p.y+fabH)-GAP-EDGE;
     var roomAbove=p.y-GAP-EDGE;
     var below=roomBelow>=roomAbove;
-    // tell the panel how much height it may use, then clamp its top edge
-    panel.style.maxHeight=Math.max(220,Math.min(520,below?roomBelow:roomAbove))+'px';
-    var ph=panel.offsetHeight||320;
+
+    /* Three bugs, and between them the panel could open over the robot, off
+       the bottom of the screen, or both.
+
+       Math.max(220,...) demanded 220px whether or not 220px existed, so a
+       robot parked near an edge got a panel taller than its own room.
+
+       offsetHeight was read on the next line after maxHeight was set, before
+       the browser had reflowed — so every clamp beneath it used the height of
+       the PREVIOUS opening.
+
+       And nothing kept the panel clear of the robot himself. He is drawn at a
+       higher z-index, so he sat ON it, which is what Stone could see. */
+    var ceiling=innerHeight-EDGE*2;
+    panel.style.maxHeight=Math.max(160,Math.min(Math.min(520,Math.max(roomBelow,roomAbove)),ceiling))+'px';
+
+    void panel.offsetWidth;                       // flush layout before measuring
+    var ph=Math.min(panel.offsetHeight||320,ceiling);
+
     var top=below?(p.y+fabH+GAP):(p.y-ph-GAP);
-    panel.style.top=Math.min(Math.max(EDGE,top),Math.max(EDGE,innerHeight-ph-EDGE))+'px';
+    top=Math.max(EDGE,Math.min(top,innerHeight-ph-EDGE));
+    panel.style.top=top+'px';
+
+    /* Last pass: if the clamp has pushed the panel back under the robot,
+       slide it sideways to whichever flank has room. Vertical space ran out,
+       so horizontal is the only place left to go. */
+    var pl=parseFloat(panel.style.left)||0;
+    var overlapsX = p.x < pl+pw && p.x+fabW > pl;
+    var overlapsY = p.y < top+ph && p.y+fabH > top;
+    if(overlapsX && overlapsY){
+      var leftOf  = p.x - GAP - pw;
+      var rightOf = p.x + fabW + GAP;
+      if(leftOf>=EDGE) panel.style.left=leftOf+'px';
+      else if(rightOf+pw<=innerWidth-EDGE) panel.style.left=rightOf+'px';
+      else panel.style.top=Math.max(EDGE,Math.min(p.y-ph-GAP,innerHeight-ph-EDGE))+'px';
+    }
   }
   function place(x,y){
     var p=clamp(x,y);
