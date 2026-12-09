@@ -1661,8 +1661,12 @@
 
   /* ---- the AI team: one pixel body, four coats of paint ---- */
   var TEAM = {
-    general:{ name:"Ask HarperLinks", role:"the whole team", accent:"#1A1A1A",
-      pal:{B:"#1A1A1A",L:"#9A90F5",D:"#3E2FC7",P:"#E84393"}, greet:null },
+    /* The house robot is violet, and his B value is NOT the page accent.
+       Those two were the same hex for a while, so reverting the accent to
+       ink turned him black while his highlight and shade stayed violet —
+       which is why he was the only one of the seven that looked wrong. */
+    general:{ name:"Ask HarperLinks", role:"the whole team", accent:"#5B4BE8",
+      pal:{B:"#5B4BE8",L:"#9A90F5",D:"#3E2FC7",P:"#E84393"}, greet:null },
     sage:{ name:"Sage", role:"Social Media Manager", accent:"#22C55E",
       pal:{B:"#22C55E",L:"#7DE6A8",D:"#168945",P:"#3E7BEA"},
       greet:"Hey! I'm Sage — I write posts, plan content weeks and run publishing calendars. Ask me anything about content, or paste your website and I'll pitch you post ideas in YOUR voice." },
