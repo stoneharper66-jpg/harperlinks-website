@@ -1810,6 +1810,18 @@
   }
   .signup-card select:hover{border-color:rgba(60,54,42,.45)}
   .signup-card select:focus{border-color:var(--text);box-shadow:0 0 0 3px rgba(60,54,42,.12)}
+
+  /* Sign in is injected by JS and had no rule of its own, so it inherited
+     whatever was nearest and read as disabled text sitting under the CTA.
+     It is a real destination for every existing customer — it gets the ink
+     colour, its own weight, and room away from the button. */
+  .js-signin{color:var(--text);font-family:var(--head);font-size:13.5px;font-weight:600;
+    letter-spacing:-.005em;margin-right:14px;padding:8px 2px;white-space:nowrap;
+    transition:opacity var(--t-2)}
+  .js-signin:hover{opacity:.62}
+
+  /* The fields were the last plain white left in the signup block. */
+  .signup-card input,.signup-card textarea{background:#FFFEFC}
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
