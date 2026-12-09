@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <title>HarperLinks — Your business, on autopilot.</title>
+<link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/eb-garamond-400.woff2" as="font" type="font/woff2" crossorigin />
     <noscript>
       <!-- Everything on this page is .reveal, which is opacity:0 until the
            script puts it back. Without this the site is blank to anybody
@@ -13,7 +15,7 @@
     </noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="HarperLinks automates your business — AI employees that learn your website, write your content, run your calendar, capture leads and book appointments." />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#F7F4E8" />
 <link rel="canonical" href="https://harperlinks.com/" />
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
 <meta property="og:title" content="HarperLinks — Your business, on autopilot." />
@@ -29,27 +31,56 @@
 <meta property="og:type" content="website" />
 <style>
   :root{
-    --bg:#FFFFFF; --text:#0E1116; --muted:#55606E; --dim:#7A8494;
+    /* ---- PAPER AND INK (Dec 9) ----
+       Same system as the dashboard, token for token, so the site and the
+       app are one thing rather than two that resemble each other. Warm
+       paper behind, white cards in front, and no brand hue at all — the
+       accent is ink. Taken from Wispr Flow, who Stone pointed at.
+
+       The AI team keep their own colours further down this file. A named
+       character having a colour is identity; a button having one is
+       decoration. */
+    --bg:#F7F4E8; --text:#1A1A1A; --muted:#5A574E; --dim:#8A867A;
     /* The d- tokens used to be the dark theme. They now carry the light
        scheme, so every section that referenced them flips in one place.
        --dark is the page canvas, --dtext body copy on it, and so on. */
-    --dark:#FFFFFF; --dark2:#F7F9FC; --dtext:#0E1116; --dmuted:#55606E;
-    --accent:#0A6DD8; --accent2:#CC1A6B; --on-accent:#FFFFFF;
-    --r-xs:4px; --r-sm:10px; --r-md:13px; --r-lg:17px; --r-xl:21px; --r-pill:999px;
+    --dark:#F7F4E8; --dark2:#FFFFFF; --dtext:#1A1A1A; --dmuted:#5A574E;
+    --accent:#1A1A1A; --accent2:#44413A; --on-accent:#FFFFFF;
+    --r-xs:4px; --r-sm:9px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
     --t-1:.15s; --t-2:.22s; --t-3:.32s; --t-4:.5s;
-    --border:rgba(14,17,22,0.10); --dborder:rgba(14,17,22,0.10);
-    --card:#F7F9FC; --dcard:#FFFFFF;
-    --ink-soft:#F2F5F9; --ink-line:rgba(14,17,22,.08);
-    --head:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
-    --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+    --border:rgba(62,54,32,0.13); --dborder:rgba(62,54,32,0.13);
+    --card:#FFFFFF; --dcard:#FFFFFF;
+    --ink-soft:#EFEADA; --ink-line:rgba(62,54,32,.10);
+    --head:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --display:"EB Garamond",Iowan Old Style,Palatino,Georgia,serif;
+    --body:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
     --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1); --t-fast:.16s; --t-mid:.32s;
-    --accent-border:rgba(10,109,216,.32); --accent-tint:rgba(10,109,216,.08);
-    --grad:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);
+    --accent-border:rgba(26,26,26,.26); --accent-tint:rgba(26,26,26,.055);
+    --grad:#1A1A1A;
   }
+  /* Self-hosted, preloaded in <head>. Same two faces as the dashboard. */
+  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-400i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+  /* On a marketing page the headline IS the product, so the serif runs
+     wider here than in the dashboard — every h1 and h2, not a short list.
+     Weight 400: at this size a book face carries without being bolded,
+     and bolding Garamond is what makes it look like a default. */
+  h1,h2,.hero h1,.hero h2{
+    font-family:var(--display);font-weight:400;
+    letter-spacing:-0.004em;line-height:1.08}
+  h1{font-size:clamp(34px,5.4vw,66px)}
+  h2{font-size:clamp(26px,3.4vw,40px)}
+  /* The Wispr move: second half of the line dropped into italic. */
+  h1 em,h2 em,.display-soft{font-style:italic;color:var(--muted);font-weight:400}
+
   *{box-sizing:border-box}
   /* canvas = footer end colour so iOS overscroll / short viewports below the footer never flash white.
      overscroll-behavior-y:none stops the top rubber-band exposing it above the white hero. */
-  html{scroll-behavior:smooth;background-color:#E8EDF5;overscroll-behavior-y:none}
+  html{scroll-behavior:smooth;background-color:#F7F4E8;overscroll-behavior-y:none}
   html,body{margin:0;padding:0}
   /* ONE background for the whole page. Sections used to each paint their own
      white/grey gradient with hairlines between them, which chopped the page
@@ -187,7 +218,7 @@
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:15ch;margin:0 auto;color:var(--text)}
   .hero h1 .gr{white-space:nowrap;
-    background:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -230,7 +261,7 @@
   .pipe-node:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 26%, transparent);
     box-shadow:0 1px 2px rgba(14,17,22,.05),0 18px 40px -16px color-mix(in srgb, var(--accent) 30%, transparent)}
   .pipe-node .pnum{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.09em;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
   .pipe-node .pico{width:38px;height:38px;border-radius:var(--r-md);background:var(--ink-soft);
     display:flex;align-items:center;justify-content:center}
   .pipe-node .pico svg{width:19px;height:19px;stroke:url(#gradStroke);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -380,7 +411,7 @@
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:980px;margin:0 auto}
   .step{text-align:center;padding:0 8px;position:relative}
   .snum{font-family:var(--head);font-size:48px;font-weight:700;line-height:1.12;margin-bottom:12px;padding-bottom:.06em;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
   .step h3{font-size:21px;font-weight:600;margin-bottom:10px;min-height:2.2em;color:var(--text)}
   .step p{color:var(--dmuted);font-size:15px;line-height:1.65;max-width:30ch;margin:0 auto}
   .step:not(:last-child)::after{content:"";position:absolute;top:28px;right:-38px;width:44px;height:14px;transform:translateY(-50%);
@@ -408,7 +439,7 @@
   .price-for{font-size:12.5px;color:var(--dmuted);margin-top:3px;min-height:2.4em}
   .price-amt{display:flex;align-items:baseline;gap:6px;margin:16px 0 2px}
   .price-amt b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-0.03em;line-height:1;color:var(--text)}
-  .price-card.featured .price-amt b{background:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .price-card.featured .price-amt b{background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
   .price-amt span{color:var(--dmuted);font-size:14px}
   .price-sub{color:var(--dmuted);font-size:12.5px;margin-bottom:20px}
   .price-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
@@ -461,7 +492,7 @@
   .cta .wrap{position:relative}
   .cta-logo{display:none}
   .cta h2{font-size:clamp(32px,5.2vw,58px);font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
-  .cta h2 .gr{background:linear-gradient(100deg,#0A6DD8 0%,#5B52E0 48%,#D81B72 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .cta h2 .gr{background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
   .cta p{color:var(--muted);font-size:clamp(16px,2.1vw,20px);max-width:580px;margin:0 auto 36px;line-height:1.6}
 
   /* footer carries the CTA's glow down and fades it out — no flat black slab */
