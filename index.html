@@ -1909,6 +1909,30 @@
   .sidefeat[data-ai="riley"]   .ai-face{--crown:#EF4444}
   .sidefeat[data-ai="indi"]    .ai-face{--crown:#E84393}
   .sidefeat[data-ai="darcy"]   .ai-face{--crown:#8B5CF6}
+
+  /* The crown was pinned above the tile, so it hovered in the air with a gap
+     under it. A crown sits ON a head: its base now overlaps the top row of
+     the robot's skull by a few pixels, which is also what stops it reading as
+     a separate floating object. */
+  .ai-face::before{top:3px;width:24px;height:13px}
+
+  /* The Meet panel drew its own robot — a different element from the card
+     avatar, which is why the card changed and this one stayed purple. Same
+     face, same crown, same rule. */
+  .ap-face{position:relative}
+  .ap-face svg{display:none}
+  .ap-face::after{
+    content:"";position:absolute;inset:14px 0 0;
+    background:url("/assets/robot-head.png") center/contain no-repeat;
+    image-rendering:pixelated;
+  }
+  .ap-face::before{
+    content:"";position:absolute;left:50%;top:6px;width:26px;height:14px;
+    transform:translateX(-50%);z-index:1;
+    background:var(--ap-accent,#1A1A1A);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M2 13V4l5 4 5-7 5 7 5-4v9z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M2 13V4l5 4 5-7 5 7 5-4v9z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
