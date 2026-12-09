@@ -681,15 +681,25 @@
   .soc svg path{fill:currentColor!important}
   .soc:hover{color:var(--text);border-color:rgba(14,17,22,.3);transform:translateY(-2px)}
   /* the agent sheet: half the screen, sliding in, text fading up after it */
-  .agent-veil{position:fixed;inset:0;z-index:94;background:rgba(11,12,18,.38);backdrop-filter:blur(3px);
+  /* The employee card. It sits in the MIDDLE of a blurred page, not as a
+     side drawer — the page behind stays recognisable but clearly parked, and
+     the card reads as the one thing you're looking at. */
+  /* Above the floating robot (1499/1500), so he and his chat window blur out
+     behind the veil instead of sitting on top of the card. */
+  .agent-veil{position:fixed;inset:0;z-index:1600;background:rgba(11,12,18,.42);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     opacity:0;pointer-events:none;transition:opacity var(--t-4)}
   .agent-veil.open{opacity:1;pointer-events:auto}
-  .agent-panel{position:fixed;top:0;right:0;height:100dvh;width:min(50vw,540px);z-index:95;
-    background:var(--panel,#fff);box-shadow:-24px 0 60px -30px rgba(14,17,22,.35);
-    padding:56px 48px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;
-    transform:translateX(103%);transition:transform var(--t-4) var(--ease-out)}
-  .agent-panel.open{transform:none}
-  .agent-panel::before{content:"";position:absolute;inset:0 0 auto;height:160px;pointer-events:none;
+  .agent-panel{position:fixed;top:50%;left:50%;z-index:1601;
+    width:min(560px,92vw);max-height:min(780px,86dvh);
+    background:var(--panel,#fff);border-radius:30px;
+    box-shadow:0 44px 90px -40px rgba(14,17,22,.5),0 0 0 1px rgba(14,17,22,.05);
+    padding:52px 46px 40px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;
+    transform:translate(-50%,-50%) scale(.94);opacity:0;pointer-events:none;
+    transition:transform var(--t-4) var(--ease-out),opacity var(--t-3)}
+  .agent-panel.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+  .agent-panel::before{content:"";position:absolute;inset:0 0 auto;height:200px;pointer-events:none;
+    border-radius:30px 30px 0 0;
     background:radial-gradient(ellipse 90% 100% at 50% -20%,color-mix(in srgb, var(--ap-accent,#1A1A1A) 16%, transparent),transparent 70%)}
   .ap-close{position:absolute;top:18px;right:20px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(14,17,22,.12);
     background:#fff;font-size:19px;color:#6B7280;cursor:pointer;transition:color var(--t-2),transform var(--t-2)}
@@ -704,14 +714,26 @@
     display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;
     background:var(--ap-accent,#1A1A1A)}
   .ap-ask{margin-top:auto;justify-content:center;background:var(--ap-accent,#1A1A1A)!important}
-  .agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,.agent-panel .ap-list,.agent-panel .ap-ask{
+  /* Everything inside arrives one at a time, top to bottom — the face, the
+     name, the role, then each line of what they do, then the button. Delays
+     only, so it costs nothing: opacity and transform, no layout. */
+  .agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,
+  .agent-panel .ap-list li,.agent-panel .ap-ask{
     opacity:0;transform:translateY(12px);transition:opacity var(--t-4),transform var(--t-4) var(--ease-out)}
-  .agent-panel.open .ap-face{opacity:1;transform:none;transition-delay:.18s}
-  .agent-panel.open .ap-name{opacity:1;transform:none;transition-delay:.26s}
-  .agent-panel.open .ap-role{opacity:1;transform:none;transition-delay:.33s}
-  .agent-panel.open .ap-list{opacity:1;transform:none;transition-delay:.4s}
-  .agent-panel.open .ap-ask{opacity:1;transform:none;transition-delay:.5s}
-  @media(max-width:720px){.agent-panel{width:100%;padding:48px 26px}}
+  .agent-panel.open .ap-face{opacity:1;transform:none;transition-delay:.14s}
+  .agent-panel.open .ap-name{opacity:1;transform:none;transition-delay:.24s}
+  .agent-panel.open .ap-role{opacity:1;transform:none;transition-delay:.32s}
+  .agent-panel.open .ap-list li{opacity:1;transform:none}
+  .agent-panel.open .ap-list li:nth-child(1){transition-delay:.42s}
+  .agent-panel.open .ap-list li:nth-child(2){transition-delay:.52s}
+  .agent-panel.open .ap-list li:nth-child(3){transition-delay:.62s}
+  .agent-panel.open .ap-list li:nth-child(4){transition-delay:.72s}
+  .agent-panel.open .ap-ask{opacity:1;transform:none;transition-delay:.82s}
+  @media(prefers-reduced-motion:reduce){
+    .agent-panel,.agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,
+    .agent-panel .ap-list li,.agent-panel .ap-ask{transition-duration:.01ms;transition-delay:0s}
+  }
+  @media(max-width:720px){.agent-panel{width:92vw;padding:40px 24px 30px;border-radius:26px;max-height:88dvh}}
   /* crown sparkles: three dots, transform+opacity only — nothing the GPU
      can't do in its sleep, and they pause with the tab like all CSS motion */
   .fab-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#F6C445;pointer-events:none;z-index:2;
@@ -2209,6 +2231,10 @@
   var apEl = document.getElementById('agentPanel'), apVeil = document.getElementById('agentVeil');
   function openAgent(key){
     var t = TEAM[key]; if(!t || !apEl) return;
+    /* One thing open at a time: if the robot's chat window is up, put it away
+       before the card opens over the top of it. */
+    var hp = document.getElementById('hwPanel');
+    if (hp && hp.classList.contains('open')) document.getElementById('hwClose').click();
     apEl.style.setProperty('--ap-accent', t.accent);
     apEl.querySelector('.ap-face').innerHTML = botPixels(t.pal, { crown: key === 'general' });
     apEl.querySelector('.ap-name').textContent = key === 'general' ? 'HarperLinks' : t.name;
