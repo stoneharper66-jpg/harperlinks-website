@@ -44,28 +44,28 @@
        The AI team keep their own colours further down this file. A named
        character having a colour is identity; a button having one is
        decoration. */
-    --bg:#FFFFFF; --text:#000000; --muted:#5A6472; --dim:#514E46;
+    --bg:#F7F6F2; --text:#1A1A1A; --muted:#5A574E; --dim:#514E46;
     /* The d- tokens used to be the dark theme. They now carry the light
        scheme, so every section that referenced them flips in one place.
        --dark is the page canvas, --dtext body copy on it, and so on. */
-    --dark:#FCFCFD; --dark2:#FFFFFF; --dtext:#000000; --dmuted:#5A6472;
-    --accent:#1F6FEB; --accent2:#0B4FC0; --on-accent:#FFFFFF;
+    --dark:#F7F6F2; --dark2:#FFFFFF; --dtext:#1A1A1A; --dmuted:#5A574E;
+    --accent:#1A1A1A; --accent2:#4A463C; --on-accent:#FFFFFF;
     --r-xs:4px; --r-sm:9px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
     --t-1:.15s; --t-2:.22s; --t-3:.32s; --t-4:.5s;
     --border:rgba(26,26,26,0.16); --dborder:rgba(26,26,26,0.16);
     --card:#FFFFFF; --dcard:#FFFFFF;
     --ink-soft:#EDEBE4; --ink-line:rgba(26,26,26,.12);
     --head:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-    --display:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --display:"EB Garamond",Iowan Old Style,Palatino,Georgia,serif;
     --body:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
     --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1); --t-fast:.16s; --t-mid:.32s;
     --accent-border:rgba(26,26,26,.30); --accent-tint:rgba(26,26,26,.08);
-    --grad:#1F6FEB;
+    --grad:#1A1A1A;
   }
   /* Self-hosted, preloaded in <head>. Same two faces as the dashboard. */
   @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:"Figtree";font-style:normal;font-weight:800;font-display:swap;src:url("/assets/fonts/figtree-800.woff2") format("woff2")}@font-face{font-family:"Figtree";font-style:normal;font-weight:900;font-display:swap;src:url("/assets/fonts/figtree-900.woff2") format("woff2")}
+  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
   @font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-400i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
@@ -84,7 +84,7 @@
   *{box-sizing:border-box}
   /* canvas = footer end colour so iOS overscroll / short viewports below the footer never flash white.
      overscroll-behavior-y:none stops the top rubber-band exposing it above the white hero. */
-  html{scroll-behavior:smooth;background-color:#FCFCFD;overscroll-behavior-y:none}
+  html{scroll-behavior:smooth;background-color:#F7F6F2;overscroll-behavior-y:none}
   html,body{margin:0;padding:0}
   /* ONE background for the whole page. Sections used to each paint their own
      white/grey gradient with hairlines between them, which chopped the page
@@ -228,9 +228,9 @@
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   /* 21ch, not 15 — "Your whole business," is 20 characters and was breaking
      after "whole", which left a three-line headline with a stranded word. */
-  .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:900;letter-spacing:-0.04em;line-height:1.07;max-width:21ch;margin:0 auto;color:var(--text)}
+  .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:21ch;margin:0 auto;color:var(--text)}
   .hero h1 .gr{white-space:nowrap;
-    color:var(--text);
+    color:var(--text);font-style:italic;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -266,30 +266,66 @@
   /* ===== the four steps, as cards ===== */
   .pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
     margin:56px auto 0;max-width:940px;position:relative;z-index:4;text-align:left}
-  .pipe-node{position:relative;display:flex;flex-direction:column;gap:11px;padding:20px 18px 18px;
-    background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-lg);
-    box-shadow:0 1px 2px rgba(14,17,22,.04),0 10px 30px -14px rgba(14,17,22,.14);
-    transition:transform var(--t-mid) var(--ease-out),box-shadow var(--t-3),border-color var(--t-3)}
-  .pipe-node{cursor:pointer}
-  .pipe-node:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 26%, transparent);
-    box-shadow:0 1px 2px rgba(14,17,22,.05),0 18px 40px -16px color-mix(in srgb, var(--accent) 30%, transparent)}
-  .pipe-node:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-  /* A quiet arrow that only shows on hover — enough to say "this goes
-     somewhere" without putting a fifth call-to-action on the screen. */
-  .pipe-node::after{content:"→";position:absolute;top:18px;right:18px;font-size:14px;color:var(--muted);
+  .pipeline{counter-reset:step}
+
+  /* The four steps are one sequence, not four products. As white cards with
+     borders and drop shadows they read as a feature grid — and the stock card
+     kit is the thing that fights the serif above it. So: no fill, no border,
+     no shadow. They sit on the paper, and a single hairline runs behind them
+     so the eye reads left to right along a path.
+
+     The numeral does the work the icon tiles were doing, and it does it in the
+     display face, so the sequence is tied to the headline rather than to a
+     row of pale rounded squares. Dropping the icons is the one accessory
+     removed: number, title, line — nothing else competing. */
+  .pipe-node{position:relative;display:flex;flex-direction:column;gap:7px;
+    padding:30px 22px 4px 0;background:none;border:0;border-radius:0;box-shadow:none;
+    cursor:pointer;transition:transform var(--t-2) var(--ease-out)}
+
+  /* the path: a hairline across the row, broken by each step's own paper */
+  .pipeline::before{content:"";position:absolute;left:0;right:0;top:40px;height:1px;
+    background:var(--border);z-index:0}
+  .pipe-node>*{position:relative;z-index:1}
+
+  /* the marker sits ON the line, so the line reads as threaded through it */
+  .pipe-node .pnum{font-family:var(--display);font-style:italic;font-size:30px;
+    font-weight:400;letter-spacing:0;line-height:1;color:var(--text);
+    background:var(--dark);padding:0 14px 0 0;align-self:flex-start;
+    margin-top:-26px;transition:color var(--t-2)}
+
+  .pipe-node .pico{display:none}
+
+  .pipe-node b{font-family:var(--head);font-weight:650;font-size:15px;color:var(--text);
+    letter-spacing:-.012em;display:block;margin-top:6px}
+  .pipe-node span{font-size:13px;line-height:1.55;color:var(--muted);max-width:30ch}
+
+  /* Hover answers the click rather than decorating: the step lifts a little
+     and the arrow appears. No shadow bloom, no border colour change. */
+  .pipe-node:hover{transform:translateY(-2px)}
+  .pipe-node:hover b{text-decoration:underline;text-underline-offset:3px;
+    text-decoration-thickness:1px;text-decoration-color:var(--border)}
+  .pipe-node:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:4px}
+  .pipe-node::after{content:"→";position:absolute;left:0;bottom:-18px;font-size:13px;color:var(--muted);
     opacity:0;transform:translateX(-4px);transition:opacity var(--t-2),transform var(--t-2) var(--ease-out)}
   .pipe-node:hover::after,.pipe-node:focus-visible::after{opacity:1;transform:none}
-  .pipe-node .pnum{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.09em;
-    color:var(--accent);font-style:italic}
-  .pipe-node .pico{width:38px;height:38px;border-radius:var(--r-md);background:var(--ink-soft);
-    display:flex;align-items:center;justify-content:center}
-  .pipe-node .pico svg{width:19px;height:19px;stroke:url(#gradStroke);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .pipe-node b{font-family:var(--head);font-weight:650;font-size:14.5px;color:var(--text);letter-spacing:-.01em;display:block}
-  .pipe-node span{font-size:12.5px;line-height:1.5;color:var(--muted)}
-  @media(max-width:860px){ .pipeline{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media(max-width:460px){ .pipeline{grid-template-columns:minmax(0,1fr);gap:10px}
-    .pipe-node{flex-direction:row;align-items:center;gap:13px;padding:14px 16px}
-    .pipe-node .pnum{display:none} .pipe-node .pico{flex:none} }
+  @media (prefers-reduced-motion: reduce){.pipe-node,.pipe-node::after{transition:none}}
+
+  /* Two rows: one hairline across the whole grid would float between them,
+     so each step carries its own rule instead. */
+  @media(max-width:860px){
+    .pipeline{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:34px}
+    .pipeline::before{display:none}
+    .pipe-node{border-top:1px solid var(--border);padding-top:26px}
+    .pipe-node .pnum{margin-top:-40px;background:var(--dark);padding-right:12px}
+  }
+  /* Stacked, the numeral leads each step down the page — it is the marker
+     now, so hiding it (as the card version did) would leave nothing. */
+  @media(max-width:460px){
+    .pipeline{grid-template-columns:minmax(0,1fr);row-gap:26px}
+    .pipe-node{padding:20px 0 0}
+    .pipe-node .pnum{font-size:25px;margin-top:-34px}
+    .pipe-node span{max-width:none}
+  }
 
 
   /* ===== pricing v2: four plans, credits, Launch Packs, top-ups ===== */
@@ -843,9 +879,9 @@
       <a class="hero-cta" href="#launch">Get started
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="hero-link" href="#how">See how it works</a>
+      <a class="hero-link" href="#how">See how it works →</a>
     </div>
-    <p class="trial-line reveal d3">Free for 7 days. Cancel anytime.</p>
+    <p class="trial-line reveal d3">Free for 7 days · cancel anytime</p>
 
     <!-- Each step is a link to signup, not a div. An <a> is focusable, works
          with Enter, and announces itself as a link — all of which a div with
@@ -886,43 +922,43 @@
     <div class="showcase-card reveal d1">
       <div class="sidefeat boss" data-ai="general" data-crown="1" role="button" tabindex="0" aria-label="HarperLinks, the buddy that runs the whole team. Tap to meet them.">
         <div class="ai-face" data-face="general" data-crown="1"></div>
-        <span class="ai-chat-hint">Meet</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>HarperLinks, the one in charge</h3>
         <p>Your main buddy. It knows what every other employee is up to, answers anything about your business, and is the one you talk to when you don't know who to ask.</p>
       </div>
       <div class="sidefeat" data-ai="sage" role="button" tabindex="0" aria-label="Sage, the content AI. Tap to meet them.">
         <div class="ai-face" data-face="sage"></div>
-        <span class="ai-chat-hint">Meet</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Content on autopilot</h3>
         <p>Sage learns your voice from your website, writes your posts and hashtags, plans the week and runs the publishing calendar.</p>
       </div>
       <div class="sidefeat" data-ai="flynn" role="button" tabindex="0" aria-label="Flynn, the leads AI. Tap to meet them.">
         <div class="ai-face" data-face="flynn"></div>
-        <span class="ai-chat-hint">Meet</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Leads that never slip</h3>
         <p>Flynn captures every enquiry into your CRM, scores it, drafts the follow-up and keeps the pipeline moving to Won.</p>
       </div>
       <div class="sidefeat" data-ai="harper" role="button" tabindex="0" aria-label="Harper, the bookings AI. Tap to meet them.">
         <div class="ai-face" data-face="harper"></div>
-        <span class="ai-chat-hint">Meet</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Bookings, clash-checked</h3>
         <p>Appointments book straight into your calendar — the AI checks availability first, so double-bookings simply can't happen.</p>
       </div>
       <div class="sidefeat" data-ai="riley" role="button" tabindex="0" aria-label="Riley, the support AI. Tap to meet them.">
         <div class="ai-face" data-face="riley"></div>
-        <span class="ai-chat-hint">Meet</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Support that knows your stuff</h3>
         <p>Riley answers customer questions straight from your knowledge base — services, prices, hours — and escalates anything tricky to you instead of guessing.</p>
       </div>
       <div class="sidefeat" data-ai="indi" role="button" tabindex="0" aria-label="Indi, the website AI. Tap to meet them.">
         <div class="ai-face" data-face="indi"></div>
-        <span class="ai-chat-hint">Meet</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>A website, built and guarded</h3>
         <p>Indi writes you a complete site, edits it on request, and security-scans every change — nothing goes live until it passes.</p>
       </div>
       <div class="sidefeat" data-ai="darcy" role="button" tabindex="0" aria-label="Darcy, the automations AI. Tap to meet them.">
         <div class="ai-face" data-face="darcy"></div>
-        <span class="ai-chat-hint">Meet</span>
+        <span class="ai-chat-hint">Meet →</span>
         <h3>Automations that run<span class="soon-tag">+ calls soon</span></h3>
         <p>When a lead lands, workflows fire: follow-ups created, outreach drafted, you notified. AI phone answering is next on the roadmap.</p>
       </div>
@@ -1685,36 +1721,6 @@
     .hw-fab,.hw-fab .px-bot,.hw-fab .px-arm,.hw-fab .px-u,.hw-fab::after,.hw-panel{animation:none!important;transition:none!important}
   }
 
-
-  /* ------------------------------------------------------------------
-     MOTION
-     A fade-and-slide-up on every section as it scrolls past is the default
-     every generated page ships with, and 27 of them was why the site felt
-     cheap: the page never settles, and nothing the movement says is worth
-     saying. Scroll is the reader's action, not an event worth announcing.
-
-     So: one orchestrated moment, on load, in the hero only. Everything below
-     the fold is simply there when you arrive at it. Motion is kept for the
-     things that answer a click — the Meet card opening, the nav condensing —
-     because those show what changed.
-     ------------------------------------------------------------------ */
-  .reveal{opacity:1;transform:none;transition:none}
-  .reveal.in{opacity:1;transform:none}
-  .showcase-card .sidefeat:nth-child(odd),
-  .showcase-card .sidefeat:nth-child(even){transform:none;opacity:1;filter:none}
-
-  /* the one sequence: the hero introduces itself, once, then stops */
-  @media (prefers-reduced-motion: no-preference){
-    .hero h1,.hero .sub,.hero-ctas,.trial-line,.pipeline{
-      opacity:0;transform:translateY(10px);
-      animation:heroIn .62s cubic-bezier(.16,1,.3,1) forwards}
-    .hero h1{animation-delay:.04s}
-    .hero .sub{animation-delay:.14s}
-    .hero-ctas{animation-delay:.22s}
-    .trial-line{animation-delay:.28s}
-    .pipeline{animation-delay:.34s}
-    @keyframes heroIn{to{opacity:1;transform:none}}
-  }
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
