@@ -501,7 +501,10 @@
       radial-gradient(ellipse 85% 62% at 50% -12%,color-mix(in srgb, var(--accent) 7.000000000000001%, transparent),transparent 68%),
       radial-gradient(ellipse 48% 55% at 14% 6%,color-mix(in srgb, var(--accent) 5%, transparent),transparent 70%),
       radial-gradient(ellipse 48% 55% at 86% 10%,color-mix(in srgb, var(--accent) 2.4%, transparent),transparent 70%),
-      linear-gradient(180deg,#EEF2F9 0%,#E8EDF5 100%)}
+      /* The footer was the last cool surface on the page — a blue-grey
+         slab under warm paper, which also set the overscroll colour, so
+         rubber-banding the page flashed the old brand back. */
+      linear-gradient(180deg,#F4F0E2 0%,#EFEADA 100%)}
   .foot-inner{padding:30px 0 50px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;position:relative}
   .foot-inner::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
     background:linear-gradient(90deg,transparent,color-mix(in srgb, var(--accent) 22%, transparent) 30%,color-mix(in srgb, var(--accent) 22%, transparent) 70%,transparent)}
