@@ -15,7 +15,7 @@
     </noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="HarperLinks automates your business — AI employees that learn your website, write your content, run your calendar, capture leads and book appointments." />
-<meta name="theme-color" content="#F7F4E8" />
+<meta name="theme-color" content="#F0EDE4" />
 <link rel="canonical" href="https://harperlinks.com/" />
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
 <meta property="og:title" content="HarperLinks — Your business, on autopilot." />
@@ -40,23 +40,23 @@
        The AI team keep their own colours further down this file. A named
        character having a colour is identity; a button having one is
        decoration. */
-    --bg:#F7F4E8; --text:#1A1A1A; --muted:#5A574E; --dim:#8A867A;
+    --bg:#F0EDE4; --text:#2A2A28; --muted:#5A5B55; --dim:#8A8B83;
     /* The d- tokens used to be the dark theme. They now carry the light
        scheme, so every section that referenced them flips in one place.
        --dark is the page canvas, --dtext body copy on it, and so on. */
-    --dark:#F7F4E8; --dark2:#FFFFFF; --dtext:#1A1A1A; --dmuted:#5A574E;
-    --accent:#1A1A1A; --accent2:#44413A; --on-accent:#FFFFFF;
+    --dark:#F0EDE4; --dark2:#FFFFFF; --dtext:#2A2A28; --dmuted:#5A5B55;
+    --accent:#27453B; --accent2:#426B5C; --on-accent:#FFFFFF;
     --r-xs:4px; --r-sm:9px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
     --t-1:.15s; --t-2:.22s; --t-3:.32s; --t-4:.5s;
-    --border:rgba(62,54,32,0.13); --dborder:rgba(62,54,32,0.13);
+    --border:rgba(39,69,59,0.15); --dborder:rgba(39,69,59,0.15);
     --card:#FFFFFF; --dcard:#FFFFFF;
-    --ink-soft:#EFEADA; --ink-line:rgba(62,54,32,.10);
+    --ink-soft:#E6E2D6; --ink-line:rgba(39,69,59,.11);
     --head:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
     --display:"EB Garamond",Iowan Old Style,Palatino,Georgia,serif;
     --body:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
     --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1); --t-fast:.16s; --t-mid:.32s;
-    --accent-border:rgba(26,26,26,.26); --accent-tint:rgba(26,26,26,.055);
-    --grad:#1A1A1A;
+    --accent-border:rgba(39,69,59,.30); --accent-tint:rgba(39,69,59,.07);
+    --grad:#27453B;
   }
   /* Self-hosted, preloaded in <head>. Same two faces as the dashboard. */
   @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -80,7 +80,7 @@
   *{box-sizing:border-box}
   /* canvas = footer end colour so iOS overscroll / short viewports below the footer never flash white.
      overscroll-behavior-y:none stops the top rubber-band exposing it above the white hero. */
-  html{scroll-behavior:smooth;background-color:#F7F4E8;overscroll-behavior-y:none}
+  html{scroll-behavior:smooth;background-color:#F0EDE4;overscroll-behavior-y:none}
   html,body{margin:0;padding:0}
   /* ONE background for the whole page. Sections used to each paint their own
      white/grey gradient with hairlines between them, which chopped the page
@@ -132,7 +132,10 @@
   .nav-inner{position:relative;width:100%;max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:24px;
     padding:11px 13px 11px 16px;border-radius:var(--r-lg);color:var(--text);animation:navIn .7s var(--ease-out) both;transition:none}
   nav.scrolled{padding:calc(10px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 10px calc(18px + env(safe-area-inset-left))}
-  .logo-slot{display:flex;align-items:center;gap:9px;flex-shrink:0;transition:transform var(--t-3) cubic-bezier(.34,1.56,.64,1)}
+  /* The mark stands alone now, so the 9px gap that separated it from the
+     wordmark is dead space, and 15x20 was a size chosen to sit politely
+     beside type rather than to be the logo. */
+  .logo-slot{display:flex;align-items:center;gap:0;flex-shrink:0;transition:transform var(--t-3) cubic-bezier(.34,1.56,.64,1)}
   .logo-slot:hover{transform:scale(1.04)}
   /* The real brand mark. What used to sit here was a simplified 36x36
      stand-in drawn inline; the actual artwork is the interlocking glossy
@@ -142,7 +145,7 @@
   .brandmark{display:inline-block;background:url("assets/logo-mark-sm.png") center/contain no-repeat;
     aspect-ratio:534/697}
   .hero-lockup-mark.brandmark{background-image:url("assets/logo-mark.png")}
-  .logo-mark{width:21px;height:27px;display:block}
+  .logo-mark{width:24px;height:31px;display:block}
   .logo-word{font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:-0.01em}
   .logo-word b{color:var(--text);font-weight:800}
   .nav-links-desk{display:flex;gap:32px;position:absolute;left:50%;transform:translateX(-50%)}
@@ -221,7 +224,7 @@
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:15ch;margin:0 auto;color:var(--text)}
   .hero h1 .gr{white-space:nowrap;
-    background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic;
+    background:#27453B;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -442,7 +445,7 @@
   .price-for{font-size:12.5px;color:var(--dmuted);margin-top:3px;min-height:2.4em}
   .price-amt{display:flex;align-items:baseline;gap:6px;margin:16px 0 2px}
   .price-amt b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-0.03em;line-height:1;color:var(--text)}
-  .price-card.featured .price-amt b{background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
+  .price-card.featured .price-amt b{background:#27453B;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
   .price-amt span{color:var(--dmuted);font-size:14px}
   .price-sub{color:var(--dmuted);font-size:12.5px;margin-bottom:20px}
   .price-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
@@ -495,7 +498,7 @@
   .cta .wrap{position:relative}
   .cta-logo{display:none}
   .cta h2{font-size:clamp(32px,5.2vw,58px);font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
-  .cta h2 .gr{background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
+  .cta h2 .gr{background:#27453B;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
   .cta p{color:var(--muted);font-size:clamp(16px,2.1vw,20px);max-width:580px;margin:0 auto 36px;line-height:1.6}
 
   /* footer carries the CTA's glow down and fades it out — no flat black slab */
@@ -507,7 +510,7 @@
       /* The footer was the last cool surface on the page — a blue-grey
          slab under warm paper, which also set the overscroll colour, so
          rubber-banding the page flashed the old brand back. */
-      linear-gradient(180deg,#F4F0E2 0%,#EFEADA 100%)}
+      linear-gradient(180deg,#E9E6DB 0%,#E2DED1 100%)}
   .foot-inner{padding:30px 0 50px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;position:relative}
   .foot-inner::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
     background:linear-gradient(90deg,transparent,color-mix(in srgb, var(--accent) 22%, transparent) 30%,color-mix(in srgb, var(--accent) 22%, transparent) 70%,transparent)}
@@ -641,7 +644,7 @@
   /* ===== design pass v2 ===== */
   /* logo lockup: wordmark first, the mark raised after it — the new brand */
   .logo-slot{flex-direction:row-reverse;gap:3px;min-height:44px;align-items:center}
-  .logo-slot .logo-mark{width:15px;height:20px;align-self:flex-start;margin-top:1px}
+  .logo-slot .logo-mark{width:22px;height:28px;align-self:center;margin-top:0}
   /* nav: settles in on load, tightens on scroll */
   #nav{transition:padding var(--t-4) var(--ease),box-shadow var(--t-4) var(--ease);animation:navDrop .6s var(--ease-out) both}
   @keyframes navDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
@@ -679,20 +682,20 @@
     transform:translateX(103%);transition:transform var(--t-4) var(--ease-out)}
   .agent-panel.open{transform:none}
   .agent-panel::before{content:"";position:absolute;inset:0 0 auto;height:160px;pointer-events:none;
-    background:radial-gradient(ellipse 90% 100% at 50% -20%,color-mix(in srgb, var(--ap-accent,#5B4BE8) 16%, transparent),transparent 70%)}
+    background:radial-gradient(ellipse 90% 100% at 50% -20%,color-mix(in srgb, var(--ap-accent,#27453B) 16%, transparent),transparent 70%)}
   .ap-close{position:absolute;top:18px;right:20px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(14,17,22,.12);
     background:#fff;font-size:19px;color:#6B7280;cursor:pointer;transition:color var(--t-2),transform var(--t-2)}
   .ap-close:hover{color:var(--text);transform:rotate(90deg)}
   .ap-face{width:96px;height:96px}
   .ap-face svg{width:100%;height:100%}
   .ap-name{font-family:var(--head);font-size:30px;font-weight:750;letter-spacing:-.02em}
-  .ap-role{font-size:14px;font-weight:650;color:var(--ap-accent,#5B4BE8);margin:-6px 0 6px}
+  .ap-role{font-size:14px;font-weight:650;color:var(--ap-accent,#27453B);margin:-6px 0 6px}
   .ap-list{list-style:none;padding:0;margin:4px 0 10px;display:flex;flex-direction:column;gap:11px}
   .ap-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.55;color:var(--dmuted,#55606E)}
   .ap-list li::before{content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;
-    background:var(--ap-accent,#5B4BE8)}
-  .ap-ask{margin-top:auto;justify-content:center;background:var(--ap-accent,#5B4BE8)!important}
+    background:var(--ap-accent,#27453B)}
+  .ap-ask{margin-top:auto;justify-content:center;background:var(--ap-accent,#27453B)!important}
   .agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,.agent-panel .ap-list,.agent-panel .ap-ask{
     opacity:0;transform:translateY(12px);transition:opacity var(--t-4),transform var(--t-4) var(--ease-out)}
   .agent-panel.open .ap-face{opacity:1;transform:none;transition-delay:.18s}
@@ -1505,8 +1508,8 @@
   .hw-fab .px-wrap{display:block;line-height:0;will-change:transform;backface-visibility:hidden}
   .hw-fab .px-wrap.easeback{transition:transform var(--t-3) var(--ease-out)}
   .hw-fab .px-bot{width:100%;height:auto;display:block;transform-origin:50% 90%;
-    filter:drop-shadow(1.2px 0 0 #1B2550) drop-shadow(-1.2px 0 0 #1B2550)
-           drop-shadow(0 1.2px 0 #1B2550) drop-shadow(0 -1.2px 0 #1B2550)
+    filter:drop-shadow(1.2px 0 0 #27453B) drop-shadow(-1.2px 0 0 #27453B)
+           drop-shadow(0 1.2px 0 #27453B) drop-shadow(0 -1.2px 0 #27453B)
            drop-shadow(0 10px 16px rgba(27,37,80,.25));
     animation:hwBob 3.4s ease-in-out infinite}
   @keyframes hwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -1518,7 +1521,7 @@
   @keyframes hwBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
   .hw-fab:hover .px-bot{animation:hwBob 3.4s ease-in-out infinite, hwExcite .6s var(--ease-out)}
   @keyframes hwExcite{0%{transform:scale(1,1)}30%{transform:scale(1.14,.84) rotate(-4deg)}60%{transform:scale(.92,1.1) rotate(3deg)}80%{transform:scale(1.05,.97)}100%{transform:scale(1,1)}}
-  .hw-fab:hover .px-c,.hw-fab:hover .px-u{filter:brightness(1.35) drop-shadow(0 0 1px #5FE9F7)}
+  .hw-fab:hover .px-c,.hw-fab:hover .px-u{filter:brightness(1.35) drop-shadow(0 0 1px #D7E0D9)}
   .hw-fab .px-arm{transform-box:view-box;transform-origin:21px 17px}
   .hw-fab:hover .px-arm{animation:hwWave .7s ease-in-out}
   @keyframes hwWave{0%,100%{transform:rotate(0)}30%{transform:rotate(-24deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-14deg)}}
@@ -1536,14 +1539,14 @@
   .px-bot .face-hurt{display:none}
   .px-bot.hurt .face-normal{display:none}
   .px-bot.hurt .face-hurt{display:block}
-  .hw-hint{position:absolute;bottom:76px;right:0;background:#1B2550;color:#fff;padding:8px 12px;border-radius:var(--r-sm);
+  .hw-hint{position:absolute;bottom:76px;right:0;background:#27453B;color:#fff;padding:8px 12px;border-radius:var(--r-sm);
     font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transform:translateX(8px);
     transition:opacity var(--t-2),transform var(--t-2);z-index:1501;font-weight:600}
   .hw-fab:hover .hw-hint{opacity:1;transform:translateX(0)}
   .px-say{position:fixed;left:0;top:0;z-index:1502;pointer-events:none;white-space:nowrap;
-    font-family:var(--head);font-weight:800;font-size:11.5px;color:#1B2550;
-    background:#FFFFFF;border:2px solid #1B2550;border-radius:var(--r-sm);padding:4px 10px;
-    box-shadow:2.5px 2.5px 0 #1B2550;will-change:transform,opacity}
+    font-family:var(--head);font-weight:800;font-size:11.5px;color:#27453B;
+    background:#FFFFFF;border:2px solid #27453B;border-radius:var(--r-sm);padding:4px 10px;
+    box-shadow:2.5px 2.5px 0 #27453B;will-change:transform,opacity}
   @keyframes hwDizzy{0%{transform:rotate(9deg)}30%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}100%{transform:rotate(0)}}
 
   .hw-panel{position:fixed;z-index:1499;width:min(360px,calc(100vw - 32px));max-height:min(520px,calc(100vh - 16px));
@@ -1554,8 +1557,8 @@
   .hw-panel.flip{transform-origin:bottom left}
   .hw-panel.open{opacity:1;transform:translate3d(0,0,0);pointer-events:auto}
   .hw-head{padding:11px 14px;display:flex;align-items:center;gap:10px;
-    background:linear-gradient(100deg,color-mix(in srgb,var(--hwa,#3E7BEA) 12%,#fff),color-mix(in srgb, var(--accent) 5%, transparent));
-    border-bottom:2px solid color-mix(in srgb,var(--hwa,#3E7BEA) 35%,rgba(14,17,22,.08));
+    background:linear-gradient(100deg,color-mix(in srgb,var(--hwa,#2F6FB5) 12%,#fff),color-mix(in srgb, var(--accent) 5%, transparent));
+    border-bottom:2px solid color-mix(in srgb,var(--hwa,#2F6FB5) 35%,rgba(14,17,22,.08));
     font-weight:700;font-size:14.5px;color:var(--text)}
   .hw-head button{background:none;border:none;color:var(--dim);font-size:19px;cursor:pointer;line-height:1;min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center}
   .hw-head button:hover{color:var(--text)}
@@ -1650,30 +1653,30 @@
 
   /* ---- the AI team: one pixel body, four coats of paint ---- */
   var TEAM = {
-    general:{ name:"Ask HarperLinks", role:"the whole team", accent:"#5B4BE8",
-      pal:{B:"#5B4BE8",L:"#9A90F5",D:"#3E2FC7",P:"#E84393"}, greet:null },
-    sage:{ name:"Sage", role:"Social Media Manager", accent:"#22C55E",
-      pal:{B:"#22C55E",L:"#7DE6A8",D:"#168945",P:"#3E7BEA"},
+    general:{ name:"Ask HarperLinks", role:"the whole team", accent:"#27453B",
+      pal:{B:"#27453B",L:"#889993",D:"#22362F",P:"#BC3F76"}, greet:null },
+    sage:{ name:"Sage", role:"Social Media Manager", accent:"#2E8B57",
+      pal:{B:"#2E8B57",L:"#8CBFA3",D:"#276241",P:"#2F6FB5"},
       greet:"Hey! I'm Sage — I write posts, plan content weeks and run publishing calendars. Ask me anything about content, or paste your website and I'll pitch you post ideas in YOUR voice." },
-    flynn:{ name:"Flynn", role:"Sales & Leads", accent:"#F59E0B",
-      pal:{B:"#F59E0B",L:"#FBC55A",D:"#C57F07",P:"#E84393"},
+    flynn:{ name:"Flynn", role:"Sales & Leads", accent:"#C07C18",
+      pal:{B:"#C07C18",L:"#DCB780",D:"#845919",P:"#BC3F76"},
       greet:"G'day — Flynn. Leads, follow-ups, pipelines: my thing. Ask me why leads go cold, or share your website and I'll tell you where enquiries are probably slipping." },
-    harper:{ name:"Harper", role:"AI Receptionist", accent:"#3E7BEA",
-      pal:{B:"#3E7BEA",L:"#82ACF6",D:"#2E5BC2",P:"#E84393"},
+    harper:{ name:"Harper", role:"AI Receptionist", accent:"#2F6FB5",
+      pal:{B:"#2F6FB5",L:"#8DB0D6",D:"#27507D",P:"#BC3F76"},
       greet:"Hi, Harper here — bookings and the front desk are mine. Double-bookings, no-shows, after-hours enquiries… ask away, or show me your website and I'll sketch your booking flow." },
-    riley:{ name:"Riley", role:"Customer Support", accent:"#EF4444",
-      pal:{B:"#EF4444",L:"#F79090",D:"#BE2626",P:"#3E7BEA"},
+    riley:{ name:"Riley", role:"Customer Support", accent:"#C4452F",
+      pal:{B:"#C4452F",L:"#DF998D",D:"#873627",P:"#2F6FB5"},
       greet:"Hey, Riley here — customer questions are my job. Ask how AI support actually works, or what happens when a question's too tricky (answer: it comes straight to you, never a guess)." },
-    indi:{ name:"Indi", role:"Website Builder", accent:"#E84393",
-      pal:{B:"#E84393",L:"#F27DB8",D:"#BE2A72",P:"#3E7BEA"},
+    indi:{ name:"Indi", role:"Website Builder", accent:"#BC3F76",
+      pal:{B:"#BC3F76",L:"#DA95B4",D:"#823255",P:"#2F6FB5"},
       greet:"Indi — I build websites. Complete one-pagers, edited on request, security-scanned before anything goes live. Show me your current site and I'll tell you what I'd improve." },
-    darcy:{ name:"Darcy", role:"Automations & Reports", accent:"#8B5CF6",
-      pal:{B:"#8B5CF6",L:"#B39BF8",D:"#6A3ED2",P:"#E84393"},
+    darcy:{ name:"Darcy", role:"Automations & Reports", accent:"#7049A8",
+      pal:{B:"#7049A8",L:"#B09BCF",D:"#513875",P:"#BC3F76"},
       greet:"Darcy — I make things run themselves. \"When a lead lands, do X\" is my favourite sentence. Ask about automations, or share your site and I'll pick the 3 that'd save you most." },
   };
   var currentPersona = "general";
   /* the movable assistant's own palette: HarperLinks indigo, not plain blue */
-  var FAB_INK = { B:"#5B4BE8", L:"#9A90F5", D:"#3E2FC7", P:"#E84393" };
+  var FAB_INK = { B:"#27453B", L:"#889993", D:"#22362F", P:"#BC3F76" };
   var greeted = {};
 
   /* ---- the robot, pixel by pixel (same little guy as the dashboard) ---- */
@@ -1707,12 +1710,12 @@
     ".........BBBB..BBBB.........",
     ".........DDDD..DDDD........."
   ];
-  var INK = { B:"#3E7BEA", L:"#82ACF6", D:"#2E5BC2", S:"#0E1430", C:"#5FE9F7", U:"#5FE9F7", P:"#E84393" };
+  var INK = { B:"#2F6FB5", L:"#8DB0D6", D:"#27507D", S:"#0E1430", C:"#D7E0D9", U:"#D7E0D9", P:"#BC3F76" };
   /* render the bot in any palette — the team cards reuse this */
   /* The crown replaces the aerial on the top three rows — three points and a
      band with a gem. Only the HarperLinks buddy wears one, so the boss is
      recognisable at a glance. */
-  var CROWN_GOLD="#F6C445", CROWN_DEEP="#D79B12", CROWN_GEM="#E84393";
+  var CROWN_GOLD="#F6C445", CROWN_DEEP="#D79B12", CROWN_GEM="#BC3F76";
   function crownRects(){
     var out="", x;
     [9,13,17].forEach(function(px){ out+=rect(px,0,CROWN_GOLD); });
@@ -1961,7 +1964,7 @@
     hurtT=setTimeout(function(){botEl.classList.remove('hurt');},ms||500);
   }
   var dustLayer=null;
-  var DUST_INKS=["#4D7CF0","#8FB2F8","#5FE9F7","#4458D8"];
+  var DUST_INKS=["#4D7CF0","#8FB2F8","#D7E0D9","#4458D8"];
   function dust(cx,cy,dvx,dvy,n,spread){
     if(isMobile)n=Math.ceil(n*.5);
     if(!dustLayer){dustLayer=document.createElement('div');
@@ -2114,14 +2117,14 @@
      the obvious thing — the buddy changes colour. The chat is still there
      on the floating buddy, bottom right. */
   var COATS = [
-    { B:"#5B4BE8", L:"#9A90F5", D:"#3E2FC7", P:"#E84393" },  // HarperLinks violet
-    { B:"#E84393", L:"#F27DB8", D:"#BE2A72", P:"#3E7BEA" },  // pink
-    { B:"#F59E0B", L:"#FBC55A", D:"#C57F07", P:"#E84393" },  // amber
-    { B:"#14B8A6", L:"#5BD6C6", D:"#0E8A7B", P:"#E84393" },  // teal
-    { B:"#0EA5E9", L:"#67CDF5", D:"#0777AE", P:"#E84393" },  // sky
-    { B:"#EF4444", L:"#F79090", D:"#BE2626", P:"#3E7BEA" },  // red
-    { B:"#22C55E", L:"#7BE0A0", D:"#15924A", P:"#E84393" },  // green
-    { B:"#0E1430", L:"#39406B", D:"#070B1C", P:"#5FE9F7" }   // midnight
+    { B:"#27453B", L:"#889993", D:"#22362F", P:"#BC3F76" },  // HarperLinks violet
+    { B:"#BC3F76", L:"#DA95B4", D:"#823255", P:"#2F6FB5" },  // pink
+    { B:"#C07C18", L:"#DCB780", D:"#845919", P:"#BC3F76" },  // amber
+    { B:"#14B8A6", L:"#5BD6C6", D:"#0E8A7B", P:"#BC3F76" },  // teal
+    { B:"#0EA5E9", L:"#67CDF5", D:"#0777AE", P:"#BC3F76" },  // sky
+    { B:"#C4452F", L:"#DF998D", D:"#873627", P:"#2F6FB5" },  // red
+    { B:"#2E8B57", L:"#7BE0A0", D:"#15924A", P:"#BC3F76" },  // green
+    { B:"#0E1430", L:"#39406B", D:"#070B1C", P:"#D7E0D9" }   // midnight
   ];
   function paintFace(el){
     var crowned = el.dataset.crown === "1";
