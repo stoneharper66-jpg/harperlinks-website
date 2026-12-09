@@ -1874,6 +1874,41 @@
     .faq2-list{max-height:none}
     .faq2-pane{padding:18px 14px 8px}
   }
+
+  /* ------------------------------------------------------------------
+     ONE ROBOT, SEVEN data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M2 13V4l5 4 5-7 5 7 5-4v9z' fill='%23000'/%3E%3C/svg%3ES
+     Each card used to draw its own coloured robot, so telling them apart
+     meant learning seven colour schemes. They are one team, so they are
+     one face — the pixel head, in ink — and the crown is what says who you
+     are talking to. The crown is a mask, not seven images, so the colour is
+     a single custom property per card.
+     ------------------------------------------------------------------ */
+  .ai-face{overflow:visible}
+  .ai-face svg{display:none}
+  .ai-face::after{
+    content:"";position:absolute;inset:11px;
+    background:url("/assets/robot-head.png") center/contain no-repeat;
+    image-rendering:pixelated;
+  }
+  .ai-face::before{
+    content:"";position:absolute;left:50%;top:-9px;width:26px;height:15px;
+    transform:translateX(-50%);
+    background:var(--crown,#1A1A1A);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M2 13V4l5 4 5-7 5 7 5-4v9z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M2 13V4l5 4 5-7 5 7 5-4v9z' fill='%23000'/%3E%3C/svg%3E") center/contain no-repeat;
+    transition:transform var(--t-3) var(--ease-out);
+  }
+  .sidefeat:hover .ai-face::before{transform:translateX(-50%) translateY(-2px) rotate(-5deg)}
+  @media (prefers-reduced-motion: reduce){.sidefeat:hover .ai-face::before{transform:translateX(-50%)}}
+
+  /* who is who */
+  .sidefeat[data-ai="general"] .ai-face{--crown:#F6C445}
+  .sidefeat[data-ai="sage"]    .ai-face{--crown:#22C55E}
+  .sidefeat[data-ai="flynn"]   .ai-face{--crown:#F59E0B}
+  .sidefeat[data-ai="harper"]  .ai-face{--crown:#3E7BEA}
+  .sidefeat[data-ai="riley"]   .ai-face{--crown:#EF4444}
+  .sidefeat[data-ai="indi"]    .ai-face{--crown:#E84393}
+  .sidefeat[data-ai="darcy"]   .ai-face{--crown:#8B5CF6}
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
