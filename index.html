@@ -1886,8 +1886,8 @@
   .ai-face{overflow:visible}
   .ai-face svg{display:none}
   .ai-face::after{
-    content:"";position:absolute;inset:11px;
-    background:url("/assets/robot-head.png") center/contain no-repeat;
+    content:"";position:absolute;inset:13px 11px auto;height:30px;
+    background:url("/assets/robot-head.png") top center/contain no-repeat;
     image-rendering:pixelated;
   }
   .ai-face::before{
@@ -1914,7 +1914,7 @@
      under it. A crown sits ON a head: its base now overlaps the top row of
      the robot's skull by a few pixels, which is also what stops it reading as
      a separate floating object. */
-  .ai-face::before{top:3px;width:24px;height:13px}
+  .ai-face::before{top:-2px;width:21px;height:15px}
 
   /* The Meet panel drew its own robot — a different element from the card
      avatar, which is why the card changed and this one stayed purple. Same
@@ -1922,12 +1922,12 @@
   .ap-face{position:relative}
   .ap-face svg{display:none}
   .ap-face::after{
-    content:"";position:absolute;inset:14px 0 0;
-    background:url("/assets/robot-head.png") center/contain no-repeat;
+    content:"";position:absolute;inset:26px 0 auto;height:70px;
+    background:url("/assets/robot-head.png") top center/contain no-repeat;
     image-rendering:pixelated;
   }
   .ap-face::before{
-    content:"";position:absolute;left:50%;top:6px;width:26px;height:14px;
+    content:"";position:absolute;left:50%;top:0;width:50px;height:36px;
     transform:translateX(-50%);z-index:1;
     background:var(--ap-accent,#1A1A1A);
     -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%207%205%27%20shape-rendering%3D%27crispEdges%27%20fill%3D%27%23000%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%271%27%20width%3D%271%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%271%27%20width%3D%273%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%271%27%20width%3D%271%27%20height%3D%271%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%272%27%20width%3D%277%27%20height%3D%273%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
