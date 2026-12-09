@@ -722,9 +722,9 @@
   .signup-card input:focus,.signup-card select:focus,.signup-card textarea:focus{
     border-color:var(--accent);box-shadow:0 0 0 3.5px color-mix(in srgb, var(--accent) 13%, transparent)}
   /* socials: quiet ink chips — the brands don't get to shout in our footer */
-  .soc{background:none;border:1px solid var(--border,rgba(14,17,22,.12));border-radius:var(--r-md);color:#6B7280;box-shadow:none}
-  .soc svg path{fill:currentColor!important}
-  .soc:hover{color:var(--text);border-color:rgba(14,17,22,.3);transform:translateY(-2px)}
+  
+  
+  
   /* the agent sheet: half the screen, sliding in, text fading up after it */
   /* The employee card. It sits in the MIDDLE of a blurred page, not as a
      side drawer — the page behind stays recognisable but clearly parked, and
@@ -1721,6 +1721,76 @@
     .hw-fab,.hw-fab .px-bot,.hw-fab .px-arm,.hw-fab .px-u,.hw-fab::after,.hw-panel{animation:none!important;transition:none!important}
   }
 
+
+  /* All five the same tile: 40px rounded square, each wearing its own brand
+     colour. --sglyph is per-mark because a glyph-only logo (Instagram,
+     TikTok) needs padding inside the tile and a self-contained one
+     (Facebook, YouTube) already brings its own shape and must fill it. */
+  .socials{gap:10px}
+  .soc{width:40px;height:40px;border-radius:12px}
+
+  /* ------------------------------------------------------------------
+     CARDS ON PAPER
+     The feature cards still carried `0 20px 50px rgba(0,0,0,.45)` — a
+     shadow written when this site had a dark background. Half-opacity
+     black under a white card on a cream page doesn't read as depth, it
+     reads as a grey smudge, which is why the cards looked stuck on rather
+     than sitting on the page.
+
+     A shadow is the absence of light, so it takes the colour of the
+     surface it falls on. On #F7F6F2 that is warm, not neutral black. Three
+     layers: a contact edge, a close ambient, and a wide soft one that does
+     most of the work of lifting it off the paper.
+     ------------------------------------------------------------------ */
+  .sidefeat{
+    background:#FFFEFC;
+    border:1px solid rgba(60,54,42,.08);
+    box-shadow:
+      0 1px 1px rgba(60,54,42,.04),
+      0 6px 14px -8px rgba(60,54,42,.16),
+      0 26px 50px -26px rgba(60,54,42,.26);
+    transition:transform var(--t-3) var(--ease-out),box-shadow var(--t-3) var(--ease-out);
+  }
+  .sidefeat:hover{
+    transform:translateY(-4px);
+    box-shadow:
+      0 1px 1px rgba(60,54,42,.05),
+      0 10px 22px -10px rgba(60,54,42,.2),
+      0 40px 70px -30px rgba(60,54,42,.3);
+  }
+  @media (prefers-reduced-motion: reduce){.sidefeat{transition:none}.sidefeat:hover{transform:none}}
+
+  /* The signup block was a white panel dropped onto the paper. It is the
+     same page as everything else, so it uses the same ground and earns its
+     edge from a rule rather than from a change of colour. */
+  .signup-card,.signup-done{
+    background:var(--dark);
+    border:1px solid rgba(60,54,42,.14);
+    box-shadow:0 1px 1px rgba(60,54,42,.03),0 20px 44px -28px rgba(60,54,42,.22);
+  }
+  /* the fields keep the white so they still read as things you type into */
+  .signup-card input,.signup-card select,.signup-card textarea{background:#FFFEFC}
+
+  /* Five marks, five different native shapes: Instagram and TikTok are
+     app-icon squares with a white glyph, Facebook and Telegram are circles,
+     YouTube is a rounded rectangle. Facebook's "f" and Telegram's plane are
+     punched OUT of their shape rather than drawn on top, so putting them on
+     a tile of their own brand colour makes them vanish — tried it, they came
+     out as plain blue discs.
+
+     So the tile is what gets standardised, not the artwork. Every one is the
+     same 40px rounded square at the same radius. The ones that carry their
+     own colour sit on the card white with a hairline, which is also what
+     stops a white Facebook circle disappearing into cream paper. Each logo
+     keeps the colours it is actually meant to have. */
+  .soc[data-id="facebook"],
+  .soc[data-id="telegram"],
+  .soc[data-id="youtube"]{
+    background:#FFFEFC;
+    border:1px solid rgba(60,54,42,.1);
+  }
+  .soc{box-shadow:0 1px 1px rgba(60,54,42,.04),0 4px 10px -6px rgba(60,54,42,.2)}
+  .soc:hover{box-shadow:0 1px 1px rgba(60,54,42,.05),0 10px 20px -8px rgba(60,54,42,.3)}
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
