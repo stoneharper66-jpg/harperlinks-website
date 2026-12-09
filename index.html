@@ -1639,7 +1639,21 @@
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
 <div class="hw-panel" id="hwPanel" role="dialog" aria-label="HarperLinks assistant">
-  <div class="agent-veil" id="agentVeil" aria-hidden="true"></div>
+  <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><i id="hwRole"></i></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)">🔊</button><button id="hwClose" aria-label="Close chat">×</button></div>
+  <div class="hw-msgs" id="hwMsgs"></div>
+  <form class="hw-form" id="hwForm">
+    <input id="hwInput" type="text" placeholder="What would you like to know?" maxlength="500" autocomplete="off" />
+    <button type="submit">Ask</button>
+  </form>
+</div>
+
+<!-- The "Meet" panel for an AI employee. It must be a direct child of <body>:
+     it is position:fixed, and a fixed element is positioned against its nearest
+     transformed ancestor, not the viewport. These two had ended up nested
+     inside .hw-panel, which is permanently transformed (scale + translate) and
+     carries will-change — so clicking Meet drew the panel thousands of pixels
+     down the page while the veil locked scrolling. The page looked frozen. -->
+<div class="agent-veil" id="agentVeil" aria-hidden="true"></div>
 <aside class="agent-panel" id="agentPanel" role="dialog" aria-modal="true" aria-label="About this AI employee">
   <button class="ap-close" aria-label="Close">×</button>
   <div class="ap-face" aria-hidden="true"></div>
@@ -1648,13 +1662,6 @@
   <ul class="ap-list"></ul>
   <button class="ap-ask hero-cta"></button>
 </aside>
-<div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><i id="hwRole"></i></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)">🔊</button><button id="hwClose" aria-label="Close chat">×</button></div>
-  <div class="hw-msgs" id="hwMsgs"></div>
-  <form class="hw-form" id="hwForm">
-    <input id="hwInput" type="text" placeholder="What would you like to know?" maxlength="500" autocomplete="off" />
-    <button type="submit">Ask</button>
-  </form>
-</div>
 
 <script>
 (function(){
