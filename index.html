@@ -125,7 +125,10 @@
   nav.scrolled .nav-glass{opacity:1}
   @keyframes navIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
   @keyframes linkIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-  @keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 28.000000000000004%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 13.2%, transparent))}50%{filter:drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 70%, transparent)) drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 24%, transparent))}}
+    /* logoPulse glowed with var(--accent). That was a blue halo when the
+     accent was blue; with an ink accent it is a grey smudge around a
+     black glyph. The mark holds its own on cream without help. */
+  @keyframes logoPulse{0%,100%{opacity:1}50%{opacity:.88}}
   .nav-inner{position:relative;width:100%;max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:24px;
     padding:11px 13px 11px 16px;border-radius:var(--r-lg);color:var(--text);animation:navIn .7s var(--ease-out) both;transition:none}
   nav.scrolled{padding:calc(10px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 10px calc(18px + env(safe-area-inset-left))}
@@ -137,9 +140,9 @@
      recovered from git, trimmed and resized. It is 3:2, so a square box
      would letterbox it, and it carries its own glow, so no drop-shadow. */
   .brandmark{display:inline-block;background:url("assets/logo-mark-sm.png") center/contain no-repeat;
-    aspect-ratio:721/529}
+    aspect-ratio:534/697}
   .hero-lockup-mark.brandmark{background-image:url("assets/logo-mark.png")}
-  .logo-mark{width:30px;height:22px;display:block}
+  .logo-mark{width:21px;height:27px;display:block}
   .logo-word{font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:-0.01em}
   .logo-word b{color:var(--text);font-weight:800}
   .nav-links-desk{display:flex;gap:32px;position:absolute;left:50%;transform:translateX(-50%)}
@@ -638,7 +641,7 @@
   /* ===== design pass v2 ===== */
   /* logo lockup: wordmark first, the mark raised after it — the new brand */
   .logo-slot{flex-direction:row-reverse;gap:3px;min-height:44px;align-items:center}
-  .logo-slot .logo-mark{width:21px;height:15px;align-self:flex-start;margin-top:1px}
+  .logo-slot .logo-mark{width:15px;height:20px;align-self:flex-start;margin-top:1px}
   /* nav: settles in on load, tightens on scroll */
   #nav{transition:padding var(--t-4) var(--ease),box-shadow var(--t-4) var(--ease);animation:navDrop .6s var(--ease-out) both}
   @keyframes navDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
