@@ -224,7 +224,7 @@
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
   .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:15ch;margin:0 auto;color:var(--text)}
   .hero h1 .gr{white-space:nowrap;
-    background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic;
+    color:var(--text);font-style:italic;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -267,7 +267,7 @@
   .pipe-node:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 26%, transparent);
     box-shadow:0 1px 2px rgba(14,17,22,.05),0 18px 40px -16px color-mix(in srgb, var(--accent) 30%, transparent)}
   .pipe-node .pnum{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.09em;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
+    color:var(--accent);font-style:italic}
   .pipe-node .pico{width:38px;height:38px;border-radius:var(--r-md);background:var(--ink-soft);
     display:flex;align-items:center;justify-content:center}
   .pipe-node .pico svg{width:19px;height:19px;stroke:url(#gradStroke);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -417,7 +417,7 @@
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:980px;margin:0 auto}
   .step{text-align:center;padding:0 8px;position:relative}
   .snum{font-family:var(--head);font-size:48px;font-weight:700;line-height:1.12;margin-bottom:12px;padding-bottom:.06em;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
+    color:var(--accent);font-style:italic}
   .step h3{font-size:21px;font-weight:600;margin-bottom:10px;min-height:2.2em;color:var(--text)}
   .step p{color:var(--dmuted);font-size:15px;line-height:1.65;max-width:30ch;margin:0 auto}
   .step:not(:last-child)::after{content:"";position:absolute;top:28px;right:-38px;width:44px;height:14px;transform:translateY(-50%);
@@ -445,7 +445,11 @@
   .price-for{font-size:12.5px;color:var(--dmuted);margin-top:3px;min-height:2.4em}
   .price-amt{display:flex;align-items:baseline;gap:6px;margin:16px 0 2px}
   .price-amt b{font-family:var(--head);font-weight:800;font-size:44px;letter-spacing:-0.03em;line-height:1;color:var(--text)}
-  .price-card.featured .price-amt b{background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
+  /* No background-clip here any more. Clipping a FLAT colour to text is
+     just that colour with extra steps — and with the italic I added it
+     also cropped the last glyph, because an oblique overhangs its own
+     box and the clip has no idea. Plain colour, italic kept. */
+  .price-card.featured .price-amt b{color:var(--text);font-style:italic;padding-right:.06em}
   .price-amt span{color:var(--dmuted);font-size:14px}
   .price-sub{color:var(--dmuted);font-size:12.5px;margin-bottom:20px}
   .price-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
@@ -498,7 +502,7 @@
   .cta .wrap{position:relative}
   .cta-logo{display:none}
   .cta h2{font-size:clamp(32px,5.2vw,58px);font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
-  .cta h2 .gr{background:#1A1A1A;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-style:italic}
+  .cta h2 .gr{color:var(--text);font-style:italic}
   .cta p{color:var(--muted);font-size:clamp(16px,2.1vw,20px);max-width:580px;margin:0 auto 36px;line-height:1.6}
 
   /* footer carries the CTA's glow down and fades it out — no flat black slab */
@@ -1688,7 +1692,11 @@
   };
   var currentPersona = "general";
   /* the movable assistant's own palette: HarperLinks indigo, not plain blue */
-  var FAB_INK = { B:"#1A1A1A", L:"#9A90F5", D:"#3E2FC7", P:"#E84393" };
+  /* The floating robot has his OWN ink table, separate from the `general`
+     entry in the cast — which is why fixing that one made him correct on
+     click and left him black at rest. Same collision as before: his base
+     had been swept up by an accent change while L and D stayed violet. */
+  var FAB_INK = { B:"#5B4BE8", L:"#9A90F5", D:"#3E2FC7", P:"#E84393" };
   var greeted = {};
 
   /* ---- the robot, pixel by pixel (same little guy as the dashboard) ---- */
