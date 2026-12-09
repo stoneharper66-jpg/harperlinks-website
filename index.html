@@ -226,7 +226,9 @@
   @keyframes heroGlowPulse{0%,100%{filter:drop-shadow(0 0 20px color-mix(in srgb, var(--accent) 40%, transparent)) drop-shadow(0 0 44px color-mix(in srgb, var(--accent) 15%, transparent))}
     50%{filter:drop-shadow(0 0 36px color-mix(in srgb, var(--accent) 75%, transparent)) drop-shadow(0 0 70px color-mix(in srgb, var(--accent) 27%, transparent))}}
   @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-  .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:15ch;margin:0 auto;color:var(--text)}
+  /* 21ch, not 15 — "Your whole business," is 20 characters and was breaking
+     after "whole", which left a three-line headline with a stranded word. */
+  .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:21ch;margin:0 auto;color:var(--text)}
   .hero h1 .gr{white-space:nowrap;
     color:var(--text);font-style:italic;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
@@ -268,8 +270,15 @@
     background:#FFFFFF;border:1px solid var(--border);border-radius:var(--r-lg);
     box-shadow:0 1px 2px rgba(14,17,22,.04),0 10px 30px -14px rgba(14,17,22,.14);
     transition:transform var(--t-mid) var(--ease-out),box-shadow var(--t-3),border-color var(--t-3)}
+  .pipe-node{cursor:pointer}
   .pipe-node:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 26%, transparent);
     box-shadow:0 1px 2px rgba(14,17,22,.05),0 18px 40px -16px color-mix(in srgb, var(--accent) 30%, transparent)}
+  .pipe-node:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+  /* A quiet arrow that only shows on hover — enough to say "this goes
+     somewhere" without putting a fifth call-to-action on the screen. */
+  .pipe-node::after{content:"→";position:absolute;top:18px;right:18px;font-size:14px;color:var(--muted);
+    opacity:0;transform:translateX(-4px);transition:opacity var(--t-2),transform var(--t-2) var(--ease-out)}
+  .pipe-node:hover::after,.pipe-node:focus-visible::after{opacity:1;transform:none}
   .pipe-node .pnum{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.09em;
     color:var(--accent);font-style:italic}
   .pipe-node .pico{width:38px;height:38px;border-radius:var(--r-md);background:var(--ink-soft);
@@ -700,7 +709,7 @@
   .agent-panel.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
   .agent-panel::before{content:"";position:absolute;inset:0 0 auto;height:200px;pointer-events:none;
     border-radius:30px 30px 0 0;
-    background:radial-gradient(ellipse 90% 100% at 50% -20%,color-mix(in srgb, var(--ap-accent,#1A1A1A) 16%, transparent),transparent 70%)}
+    background:radial-gradient(ellipse 90% 100% at 50% -20%,color-mix(in srgb, var(--ap-accent,#1A1A1A) 9%, transparent),transparent 70%)}
   .ap-close{position:absolute;top:18px;right:20px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(14,17,22,.12);
     background:#fff;font-size:19px;color:#6B7280;cursor:pointer;transition:color var(--t-2),transform var(--t-2)}
   .ap-close:hover{color:var(--text);transform:rotate(90deg)}
@@ -713,25 +722,41 @@
   .ap-list li::before{content:"✓";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;
     background:var(--ap-accent,#1A1A1A)}
-  .ap-ask{margin-top:auto;justify-content:center;background:var(--ap-accent,#1A1A1A)!important}
+  /* Black, like every other button on the site. The persona colour already
+     has two jobs here — the role line and the ticks — and a third, on the
+     biggest element in the card, was what made it read as loud. */
+  .ap-ask{margin-top:4px;justify-content:center;background:var(--text,#0E1116)!important;color:#fff!important}
+  .ap-blurb{font-size:15px;line-height:1.6;color:var(--muted);margin:2px 0 4px}
+  .ap-sec{display:flex;flex-direction:column;gap:8px;margin:2px 0 2px}
+  .ap-sec[hidden]{display:none}
+  .ap-sec-h{font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--dim,#6B7280)}
+  .ap-asklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+  .ap-asklist li{font-size:13.5px;line-height:1.5;color:var(--text);
+    background:var(--ink-soft,#F2F5F9);border-radius:12px;padding:9px 13px}
+  .ap-needs{font-size:12.5px;line-height:1.55;color:var(--dim,#6B7280);margin:4px 0 2px}
   /* Everything inside arrives one at a time, top to bottom — the face, the
      name, the role, then each line of what they do, then the button. Delays
      only, so it costs nothing: opacity and transform, no layout. */
-  .agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,
-  .agent-panel .ap-list li,.agent-panel .ap-ask{
+  .agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,.agent-panel .ap-blurb,
+  .agent-panel .ap-list li,.agent-panel .ap-sec,.agent-panel .ap-needs,.agent-panel .ap-ask{
     opacity:0;transform:translateY(12px);transition:opacity var(--t-4),transform var(--t-4) var(--ease-out)}
-  .agent-panel.open .ap-face{opacity:1;transform:none;transition-delay:.14s}
-  .agent-panel.open .ap-name{opacity:1;transform:none;transition-delay:.24s}
-  .agent-panel.open .ap-role{opacity:1;transform:none;transition-delay:.32s}
+  .agent-panel.open .ap-face{opacity:1;transform:none;transition-delay:.12s}
+  .agent-panel.open .ap-name{opacity:1;transform:none;transition-delay:.20s}
+  .agent-panel.open .ap-role{opacity:1;transform:none;transition-delay:.27s}
+  .agent-panel.open .ap-blurb{opacity:1;transform:none;transition-delay:.34s}
   .agent-panel.open .ap-list li{opacity:1;transform:none}
   .agent-panel.open .ap-list li:nth-child(1){transition-delay:.42s}
-  .agent-panel.open .ap-list li:nth-child(2){transition-delay:.52s}
-  .agent-panel.open .ap-list li:nth-child(3){transition-delay:.62s}
-  .agent-panel.open .ap-list li:nth-child(4){transition-delay:.72s}
-  .agent-panel.open .ap-ask{opacity:1;transform:none;transition-delay:.82s}
+  .agent-panel.open .ap-list li:nth-child(2){transition-delay:.50s}
+  .agent-panel.open .ap-list li:nth-child(3){transition-delay:.58s}
+  .agent-panel.open .ap-list li:nth-child(4){transition-delay:.66s}
+  .agent-panel.open .ap-sec{opacity:1;transform:none;transition-delay:.74s}
+  .agent-panel.open .ap-needs{opacity:1;transform:none;transition-delay:.82s}
+  .agent-panel.open .ap-ask{opacity:1;transform:none;transition-delay:.90s}
   @media(prefers-reduced-motion:reduce){
     .agent-panel,.agent-panel .ap-face,.agent-panel .ap-name,.agent-panel .ap-role,
-    .agent-panel .ap-list li,.agent-panel .ap-ask{transition-duration:.01ms;transition-delay:0s}
+    .agent-panel .ap-blurb,.agent-panel .ap-list li,.agent-panel .ap-sec,
+    .agent-panel .ap-needs,.agent-panel .ap-ask{transition-duration:.01ms;transition-delay:0s}
   }
   @media(max-width:720px){.agent-panel{width:92vw;padding:40px 24px 30px;border-radius:26px;max-height:88dvh}}
   /* crown sparkles: three dots, transform+opacity only — nothing the GPU
@@ -812,7 +837,7 @@
          visitor reached one word about what the product does, with the same
          mark already sitting in the nav two inches above. The page opens on
          the headline now. -->
-        <h1 class="reveal d1">Your business, <span class="gr">on autopilot.</span></h1>
+        <h1 class="reveal d1">Your whole business, <span class="gr">on autopilot.</span></h1>
     <p class="sub reveal d2">Six AI specialists handle your content, leads, bookings and support — trained on your business, working around the clock.</p>
     <div class="hero-ctas reveal d3">
       <a class="hero-cta" href="#launch">Get started
@@ -822,27 +847,30 @@
     </div>
     <p class="trial-line reveal d3">Free for 7 days · cancel anytime</p>
 
+    <!-- Each step is a link to signup, not a div. An <a> is focusable, works
+         with Enter, and announces itself as a link — all of which a div with
+         a click handler would have had to fake. -->
     <div class="pipeline reveal d4" aria-label="What happens after you sign up">
-      <div class="pipe-node">
+      <a class="pipe-node" href="#launch">
         <span class="pnum">01</span>
         <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div>
         <div><b>Your website</b><span>Paste the address. That's all we need to begin.</span></div>
-      </div>
-      <div class="pipe-node">
+      </a>
+      <a class="pipe-node" href="#launch">
         <span class="pnum">02</span>
         <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-3.3A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
         <div><b>Your AI team learns it</b><span>They read every page and build your business profile.</span></div>
-      </div>
-      <div class="pipe-node">
+      </a>
+      <a class="pipe-node" href="#launch">
         <span class="pnum">03</span>
         <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
         <div><b>Your calendar fills up</b><span>A month of content, planned and scheduled in your voice.</span></div>
-      </div>
-      <div class="pipe-node">
+      </a>
+      <a class="pipe-node" href="#launch">
         <span class="pnum">04</span>
         <div class="pico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
         <div><b>The work goes out</b><span>Posts publish, enquiries get answered, bookings land.</span></div>
-      </div>
+      </a>
     </div>
   </div>
 </header>
@@ -1681,7 +1709,13 @@
   <div class="ap-face" aria-hidden="true"></div>
   <h3 class="ap-name"></h3>
   <p class="ap-role"></p>
+  <p class="ap-blurb"></p>
   <ul class="ap-list"></ul>
+  <div class="ap-sec ap-asks">
+    <span class="ap-sec-h">Things you can ask</span>
+    <ul class="ap-asklist"></ul>
+  </div>
+  <p class="ap-needs"></p>
   <button class="ap-ask hero-cta"></button>
 </aside>
 
@@ -2228,6 +2262,38 @@
     indi:["Builds your one-page site","Edits it on request","Security-checks before it goes live"],
     darcy:["Builds when-this-then-that automations","Runs your daily report","Finds the busywork worth deleting"],
   };
+  /* One plain sentence each — the ticks are fragments, and a card of
+     fragments gives a visitor nothing to actually read. */
+  var AGENT_BLURB = {
+    general:"The one you talk to when you don't know who to ask. It can see what every other employee is doing and answer for any of them.",
+    sage:"Reads your website, learns how you write, then plans and posts your content so your socials stop going quiet.",
+    flynn:"Catches every enquiry the moment it lands, works out which ones are worth chasing, and writes the follow-up for you.",
+    harper:"Answers the phone and the inbox when you can't, and books people straight into your calendar without double-booking.",
+    riley:"Handles the questions customers ask over and over, using only what your business has actually told it.",
+    indi:"Builds and edits a one-page site for you, and checks it over before anything goes live.",
+    darcy:"Wires the boring parts together — when this happens, do that — and tells you each morning what actually happened.",
+  };
+  /* Real things you'd type. Shows how you use them, which three ticks can't. */
+  var AGENT_ASKS = {
+    general:["What is my team working on today?","Which of my employees should handle this?"],
+    sage:["Write me 5 posts about our spring special","Plan next week's content"],
+    flynn:["Why are my leads going cold?","Draft a follow-up for this enquiry"],
+    harper:["Book Jane in for Tuesday 2pm","What's free on Thursday?"],
+    riley:["Answer this customer's question","What do people ask us most?"],
+    indi:["Build me a one-page site","Change the headline to this"],
+    darcy:["Text me when a new lead comes in","How did last week go?"],
+  };
+  /* What has to be connected before they can really work. We say it out loud
+     rather than let someone buy a plan and find out afterwards. */
+  var AGENT_NEEDS = {
+    general:"Nothing — it works the moment you sign up.",
+    sage:"Needs your social accounts linked before it can publish.",
+    flynn:"Works from day one. Email or SMS follow-ups need those connected.",
+    harper:"Needs your calendar connected before it can book anyone.",
+    riley:"Needs your website or a few notes about your business to answer from.",
+    indi:"Works from day one. Going live needs a domain connected.",
+    darcy:"Works from day one. Steps that text or email need those connected.",
+  };
   var apEl = document.getElementById('agentPanel'), apVeil = document.getElementById('agentVeil');
   function openAgent(key){
     var t = TEAM[key]; if(!t || !apEl) return;
@@ -2239,8 +2305,13 @@
     apEl.querySelector('.ap-face').innerHTML = botPixels(t.pal, { crown: key === 'general' });
     apEl.querySelector('.ap-name').textContent = key === 'general' ? 'HarperLinks' : t.name;
     apEl.querySelector('.ap-role').textContent = key === 'general' ? 'The one in charge' : t.role;
+    apEl.querySelector('.ap-blurb').textContent = AGENT_BLURB[key] || '';
     var ul = apEl.querySelector('.ap-list'); ul.innerHTML = '';
     (AGENT_BULLETS[key]||[]).forEach(function(b){ var li=document.createElement('li'); li.textContent=b; ul.appendChild(li); });
+    var al = apEl.querySelector('.ap-asklist'); al.innerHTML = '';
+    (AGENT_ASKS[key]||[]).forEach(function(a){ var li=document.createElement('li'); li.textContent='“'+a+'”'; al.appendChild(li); });
+    apEl.querySelector('.ap-asks').hidden = !(AGENT_ASKS[key]||[]).length;
+    apEl.querySelector('.ap-needs').textContent = AGENT_NEEDS[key] || '';
     var ask = apEl.querySelector('.ap-ask');
     ask.textContent = 'Chat with ' + (key==='general' ? 'HarperLinks' : t.name);
     ask.onclick = function(){ closeAgent(); if(window.HLBot){ switchPersona(key); openPersona(key); } };
