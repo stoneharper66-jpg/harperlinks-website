@@ -127,6 +127,49 @@
     border:1px solid var(--border);box-shadow:0 6px 24px rgba(14,17,22,.1);
     transition:opacity var(--t-3) var(--ease);pointer-events:none;will-change:opacity}
   nav.scrolled .nav-glass{opacity:1}
+
+  /* ------------------------------------------------------------------
+     THE FOLD
+
+     Two things were wrong here. The glass is position:absolute and the
+     logo and sign-in link are not, and a positioned element paints above
+     a static sibling — so the pill was painting ON TOP of them and
+     washing both out to about 8% of themselves. The nav links survived
+     only because they happen to be absolutely positioned too. Paint
+     order is explicit now rather than accidental.
+
+     And the bar did not fold. It faded a pill in behind a container that
+     stayed exactly the same width, so scrolling changed the background
+     and nothing else. It contracts now: narrower, tighter, rounder, and
+     it never leaves — a header that disappears makes you scroll back up
+     to find out where you are.
+     ------------------------------------------------------------------ */
+  .nav-glass{z-index:0}
+  .logo-slot,.nav-right,.nav-links-desk{position:relative;z-index:1}
+  .nav-links-desk{position:absolute;z-index:1}
+
+  /* Opaque enough that the hero does not read through it. The old 92%
+     white let the headline show through the pill as it passed under. */
+  .nav-glass{background:rgba(253,252,250,.97);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+
+  /* The fold itself. max-width and padding are layout, so they are only
+     ever animated by the class flip — applyNav() writes the class once
+     when the state actually changes, never per scroll event. */
+  /* One curve and one duration for the surface and the shape, or the glass
+     arrives on its own timing and the fold reads as two separate moves. */
+  .nav-inner{transition:max-width .42s cubic-bezier(.22,1,.36,1), padding .42s cubic-bezier(.22,1,.36,1), border-radius .42s cubic-bezier(.22,1,.36,1)}
+  .nav-glass{transition:opacity .42s cubic-bezier(.22,1,.36,1)}
+  nav.scrolled .nav-inner{max-width:940px;padding:7px 8px 7px 14px;border-radius:999px}
+  nav.scrolled .nav-glass{box-shadow:0 10px 34px -12px rgba(14,17,22,.26),0 1px 2px rgba(14,17,22,.05)}
+  nav.scrolled .nav-cta{padding:9px 18px}
+  nav.scrolled .js-signin{padding:0 4px}
+  .nav-cta{transition:transform var(--t-fast) var(--ease-out),box-shadow var(--t-2),
+           background-position .7s var(--ease),padding .42s cubic-bezier(.22,1,.36,1)}
+
+  @media(prefers-reduced-motion:reduce){
+    .nav-inner,.nav-cta{transition:none}
+  }
   @keyframes navIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
   @keyframes linkIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
     /* logoPulse glowed with var(--accent). That was a blue halo when the
