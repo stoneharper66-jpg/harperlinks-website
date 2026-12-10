@@ -2286,6 +2286,39 @@
     .hw-m,.hw-on,.hw-m.wait{animation:none!important}
     .hw-ask,.hw-ask::after,.hw-form button[type="submit"]{transition:none!important}
   }
+
+  /* ------------------------------------------------------------------
+     THE ROBOT, GROWN UP
+     The pixel head with a crown read as a kids' game. The head is now a
+     smooth vector (assets/robot-head.svg) and the crown is a status light
+     across the forehead, in the same colour variable each spot already
+     set. Every head is centred in its tile now there's no crown above it.
+     The light is a mask cut to the head's own 49x35 box, so it always
+     lands on the forehead whatever size the head is drawn at.
+     ------------------------------------------------------------------ */
+  .ai-face::after,.ap-face::after,.hw-pav::after{
+    left:var(--rb-in);right:var(--rb-in);top:var(--rb-in);bottom:var(--rb-in);
+    width:auto;height:auto;inset:var(--rb-in);
+    background:url("/assets/robot-head.svg?v=3") center/contain no-repeat;}
+  .ai-face::before,.ap-face::before,.hw-pav::before{
+    inset:var(--rb-in);width:auto;height:auto;top:var(--rb-in);left:var(--rb-in);
+    transform:none;transition:filter var(--t-3) var(--ease-out);z-index:2;
+    background:var(--rb-light);
+    -webkit-mask:url("/assets/robot-light.svg?v=3") center/contain no-repeat;
+            mask:url("/assets/robot-light.svg?v=3") center/contain no-repeat;}
+  .ai-face{--rb-in:5.5px;--rb-light:var(--crown,#1A1A1A)}
+  .hw-pav{--rb-in:6px;--rb-light:var(--hwa,#1A1A1A)}
+  .ap-face{--rb-in:13px;--rb-light:var(--ap-accent,#1A1A1A)}
+  .sidefeat:hover .ai-face::before{transform:none;filter:brightness(1.25) drop-shadow(0 0 2px var(--crown))}
+  .hw-m.bot::before{background-position:center;background-size:20px auto;
+    background-image:url("/assets/robot-head.svg?v=3")}
+  .hw-m.bot::after{left:-39px;top:1px;width:28px;height:28px;
+    background:var(--hwa,#1A1A1A);
+    -webkit-mask:url("/assets/robot-light.svg?v=3") center/22px auto no-repeat;
+            mask:url("/assets/robot-light.svg?v=3") center/22px auto no-repeat;}
+  .hw-m.bot::before{background-size:22px auto}
+  @media(max-width:560px){ .hw-m.bot::after{left:-35px} }
+  @media(max-width:360px){ .hw-pav{--rb-in:5px} }
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
@@ -2406,89 +2439,7 @@
   var greeted = {};
 
 
-  /* ---- the floating robot, on the same 49x50 grid as the cards ----
-     He was still the old coloured body while the cards beside him were ink,
-     so the mascot and the team did not look like the same company. Same art
-     the dashboard draws, merged into the fewest rectangles that cover it —
-     adjacent 1x1 rects leave hairline seams once scaled, invisible on ink
-     and a grid drawn across a white eye.
-     K ink · C crown · F face · E eye · . nothing */
-  var ART49 = [
-    ".....................KKKKKKK.....................",
-    ".....................KCCCCCK.....................",
-    "............KKKKK....KCCCCCK....KKKKK............",
-    "............KCCCK....KCCCCCK....KCCCK............",
-    "............KCCCKKKKKKCCCCCKKKKKKCCCK............",
-    "............KCCCCCCCCCCCCCCCCCCCCCCCK............",
-    "............KCCCCCCCCCCCCCCCCCCCCCCCK............",
-    "............KCCCCCCCCCCCCCCCCCCCCCCCK............",
-    "............KCCCCCCCCCCCCCCCCCCCCCCCK............",
-    "............KCCCCCCCCCCCCCCCCCCCCCCCK............",
-    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
-    ".............KKKKKKKKKKKKKKKKKKKKKKK.............",
-    ".............KCCCCCCCCCCCCCCCCCCCCCK.............",
-    ".............KCCCCCCCCCCCCCCCCCCCCCK.............",
-    ".............KKKKKKKKKKKKKKKKKKKKKKK.............",
-    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
-    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
-    "........KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK........",
-    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
-    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
-    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
-    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
-    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
-    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
-    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
-    "KKKKKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKKKKK",
-    "KKKKKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
-    "KKKKKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKKKKK",
-    "...KKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKK...",
-    "...KKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKK...",
-    "...KKKKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKKKK...",
-    "......KKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKK......",
-    "......KKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKK......",
-    "......KKKKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKKKK......",
-    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
-    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
-    "........KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK........",
-    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
-    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
-    "............KKKKKKKKKKKKKKKKKKKKKKKKK............"
-  ];
-  var ARTW49 = 49, CROWNH49 = 15, SKIN49 = "#1A1A1A", FAB_CROWN = "#F6C445";
-  function band49(want, y0, y1, fill, cls){
-    var runs=[], y, x, s, row;
-    for(y=y0;y<y1;y++){
-      row=[];
-      for(x=0;x<ARTW49;x++)
-        if(ART49[y][x]===want){ s=x; while(x<ARTW49 && ART49[y][x]===want) x++; row.push([s,x-s]); }
-      runs.push(row);
-    }
-    function same(a,b){
-      if(a.length!==b.length) return false;
-      for(var k=0;k<a.length;k++) if(a[k][0]!==b[k][0]||a[k][1]!==b[k][1]) return false;
-      return true;
-    }
-    var out="", i=0, h, j;
-    while(i<runs.length){
-      h=1; while(i+h<runs.length && same(runs[i+h],runs[i])) h++;
-      for(j=0;j<runs[i].length;j++)
-        out += '<rect x="'+runs[i][j][0]+'" y="'+(y0+i)+'" width="'+runs[i][j][1]+
-               '" height="'+h+'" fill="'+fill+'"'+(cls?' class="'+cls+'"':'')+'/>';
-      i+=h;
-    }
-    return out;
-  }
+  var FAB_CROWN = "#F6C445";   // the house colour: the helper's status light
   /* ---- the robot, pixel by pixel (same little guy as the dashboard) ---- */
   var ART = [
     "............PPPP............",
@@ -2552,22 +2503,29 @@
   }
   window.botPixels = botPixels;
 
-  (function(){
-    var head  = band49("F",CROWNH49,ART49.length,"#FFFFFF") + band49("K",CROWNH49,ART49.length,SKIN49);
-    var eyes  = band49("E",CROWNH49,ART49.length,"#FFFFFF","px-u px-c");
-    var crown = band49("K",0,CROWNH49,SKIN49) + band49("C",0,CROWNH49,FAB_CROWN,"px-crown");
-    // the OUCH face: a cross through each eye, shown on impacts
-    var hurt="";
-    [[16,29],[29,29]].forEach(function(e){
-      [[0,0],[3,0],[1,1],[2,1],[1,2],[2,2],[1,3],[2,3],[1,4],[2,4],[0,5],[3,5]]
-        .forEach(function(c){
-          hurt+='<rect x="'+(e[0]+c[0])+'" y="'+(e[1]+c[1])+'" width="1" height="1" fill="#FF6B81"/>';
-        });
-    });
-    // The arm went with the body, so px-arm is the crown — a wave is him
-    // tipping it, which is the greeting the cards already give on hover.
-    fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span><svg class="px-bot" viewBox="0 0 49 50" shape-rendering="crispEdges" aria-hidden="true"><g>'+head+'</g><g class="face-normal">'+eyes+'</g><g class="face-hurt">'+hurt+'</g><g class="px-arm">'+crown+'</g></svg></span><div class="hw-hint">Drag \u2022 Click \u2022 Throw</div>';
-  })();
+  /* The robot, drawn smooth. One head (graphite shell, white face, black
+     visor, two eyes) and a status light across the forehead in the
+     teammate's colour. Replaced the pixel art + crown, which read as a
+     kids' game. Same 49x50 box and the same part names the animations
+     hook into: px-u/px-c eyes blink, face-hurt is the ouch face, px-arm is
+     the light (it used to be the crown) and px-crown is what gets recoloured. */
+  var _botN = 0;
+  function smoothBot(colour, cls) {
+    var n = ++_botN, s = "sb" + n;
+    return '<svg' + (cls ? ' class="' + cls + '"' : "") + ' viewBox="0 0 49 50" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + s + 'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A3C"/><stop offset="1" stop-color="#111"/></linearGradient>' +
+      '<linearGradient id="' + s + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E9E7E3"/></linearGradient></defs>' +
+      '<g transform="translate(0 7.5)">' +
+        '<rect x="0.6" y="0" width="47.8" height="34.4" rx="15" fill="url(#' + s + 'h)"/>' +
+        '<rect x="4.6" y="3.4" width="39.8" height="27.6" rx="11.5" fill="url(#' + s + 'f)"/>' +
+        '<rect x="9" y="10.4" width="31" height="13.4" rx="6.7" fill="#141416"/>' +
+        '<g class="face-normal"><rect class="px-c" x="16.6" y="14" width="3" height="6" rx="1.5" fill="#fff"/>' +
+          '<rect class="px-c" x="29.4" y="14" width="3" height="6" rx="1.5" fill="#fff"/></g>' +
+        '<g class="face-hurt"><path d="M16.3 14.4l3.6 5.2M19.9 14.4l-3.6 5.2M29.1 14.4l3.6 5.2M32.7 14.4l-3.6 5.2" stroke="#FF6B81" stroke-width="1.3" stroke-linecap="round" fill="none"/></g>' +
+        '<g class="px-arm"><rect class="px-crown" x="17" y="5.6" width="15" height="2.2" rx="1.1" fill="' + colour + '"/></g>' +
+      '</g></svg>';
+  }
+  fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span>'+smoothBot(FAB_CROWN,"px-bot")+'</span><div class="hw-hint">Drag \u2022 Click \u2022 Throw</div>';
   /* the floating guy wears the brand by default, and takes on whichever
      employee is open so you always know who you're talking to */
   function paintFab(accent){
