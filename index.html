@@ -2330,6 +2330,19 @@
   .faq2-a .faq2-li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
   .faq2-caret{display:inline-block;width:2px;height:1em;background:currentColor;vertical-align:-2px;margin-left:2px;animation:faqBlink .8s steps(1) infinite}
   @keyframes faqBlink{50%{opacity:0}}
+
+  /* ---- phone & tablet fit ---- */
+  @media (max-width:1180px){ footer .foot-inner{padding-left:28px;padding-right:28px} }
+  @media (max-width:600px){ footer .foot-inner{padding-left:20px;padding-right:20px} }
+  @media (max-width:900px){
+    body > section, main > section{padding-top:60px;padding-bottom:60px}
+    .cta{padding-top:72px}
+  }
+  @media (max-width:600px){
+    body > section, main > section{padding-top:44px;padding-bottom:44px}
+    .cta{padding-top:56px}
+    .sidefeat.boss .ai-face{flex:none;width:52px;height:52px;align-self:flex-start}
+  }
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
