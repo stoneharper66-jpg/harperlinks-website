@@ -1986,15 +1986,182 @@
   .hw-ask:hover{border-color:var(--hwa,#1A1A1A);
     background:color-mix(in srgb,var(--hwa,#1A1A1A) 8%,#fff)}
   .hw-ask:focus-visible{outline:2px solid var(--hwa,#1A1A1A);outline-offset:2px}
+
+  /* ==================================================================
+     THE WIDGET, AS A PRODUCT
+
+     It read as a support chatbot bolted to the corner: a flat white box,
+     a grey header, pill buttons and an "Ask" button. Every part of it was
+     functional and none of it was considered.
+
+     Gold is the house colour and the default here. The per-employee colour
+     still rides on --hwa, so Sage is still green when you open Sage — but
+     it is a crown and a dot now, not a 2px stripe down the bubble.
+     ================================================================== */
+  .hw-panel{
+    --gold:#EEC65D;
+    --warm:#FDFCFA;
+    --line:rgba(26,26,26,.07);
+    --hwa:#EEC65D;
+    width:min(394px,calc(100vw - 30px));
+    background:rgba(255,255,255,.76);
+    -webkit-backdrop-filter:blur(28px) saturate(155%);
+            backdrop-filter:blur(28px) saturate(155%);
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:26px;
+    box-shadow:0 30px 72px -18px rgba(26,26,26,.28), 0 3px 10px rgba(26,26,26,.05);
+    overflow:hidden;
+  }
+  /* Blur is a finish, not the floor — without it the panel must still be opaque. */
+  @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+    .hw-panel{background:#fff}
+  }
+
+  /* ---- header ---- */
+  .hw-head{
+    padding:15px 15px 13px;gap:12px;
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.5));
+    border-bottom:1px solid var(--line);
+  }
+  .hw-pav{width:40px;height:40px;border-radius:13px;background:var(--warm);
+    border:1px solid var(--line);box-shadow:0 1px 3px rgba(26,26,26,.05);padding:0}
+  .hw-pav::after{inset:10px 6px auto;height:21px}
+  .hw-pav::before{top:1px;width:15px;height:9px}
+  .hw-ptitle{gap:2px}
+  .hw-ptitle b{font-family:var(--head);font-size:16px;letter-spacing:-.015em;font-weight:700}
+  .hw-sub{display:flex;align-items:center;gap:6px;min-width:0}
+  .hw-ptitle i{font-size:12.5px;color:#7C776E;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* The house assistant has no job title, so the line sat empty. It says what
+     the thing is instead of nothing. */
+  .hw-ptitle i:empty{display:flex}
+  #hwRole:empty::before{content:"Your business AI assistant"}
+  .hw-on{width:6px;height:6px;border-radius:50%;flex:none;background:#34C759;
+    box-shadow:0 0 0 3px rgba(52,199,89,.16);animation:hwPulse 2.6s ease-in-out infinite}
+  .hw-head button{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;
+    background:rgba(26,26,26,.05);color:#5B564E;font-size:16px;
+    transition:background var(--t-2) var(--ease-out),color var(--t-2) var(--ease-out)}
+  .hw-head button:hover{background:rgba(26,26,26,.1);color:#1A1A1A}
+  #hwSound{margin-right:0;padding:0}
+
+  /* ---- messages ---- */
+  .hw-msgs{padding:18px 16px 10px;gap:14px}
+  .hw-m{max-width:84%;font-size:14.5px;line-height:1.62;padding:12px 15px;border-radius:19px;
+    animation:hwRise .34s var(--ease-out) both}
+  .hw-m.bot{position:relative;margin-left:40px;background:var(--warm);
+    border:1px solid var(--line);border-bottom-left-radius:7px;
+    box-shadow:0 1px 2px rgba(26,26,26,.03)}
+  /* the robot comes and sits next to what it said */
+  .hw-m.bot::before{content:"";position:absolute;left:-40px;top:0;width:30px;height:30px;
+    border-radius:10px;background-color:var(--warm);border:1px solid var(--line);
+    background-image:url("/assets/robot-head.png");background-repeat:no-repeat;
+    background-position:center 12px;background-size:19px auto;image-rendering:pixelated}
+  .hw-m.bot::after{content:"";position:absolute;left:-40px;top:6px;width:30px;height:6px;
+    pointer-events:none;image-rendering:pixelated;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%231A1A1A%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%226%22%20width%3D%222%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(var(--hwa),var(--hwa));
+    background-size:10px 6px,10px 6px;background-position:center,center;
+    background-repeat:no-repeat,no-repeat;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23000%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%2225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%224%22%2F%3E%3C%2Fsvg%3E") center/10px 6px no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23000%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%2225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%224%22%2F%3E%3C%2Fsvg%3E") center/10px 6px no-repeat}
+  .hw-m.user{background:#1A1A1A;color:#fff;border:none;border-bottom-right-radius:7px}
+  .hw-m.wait{background:var(--warm);color:#8A857C;font-style:normal;animation:hwRise .34s var(--ease-out) both,hwBreathe 1.8s ease-in-out .34s infinite}
+
+  /* ---- the thinking dots ---- */
+  .hw-th i{width:6px;height:6px;background:var(--gold);animation:hwTdot 1.25s ease-in-out infinite}
+  .hw-think{border-radius:17px;border-color:var(--line);background:var(--warm)}
+
+  /* ---- suggestions ---- */
+  .hw-asks{flex-direction:column;gap:9px;padding:2px 16px 14px}
+  .hw-ask{display:flex;align-items:center;gap:11px;width:100%;
+    padding:12px 13px;border-radius:16px;border:1px solid var(--line);
+    background:rgba(255,255,255,.7);font-size:13.6px;line-height:1.35;
+    box-shadow:0 1px 2px rgba(26,26,26,.03);
+    transition:transform .24s var(--ease-out),box-shadow .24s var(--ease-out),
+               border-color .24s var(--ease-out),background .24s var(--ease-out)}
+  .hw-ask::before{content:"";width:28px;height:28px;border-radius:9px;flex:none;
+    background:rgba(238,198,93,.18);
+    -webkit-mask:none;mask:none;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11.4%202.6%2013.4%204.6%206%2012l-3%201%201-3z%22%2F%3E%3Cpath%20d%3D%22M10%204l2%202%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(rgba(238,198,93,.18),rgba(238,198,93,.18));
+    background-size:15px 15px,100% 100%;background-position:center,center;
+    background-repeat:no-repeat,no-repeat}
+  .hw-ask:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%223.5%22%20width%3D%2211%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2.5%206.5h11M5.5%202v2M10.5%202v2%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(rgba(238,198,93,.18),rgba(238,198,93,.18))}
+  .hw-ask::after{content:"";margin-left:auto;flex:none;width:8px;height:14px;opacity:.3;
+    background:#1A1A1A;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%2014%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%202l4%205-4%205%22%2F%3E%3C%2Fsvg%3E") center/7px 12px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%2014%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%202l4%205-4%205%22%2F%3E%3C%2Fsvg%3E") center/7px 12px no-repeat;
+    transition:transform .24s var(--ease-out),opacity .24s var(--ease-out)}
+  .hw-ask:hover{transform:translateY(-1px);background:#fff;
+    border-color:rgba(238,198,93,.6);box-shadow:0 10px 26px -10px rgba(26,26,26,.2)}
+  .hw-ask:hover::after{transform:translateX(3px);opacity:.65}
+
+  /* ---- input ---- */
+  .hw-form{gap:10px;padding:10px 14px 14px;border-top:1px solid var(--line);
+    background:linear-gradient(0deg,rgba(255,255,255,.94),rgba(255,255,255,.55))}
+  .hw-field{flex:1;min-width:0;display:flex;align-items:center;gap:7px;
+    padding:0 6px 0 9px;background:#fff;border:1px solid var(--line);border-radius:17px;
+    box-shadow:0 1px 3px rgba(26,26,26,.05);
+    transition:border-color var(--t-2) var(--ease-out),box-shadow var(--t-2) var(--ease-out)}
+  .hw-field:focus-within{border-color:rgba(238,198,93,.8);
+    box-shadow:0 0 0 4px rgba(238,198,93,.2)}
+  .hw-form input{border:none;background:none;padding:13px 2px;font-size:14.5px;border-radius:0}
+  .hw-form input:focus{border:none;box-shadow:none}
+  /* .hw-form button already sets the gradient send-button look, and at
+     (0,1,1) it outranked a bare .hw-clip — the attachment icon was being
+     painted over by that gradient. Match its weight rather than fight it. */
+  .hw-form button.hw-clip{width:30px;height:30px;flex:none;border:none;border-radius:9px;background:rgba(26,26,26,.05);
+    padding:0;cursor:not-allowed;opacity:.5;
+    -webkit-mask:none;mask:none}
+  .hw-form button.hw-clip::after{content:"";display:block;width:100%;height:100%;background:#1A1A1A;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207.2%207.6%2011.6a2.6%202.6%200%200%201-3.7-3.7l4.9-4.9a1.7%201.7%200%200%201%202.4%202.4l-4.8%204.8a.8.8%200%200%201-1.1-1.1l4.3-4.3%22%2F%3E%3C%2Fsvg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207.2%207.6%2011.6a2.6%202.6%200%200%201-3.7-3.7l4.9-4.9a1.7%201.7%200%200%201%202.4%202.4l-4.8%204.8a.8.8%200%200%201-1.1-1.1l4.3-4.3%22%2F%3E%3C%2Fsvg%3E") center/16px 16px no-repeat}
+  .hw-form button[type="submit"]{width:42px;height:42px;flex:none;padding:0;border-radius:50%;
+    background:#1A1A1A;font-size:0;display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(26,26,26,.2);
+    transition:transform var(--t-2) var(--ease-out),box-shadow var(--t-2) var(--ease-out)}
+  .hw-form button[type="submit"]::after{content:"";width:18px;height:18px;background:#fff;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2013V3.6M3.9%207.5%208%203.4l4.1%204.1%22%2F%3E%3C%2Fsvg%3E") center/17px 17px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2013V3.6M3.9%207.5%208%203.4l4.1%204.1%22%2F%3E%3C%2Fsvg%3E") center/17px 17px no-repeat}
+  .hw-form button[type="submit"]:hover{transform:translateY(-1px) scale(1.04);
+    box-shadow:0 7px 18px -4px rgba(26,26,26,.34)}
+  .hw-form button[type="submit"]:active{transform:scale(.95)}
+
+  @keyframes hwRise{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes hwPulse{0%,100%{box-shadow:0 0 0 3px rgba(52,199,89,.16)}50%{box-shadow:0 0 0 5px rgba(52,199,89,.07)}}
+  @keyframes hwBreathe{0%,100%{opacity:1}50%{opacity:.55}}
+
+  @media(max-width:560px){
+    /* the existing mobile rule pins left and right to 10px, so the width has
+       to be 100vw-20px or the panel hangs 2px off the edge */
+    .hw-panel{width:calc(100vw - 20px);border-radius:22px}
+    .hw-msgs{padding:15px 13px 8px;gap:12px}
+    .hw-m{font-size:14px;max-width:86%}
+    .hw-m.bot{margin-left:36px}
+    .hw-m.bot::before,.hw-m.bot::after{left:-36px}
+    .hw-asks{padding:2px 13px 12px}
+    .hw-form{padding:9px 12px 12px}
+    .hw-form input{font-size:16px}
+    .hw-head{padding:13px 12px 11px}
+  }
+  /* "Your business AI assistant" is 26 characters and a 300px panel leaves
+     room for about 26 at 12.5px — it clipped mid-word on a small phone. */
+  @media(max-width:360px){
+    .hw-ptitle i{font-size:11.5px}
+    .hw-ptitle b{font-size:15px}
+    .hw-pav{width:36px;height:36px}
+    .hw-pav::after{inset:9px 5px auto;height:19px}
+    .hw-pav::before{top:1px;width:13px;height:8px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hw-m,.hw-on,.hw-m.wait{animation:none!important}
+    .hw-ask,.hw-ask::after,.hw-form button[type="submit"]{transition:none!important}
+  }
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
 <div class="hw-panel" id="hwPanel" role="dialog" aria-label="HarperLinks assistant">
-  <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><i id="hwRole"></i></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)"></button><button id="hwClose" aria-label="Close chat">×</button></div>
+  <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><span class="hw-sub"><i class="hw-on" aria-hidden="true"></i><i id="hwRole"></i></span></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)"></button><button id="hwClose" aria-label="Close chat">×</button></div>
   <div class="hw-msgs" id="hwMsgs"></div>
   <div class="hw-asks" id="hwAsks" hidden></div>
   <form class="hw-form" id="hwForm">
-    <input id="hwInput" type="text" placeholder="What would you like to know?" maxlength="500" autocomplete="off" />
+    <span class="hw-field">
+      <button type="button" class="hw-clip" disabled aria-label="Attach a file (not yet connected)" title="Attachments are not connected yet"></button>
+      <input id="hwInput" type="text" placeholder="What would you like to know?" maxlength="500" autocomplete="off" />
+    </span>
     <button type="submit">Ask</button>
   </form>
 </div>
