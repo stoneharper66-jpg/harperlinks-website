@@ -2171,6 +2171,7 @@
      the thing is instead of nothing. */
   .hw-ptitle i:empty{display:flex}
   #hwRole:empty::before{content:"Your business AI assistant"}
+  .hw-panel.is-owner #hwRole:empty::before{content:"Owner \00B7  does real work"}
   .hw-on{width:6px;height:6px;border-radius:50%;flex:none;background:#34C759;
     box-shadow:0 0 0 3px rgba(52,199,89,.16);animation:hwPulse 2.6s ease-in-out infinite}
   .hw-head button{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;
@@ -2319,6 +2320,11 @@
   .hw-m.bot::before{background-size:22px auto}
   @media(max-width:560px){ .hw-m.bot::after{left:-35px} }
   @media(max-width:360px){ .hw-pav{--rb-in:5px} }
+
+  /* The sign-up section had its own white-to-blue wash, so it sat on the
+     page as a white slab. It now shows the same beige as everything else. */
+  .cta{background:transparent}
+  .cta-glow{display:none}
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
@@ -2562,11 +2568,12 @@
     if(ownerChecked) return; ownerChecked=true;
     fetch(AGENT_URL+'/api/auth/me',{credentials:'include'}).then(function(r){
       if(r.ok){owner=true;
-        var head=document.querySelector('.hw-head');
-        if(!head) return;
-        if(head.firstChild) head.firstChild.textContent='Ask HarperLinks ';
-        var tag=document.createElement('span');tag.className='hw-owner';tag.textContent='OWNER';
-        head.insertBefore(tag,head.querySelector('#hwClose'));
+        // Signed in: say so in the subtitle, the way the dashboard does,
+        // rather than a pill that squeezed the title. (This used to write
+        // the title into the first child of the header — which is the
+        // robot's avatar — so the words sat on top of his face.)
+        var panelEl=document.getElementById('hwPanel');
+        if(panelEl) panelEl.classList.add('is-owner');
       }
     }).catch(function(){});
   }
@@ -3053,6 +3060,11 @@
   }};
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&panel.classList.contains('open')){toggle();return;}
+    // never steal keys from someone typing — space, numbers and "s" are
+    // ordinary letters in a text box (the FAQ's own question box included)
+    var tgt=e.target;
+    if(tgt&&(tgt.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName)))return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key==='?'||e.key==='/'){e.preventDefault();alert('Keyboard shortcuts:\n\nSpace - Open chat\n1-6 - Switch to Sage, Flynn, Harper, Riley, Indi, Darcy\ns - Toggle sound effects\n\nMouse:\nDrag the buddy around\nThrow with momentum\nClick to open chat');}
     if(e.key===' '&&!panel.classList.contains('open')&&fab.style.display!=='none'){e.preventDefault();toggle();}
     var personaMap={1:'sage',2:'flynn',3:'harper',4:'riley',5:'indi',6:'darcy'};
