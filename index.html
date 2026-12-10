@@ -1888,7 +1888,7 @@
   .ai-face{overflow:visible}
   .ai-face svg{display:none}
   .ai-face::after{
-    content:"";position:absolute;inset:13px 11px auto;height:30px;
+    content:"";position:absolute;inset:15px 7px auto;height:36px;
     background:url("/assets/robot-head.png") top center/contain no-repeat;
     image-rendering:pixelated;
   }
@@ -1918,7 +1918,13 @@
      under it. A crown sits ON a head: its base now overlaps the top row of
      the robot's skull by a few pixels, which is also what stops it reading as
      a separate floating object. */
-  .ai-face::before{top:0;width:21px;height:14px}
+  /* The crown is a 25-cell grid. At 21px wide that is 0.84px a cell, so
+     shape-rendering:crispEdges rounded each cell whichever way it fell and
+     the merlons came out lumpy — the shape read as approximately the
+     artwork rather than the artwork. At 25px a cell is exactly 1px and the
+     drawing is the drawing. The head grew to 48px to keep the crown sitting
+     end to end across its flat top, which is 52.3% of the head's width. */
+  .ai-face::before{top:0;width:25px;height:15px}
 
   /* The Meet panel drew its own robot — a different element from the card
      avatar, which is why the card changed and this one stayed purple. Same
