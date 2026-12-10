@@ -1625,9 +1625,11 @@
   .hw-fab:hover .px-bot{animation:hwBob 3.4s ease-in-out infinite, hwExcite .6s var(--ease-out)}
   @keyframes hwExcite{0%{transform:scale(1,1)}30%{transform:scale(1.14,.84) rotate(-4deg)}60%{transform:scale(.92,1.1) rotate(3deg)}80%{transform:scale(1.05,.97)}100%{transform:scale(1,1)}}
   .hw-fab:hover .px-c,.hw-fab:hover .px-u{filter:brightness(1.35) drop-shadow(0 0 1px #5FE9F7)}
-  .hw-fab .px-arm{transform-box:view-box;transform-origin:21px 17px}
+  /* The arm went with the body: px-arm is the crown now, pivoting on the
+     skull's top row so a wave is him tipping it rather than swinging it off. */
+  .hw-fab .px-arm{transform-box:view-box;transform-origin:24.5px 15px}
   .hw-fab:hover .px-arm{animation:hwWave .7s ease-in-out}
-  @keyframes hwWave{0%,100%{transform:rotate(0)}30%{transform:rotate(-24deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-14deg)}}
+  @keyframes hwWave{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}55%{transform:rotate(3deg)}75%{transform:rotate(-4deg)}}
   .hw-fab.active .px-bot{animation:hwBob 3.4s ease-in-out infinite, hwHop .55s var(--ease-out)}
   @keyframes hwHop{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(1px) scale(1.12,.82)}55%{transform:translateY(-12px) scale(.94,1.1)}80%{transform:translateY(1px) scale(1.06,.94)}100%{transform:translateY(0) scale(1,1)}}
   .hw-fab.dragging .px-bot{animation:none;transform:rotate(-7deg) scale(1.12)}
@@ -2095,6 +2097,90 @@
   var FAB_INK = { B:"#5B4BE8", L:"#9A90F5", D:"#3E2FC7", P:"#E84393" };
   var greeted = {};
 
+
+  /* ---- the floating robot, on the same 49x50 grid as the cards ----
+     He was still the old coloured body while the cards beside him were ink,
+     so the mascot and the team did not look like the same company. Same art
+     the dashboard draws, merged into the fewest rectangles that cover it —
+     adjacent 1x1 rects leave hairline seams once scaled, invisible on ink
+     and a grid drawn across a white eye.
+     K ink · C crown · F face · E eye · . nothing */
+  var ART49 = [
+    ".....................KKKKKKK.....................",
+    ".....................KKKKKKK.....................",
+    "............KKKKK....KKCCCKK....KKKKK............",
+    "............KKKKK....KKCCCKK....KKKKK............",
+    "............KKCCKKKKKKKCCCKKKKKKKCCKK............",
+    "............KKCCKKKKKKKCCCKKKKKKKCCKK............",
+    "............KKCCCCCCCCCCCCCCCCCCCCCKK............",
+    "............KKCCCCCCCCCCCCCCCCCCCCCKK............",
+    "............KKCCCCCCCCCCCCCCCCCCCCCKK............",
+    "............KKCCCCCCCCCCCCCCCCCCCCCKK............",
+    "............KKCCCCCCCCCCCCCCCCCCCCCKK............",
+    ".............KKKKKKKKKKKKKKKKKKKKKKK.............",
+    ".............KKKKKKKKKKKKKKKKKKKKKKK.............",
+    ".............KKCCCCCCCCCCCCCCCCCCCKK.............",
+    ".............KKCCCCCCCCCCCCCCCCCCCKK.............",
+    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
+    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
+    "........KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK........",
+    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
+    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
+    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
+    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
+    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
+    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
+    "....KKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKK....",
+    "KKKKKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKKKKK",
+    "KKKKKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKEEEEKKKKKKKKKEEEEKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFKKKKKKKKKKKKKKKKKKKKKKKKKKKKKFFFFKKKKKK",
+    "KKKKKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKKKKK",
+    "...KKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKK...",
+    "...KKKFFFFFFFKKKKKKKKKKKKKKKKKKKKKKKFFFFFFFKKK...",
+    "...KKKKKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKKKKK...",
+    "......KKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKK......",
+    "......KKKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFKKK......",
+    "......KKKKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKKKK......",
+    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
+    "........KKKKFFFFFFFFFFFFFFFFFFFFFFFFFKKKK........",
+    "........KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK........",
+    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
+    "............KKKKKKKKKKKKKKKKKKKKKKKKK............",
+    "............KKKKKKKKKKKKKKKKKKKKKKKKK............"
+  ];
+  var ARTW49 = 49, CROWNH49 = 15, SKIN49 = "#1A1A1A", FAB_CROWN = "#F6C445";
+  function band49(want, y0, y1, fill, cls){
+    var runs=[], y, x, s, row;
+    for(y=y0;y<y1;y++){
+      row=[];
+      for(x=0;x<ARTW49;x++)
+        if(ART49[y][x]===want){ s=x; while(x<ARTW49 && ART49[y][x]===want) x++; row.push([s,x-s]); }
+      runs.push(row);
+    }
+    function same(a,b){
+      if(a.length!==b.length) return false;
+      for(var k=0;k<a.length;k++) if(a[k][0]!==b[k][0]||a[k][1]!==b[k][1]) return false;
+      return true;
+    }
+    var out="", i=0, h, j;
+    while(i<runs.length){
+      h=1; while(i+h<runs.length && same(runs[i+h],runs[i])) h++;
+      for(j=0;j<runs[i].length;j++)
+        out += '<rect x="'+runs[i][j][0]+'" y="'+(y0+i)+'" width="'+runs[i][j][1]+
+               '" height="'+h+'" fill="'+fill+'"'+(cls?' class="'+cls+'"':'')+'/>';
+      i+=h;
+    }
+    return out;
+  }
   /* ---- the robot, pixel by pixel (same little guy as the dashboard) ---- */
   var ART = [
     "............PPPP............",
@@ -2159,29 +2245,26 @@
   window.botPixels = botPixels;
 
   (function(){
-    var body="", arm="", face="";
-    ART.forEach(function(row,y){
-      for(var x=0;x<row.length;x++){
-        var ch=row[x]; if(ch===".")continue;
-        var cls = ch==="U" ? ' class="px-u"' : ch==="C" ? ' class="px-c"' : "";
-        var r='<rect x="'+x+'" y="'+y+'" width="1" height="1" data-k="'+ch+'" fill="'+(FAB_INK[ch]||INK[ch])+'"'+cls+'/>';
-        if(y>=17&&y<=20&&x>=20)arm+=r;
-        else if((ch==="C"||ch==="U")&&y<=11)face+=r;
-        else body+=r;
-      }
-    });
+    var head  = band49("F",CROWNH49,ART49.length,"#FFFFFF") + band49("K",CROWNH49,ART49.length,SKIN49);
+    var eyes  = band49("E",CROWNH49,ART49.length,"#FFFFFF","px-u px-c");
+    var crown = band49("K",0,CROWNH49,SKIN49) + band49("C",0,CROWNH49,FAB_CROWN,"px-crown");
+    // the OUCH face: a cross through each eye, shown on impacts
     var hurt="";
-    [[6,9],[6,11],[7,10],[8,9],[8,11],[6,14],[6,16],[7,15],[8,14],[8,16],[10,11],[10,12],[10,13],[10,14]]
-      .forEach(function(c){hurt+='<rect x="'+c[1]+'" y="'+c[0]+'" width="1" height="1" fill="#FF6B81"/>';});
-    fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span><svg class="px-bot" viewBox="0 0 28 28" shape-rendering="crispEdges" aria-hidden="true"><g>'+body+crownRects()+'</g><g class="face-normal">'+face+'</g><g class="face-hurt">'+hurt+'</g><g class="px-arm">'+arm+'</g></svg></span><div class="hw-hint">Drag • Click • Throw</div>';
+    [[16,29],[29,29]].forEach(function(e){
+      [[0,0],[3,0],[1,1],[2,1],[1,2],[2,2],[1,3],[2,3],[1,4],[2,4],[0,5],[3,5]]
+        .forEach(function(c){
+          hurt+='<rect x="'+(e[0]+c[0])+'" y="'+(e[1]+c[1])+'" width="1" height="1" fill="#FF6B81"/>';
+        });
+    });
+    // The arm went with the body, so px-arm is the crown — a wave is him
+    // tipping it, which is the greeting the cards already give on hover.
+    fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span><svg class="px-bot" viewBox="0 0 49 50" shape-rendering="crispEdges" aria-hidden="true"><g>'+head+'</g><g class="face-normal">'+eyes+'</g><g class="face-hurt">'+hurt+'</g><g class="px-arm">'+crown+'</g></svg></span><div class="hw-hint">Drag \u2022 Click \u2022 Throw</div>';
   })();
   /* the floating guy wears the brand by default, and takes on whichever
      employee is open so you always know who you're talking to */
-  function paintFab(pal){
-    var ink=Object.assign({},INK,FAB_INK,pal||{});
-    fab.querySelectorAll('svg rect').forEach(function(r){
-      var k=r.getAttribute('data-k');
-      if(k && ink[k]) r.setAttribute('fill', ink[k]);
+  function paintFab(accent){
+    fab.querySelectorAll('.px-crown').forEach(function(r){
+      r.setAttribute('fill', accent || FAB_CROWN);
     });
   }
   var wrap = fab.querySelector('.px-wrap');
@@ -2514,7 +2597,7 @@
     var t=TEAM[id]||TEAM.general;
     currentPersona=id;
     showThread(id);
-    paintFab(t.pal);
+    paintFab(t.accent);
     panel.style.setProperty('--hwa', t.accent);
     document.getElementById('hwTitle').textContent = id==='general' ? 'Ask HarperLinks' : t.name;
     document.getElementById('hwRole').textContent = id==='general' ? '' : t.role;
