@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <!-- Google tag (Analytics) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVBCFD6D"></script>
@@ -947,6 +947,9 @@
  "description":"Six AI specialists handle your content, leads, bookings and support.",
  "address":{"@type":"PostalAddress","addressLocality":"Perth","addressRegion":"WA","addressCountry":"AU"}}
 </script>
+<link rel="stylesheet" href="/assets/dark.css">
+<link rel="stylesheet" href="/assets/dark-fix.css">
+<link rel="stylesheet" href="/assets/clean.css">
 </head>
 <body>
 
@@ -1004,15 +1007,26 @@
          visitor reached one word about what the product does, with the same
          mark already sitting in the nav two inches above. The page opens on
          the headline now. -->
-        <h1 class="reveal d1">Your whole business, <span class="gr">on autopilot.</span></h1>
-    <p class="sub reveal d2">Six AI specialists handle your content, leads, bookings and support — trained on your business, working around the clock.</p>
-    <div class="hero-ctas reveal d3">
-      <a class="hero-cta" href="#launch">Get started
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="hero-link" href="#how">See how it works →</a>
+    <div class="hb">
+      <div class="hb-left">
+        <p class="hb-pill reveal d1"><i></i>6 AI teammates, on duty around the clock</p>
+        <h1 class="reveal d1">Hire a whole AI team for your business.</h1>
+        <p class="hb-sub reveal d2">They answer your customers, book your jobs, follow up your leads and post for you, all trained on your business. You just approve the big stuff.</p>
+        <div class="hero-ctas reveal d3">
+          <a class="hero-cta" href="#launch">Get started</a>
+          <a class="hero-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="trial-line reveal d3">Free for 7 days · cancel anytime</p>
+      </div>
+      <div class="hb-board reveal d4" aria-label="What your AI team is doing">
+        <div class="hb-card" data-c="bubble" data-col="#EF4444"><b>Riley</b><em>Customer support</em><span data-lines="Answered 5 website chats overnight|Sent Mia the price list|Handed a refund question to you"></span></div>
+        <div class="hb-card" data-c="bean" data-col="#3E7BEA"><b>Harper</b><em>Receptionist</em><span data-lines="Booked Sam in for Tuesday, 9am|Moved Jo to Thursday, no clashes|Sent tomorrow's reminders"></span></div>
+        <div class="hb-card" data-c="flame" data-col="#F59E0B"><b>Flynn</b><em>Sales</em><span data-lines="Followed up 3 quotes from last week|Scored a new lead: hot|Drafted a reply for you to check"></span></div>
+        <div class="hb-card" data-c="sprout" data-col="#22C55E"><b>Sage</b><em>Social media</em><span data-lines="Planned next week's 7 posts|Wrote a post about the new tyres|Queued Friday's post for 9am"></span></div>
+        <div class="hb-card" data-c="star" data-col="#E84393"><b>Indi</b><em>Website</em><span data-lines="Updated your opening hours|Security check passed|Added the new service page"></span></div>
+        <div class="hb-card" data-c="gem" data-col="#8B5CF6"><b>Darcy</b><em>Manager</em><span data-lines="This week: 14 enquiries, 9 booked|Flagged 2 jobs that need you|Morning report is ready"></span></div>
+      </div>
     </div>
-    <p class="trial-line reveal d3">Free for 7 days · cancel anytime</p>
 
     <!-- Each step is a link to signup, not a div. An <a> is focusable, works
          with Enter, and announces itself as a link — all of which a div with
@@ -2300,7 +2314,7 @@
   .ai-face::after,.ap-face::after,.hw-pav::after{
     left:var(--rb-in);right:var(--rb-in);top:var(--rb-in);bottom:var(--rb-in);
     width:auto;height:auto;inset:var(--rb-in);
-    background:url("/assets/robot-head.svg?v=3") center/contain no-repeat;}
+    background:url("/assets/robot-head.svg?v=4") center/contain no-repeat;}
   .ai-face::before,.ap-face::before,.hw-pav::before{
     inset:var(--rb-in);width:auto;height:auto;top:var(--rb-in);left:var(--rb-in);
     transform:none;transition:filter var(--t-3) var(--ease-out);z-index:2;
@@ -2312,7 +2326,7 @@
   .ap-face{--rb-in:13px;--rb-light:var(--ap-accent,#1A1A1A)}
   .sidefeat:hover .ai-face::before{transform:none;filter:brightness(1.25) drop-shadow(0 0 2px var(--crown))}
   .hw-m.bot::before{background-position:center;background-size:20px auto;
-    background-image:url("/assets/robot-head.svg?v=3")}
+    background-image:url("/assets/robot-head.svg?v=4")}
   .hw-m.bot::after{left:-39px;top:1px;width:28px;height:28px;
     background:var(--hwa,#1A1A1A);
     -webkit-mask:url("/assets/robot-light.svg?v=3") center/22px auto no-repeat;
@@ -2345,6 +2359,7 @@
   }
 </style>
 
+<script src="/assets/characters.js"></script>
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
 <div class="hw-panel" id="hwPanel" role="dialog" aria-label="HarperLinks assistant">
   <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><span class="hw-sub"><i class="hw-on" aria-hidden="true"></i><i id="hwRole"></i></span></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)"></button><button id="hwClose" aria-label="Close chat">×</button></div>
@@ -2549,7 +2564,7 @@
         '<g class="px-arm"><rect class="px-crown" x="17" y="5.6" width="15" height="2.2" rx="1.1" fill="' + colour + '"/></g>' +
       '</g></svg>';
   }
-  fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span>'+smoothBot(FAB_CROWN,"px-bot")+'</span><div class="hw-hint">Drag \u2022 Click \u2022 Throw</div>';
+  fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span>'+(window.HLChars?HLChars.svg("robot","#8C8C96","px-bot"):smoothBot(FAB_CROWN,"px-bot"))+'</span><div class="hw-hint">Drag \u2022 Click \u2022 Throw</div>';
   /* the floating guy wears the brand by default, and takes on whichever
      employee is open so you always know who you're talking to */
   function paintFab(accent){
@@ -2975,7 +2990,10 @@
   function paintFace(el){
     var crowned = el.dataset.crown === "1";
     var coat = el._coat != null ? COATS[el._coat] : (TEAM[el.dataset.face]||TEAM.general).pal;
-    el.innerHTML = botPixels(coat, { crown: crowned });
+    var FLAT = { general:["robot","#8C8C96"], sage:["sprout","#22C55E"], flynn:["flame","#F59E0B"], harper:["bean","#3E7BEA"],
+                 riley:["bubble","#EF4444"], indi:["star","#E84393"], darcy:["gem","#8B5CF6"] };
+    var fl = FLAT[el.dataset.face] || FLAT.general;
+    el.innerHTML = window.HLChars ? HLChars.svg(fl[0], el._coat != null ? coat.B : fl[1], "flat-face") : botPixels(coat, { crown: crowned });
   }
   document.querySelectorAll('.ai-face').forEach(paintFace);
 
@@ -3261,6 +3279,12 @@
   list.style.display = 'none';
   show(0);
 })();
+</script>
+<script>
+(function(){if(!window.HLChars)return;
+document.querySelectorAll(".hb-card").forEach(function(el,i){var f=document.createElement("span");f.className="hb-face";f.style.animationDelay=(i*0.4)+"s";f.innerHTML=HLChars.svg(el.dataset.c,el.dataset.col,"hb-svg");el.insertBefore(f,el.firstChild);
+var sp=el.querySelector("span[data-lines]"),L=sp.dataset.lines.split("|"),k=0;sp.textContent=L[0];
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(function(){setInterval(function(){k=(k+1)%L.length;sp.classList.add("out");setTimeout(function(){sp.textContent=L[k];sp.classList.remove("out")},260)},4200)},i*700)})})();
 </script>
 </body>
 </html>
