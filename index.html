@@ -1936,12 +1936,61 @@
     -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23000%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%2225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%224%22%2F%3E%3C%2Fsvg%3E") center bottom/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23000%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%2225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%224%22%2F%3E%3C%2Fsvg%3E") center bottom/contain no-repeat;
   }
+
+  /* ------------------------------------------------------------------
+     WHOSE DESK YOU ARE STANDING AT
+
+     Every employee's panel looked identical. The colour was in there — the
+     header mixed it into white at 12% — but 12% of green on white is not
+     green, it is off-white, and seven off-whites are one off-white. The
+     cards already solved this: a solid block of their colour, small, in one
+     place. The panel says it the same way, and says it once.
+     ------------------------------------------------------------------ */
+  .hw-head{
+    background:#fff;
+    border-bottom:3px solid var(--hwa,#1A1A1A);
+  }
+
+  /* The header avatar was still the old coloured robot, left behind when the
+     cards moved to ink — so the card you clicked and the panel it opened
+     showed two different machines. Same head, same crown, same drawing. */
+  .hw-pav{position:relative;overflow:visible;padding:2px;
+    background:color-mix(in srgb,var(--hwa,#1A1A1A) 16%,#fff);
+    border-color:color-mix(in srgb,var(--hwa,#1A1A1A) 34%,var(--border))}
+  .hw-pav svg{display:none}
+  .hw-pav:empty{display:flex}
+  .hw-pav::after{content:"";position:absolute;inset:8px 5px auto;height:18px;
+    background:url("/assets/robot-head.png") top center/contain no-repeat;image-rendering:pixelated}
+  .hw-pav::before{content:"";position:absolute;left:50%;top:0;width:13px;height:8px;
+    transform:translateX(-50%);image-rendering:pixelated;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%231A1A1A%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%224%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%226%22%20width%3D%222%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"),linear-gradient(var(--hwa,#1A1A1A),var(--hwa,#1A1A1A));
+    background-size:contain,contain;background-position:center bottom,center bottom;background-repeat:no-repeat,no-repeat;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23000%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%2225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%224%22%2F%3E%3C%2Fsvg%3E") center bottom/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2025%2015%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23000%22%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%227%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%225%22%20height%3D%222%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%2225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%2223%22%20height%3D%224%22%2F%3E%3C%2Fsvg%3E") center bottom/contain no-repeat}
+
+  /* Their colour marks what they said. What you said stays ink — the colour
+     belongs to the employee, not to the conversation. */
+  .hw-m.bot{background:#FAFBFC;border:1px solid rgba(14,17,22,.08);
+    border-left:2px solid var(--hwa,#1A1A1A)}
+
+  /* An empty chat is an invitation, not a blank. It opens with the two
+     things this employee is actually for, in their own words, and they
+     clear out the moment you say something of your own. */
+  .hw-asks{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px;flex:0 0 auto}
+  .hw-asks[hidden]{display:none}
+  .hw-ask{border:1px solid rgba(14,17,22,.16);background:#fff;border-radius:999px;
+    padding:7px 12px;font:inherit;font-size:12.5px;color:var(--text);cursor:pointer;text-align:left;
+    transition:border-color var(--t-2) var(--ease-out),background var(--t-2) var(--ease-out)}
+  .hw-ask:hover{border-color:var(--hwa,#1A1A1A);
+    background:color-mix(in srgb,var(--hwa,#1A1A1A) 8%,#fff)}
+  .hw-ask:focus-visible{outline:2px solid var(--hwa,#1A1A1A);outline-offset:2px}
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
 <div class="hw-panel" id="hwPanel" role="dialog" aria-label="HarperLinks assistant">
-  <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><i id="hwRole"></i></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)">🔊</button><button id="hwClose" aria-label="Close chat">×</button></div>
+  <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><i id="hwRole"></i></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)"></button><button id="hwClose" aria-label="Close chat">×</button></div>
   <div class="hw-msgs" id="hwMsgs"></div>
+  <div class="hw-asks" id="hwAsks" hidden></div>
   <form class="hw-form" id="hwForm">
     <input id="hwInput" type="text" placeholder="What would you like to know?" maxlength="500" autocomplete="off" />
     <button type="submit">Ask</button>
@@ -1987,7 +2036,7 @@
        Those two were the same hex for a while, so reverting the accent to
        ink turned him black while his highlight and shade stayed violet —
        which is why he was the only one of the seven that looked wrong. */
-    general:{ name:"Ask HarperLinks", role:"the whole team", accent:"#5B4BE8",
+    general:{ name:"Ask HarperLinks", role:"the whole team", accent:"#F6C445",
       pal:{B:"#5B4BE8",L:"#9A90F5",D:"#3E2FC7",P:"#E84393"}, greet:null },
     sage:{ name:"Sage", role:"Social Media Manager", accent:"#22C55E",
       pal:{B:"#22C55E",L:"#7DE6A8",D:"#168945",P:"#3E7BEA"},
@@ -2008,6 +2057,35 @@
       pal:{B:"#8B5CF6",L:"#B39BF8",D:"#6A3ED2",P:"#E84393"},
       greet:"Darcy — I make things run themselves. \"When a lead lands, do X\" is my favourite sentence. Ask about automations, or share your site and I'll pick the 3 that'd save you most." },
   };
+
+  /* What each of them is actually for, in their words. Two is the limit:
+     three reads as a menu and makes the panel look like a form. */
+  var TEAM_ASKS = {
+    general:["What can you actually do?","Which one of you should I ask?"],
+    sage:["Write me 5 posts about our spring special","Plan next week's content"],
+    flynn:["Why are my leads going cold?","Draft a follow-up for this enquiry"],
+    harper:["Book Jane in for Tuesday 2pm","What's free on Thursday?"],
+    riley:["Answer this customer's question","What do people ask us most?"],
+    indi:["Build me a one-page site","Change the headline to this"],
+    darcy:["Text me when a new lead comes in","How did last week go?"],
+  };
+  var asksEl = document.getElementById('hwAsks');
+  function paintAsks(id){
+    if(!asksEl) return;
+    var list = (TEAM_ASKS[id]||[]).slice(0,2);
+    asksEl.innerHTML = '';
+    list.forEach(function(a){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hw-ask'; b.textContent = a;
+      b.addEventListener('click', function(){
+        input.value = a;
+        if(form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+      });
+      asksEl.appendChild(b);
+    });
+    asksEl.hidden = !list.length;
+  }
   var currentPersona = "general";
   /* the movable assistant's own palette: HarperLinks indigo, not plain blue */
   /* The floating robot has his OWN ink table, separate from the `general`
@@ -2181,6 +2259,7 @@
     thread(id); msgs.scrollTop=msgs.scrollHeight;
   }
   function add(kind,text){
+    if(kind==='user' && asksEl) asksEl.hidden = true;
     var el=document.createElement('div'); el.className='hw-m '+kind; el.textContent=text;
     thread(currentPersona).appendChild(el); msgs.scrollTop=msgs.scrollHeight; return el;
   }
@@ -2439,7 +2518,10 @@
     panel.style.setProperty('--hwa', t.accent);
     document.getElementById('hwTitle').textContent = id==='general' ? 'Ask HarperLinks' : t.name;
     document.getElementById('hwRole').textContent = id==='general' ? '' : t.role;
-    document.getElementById('hwPav').innerHTML = botPixels(t.pal);
+    input.placeholder = id==='general'
+      ? 'What would you like to know?'
+      : 'Ask ' + t.name + '\u2026';
+    paintAsks(id);
   }
   function greetIfNew(id){
     if(greeted[id])return;
@@ -2584,7 +2666,11 @@
   });
 
   var soundBtn = document.getElementById('hwSound');
-  function updateSoundBtn(){soundBtn.textContent = soundEnabled ? '🔊' : '🔇'; soundBtn.classList.toggle('muted',!soundEnabled);}
+  /* Was a colour emoji, which is the one thing in the panel the brand did
+     not draw — a glossy 3D speaker sitting beside a pixel robot. Same grid,
+     same ink, and it takes the header's colour like the other buttons. */
+  var SPK_ON = '<svg viewBox="0 0 14 16" width="14" height="16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="6" width="3" height="4"/><rect x="5" y="5" width="1" height="6"/><rect x="6" y="4" width="1" height="8"/><rect x="7" y="3" width="1" height="10"/><rect x="9" y="6" width="1" height="4"/><rect x="11" y="4" width="1" height="8"/></svg>', SPK_OFF = '<svg viewBox="0 0 14 16" width="14" height="16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="2" y="6" width="3" height="4"/><rect x="5" y="5" width="1" height="6"/><rect x="6" y="4" width="1" height="8"/><rect x="7" y="3" width="1" height="10"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/></svg>';
+  function updateSoundBtn(){soundBtn.innerHTML = soundEnabled ? SPK_ON : SPK_OFF; soundBtn.classList.toggle('muted',!soundEnabled);}
   updateSoundBtn();
   soundBtn.addEventListener('click',function(){soundEnabled = !soundEnabled; updateSoundBtn(); beep(soundEnabled ? 'pickup' : 'land');});
   document.getElementById('hwClose').addEventListener('click',toggle);
