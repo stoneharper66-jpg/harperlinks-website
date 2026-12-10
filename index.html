@@ -844,7 +844,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-right">
-      <a href="https://harperlinks-dashboard-production.up.railway.app" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
+      <a href="https://app.harperlinks.com" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
       <a href="#launch" class="nav-cta">Get started</a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
@@ -859,7 +859,7 @@
   <a href="#how">How it works</a>
   <a href="#pricing">Pricing</a>
   <a href="#faq">FAQ</a>
-  <a href="https://harperlinks-dashboard-production.up.railway.app" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
+  <a href="https://app.harperlinks.com" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
   <a href="#launch" class="menu-cta">Get started</a>
 </div>
 
@@ -1230,7 +1230,7 @@
       <h4>Company</h4>
       <a href="#faq">FAQ</a>
       <a href="#launch">Get started</a>
-      <a href="https://harperlinks-dashboard-production.up.railway.app" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
+      <a href="https://app.harperlinks.com" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
     </div>
@@ -1250,7 +1250,7 @@
   var CTA_URL = "";
 
   /* Customer dashboard — where "Sign in" goes. Update when deployed. */
-  var DASHBOARD_URL = "https://harperlinks-dashboard-production.up.railway.app";
+  var DASHBOARD_URL = "https://app.harperlinks.com";
   if (DASHBOARD_URL) document.querySelectorAll('.js-signin').forEach(function(a){
     a.href = DASHBOARD_URL; a.style.display = ''; a.target = '_blank'; a.rel = 'noopener';
   });
@@ -1279,7 +1279,7 @@
 
   // Plans with no Stripe link that should still be buyable. Everything else
   // with no link opens a conversation instead.
-  var CHECKOUT_API = "https://harperlinks-dashboard-production.up.railway.app/api/public/checkout";
+  var CHECKOUT_API = "https://app.harperlinks.com/api/public/checkout";
   var BUYABLE_VIA_API = { starter: true };
 
   (function(){
@@ -2196,7 +2196,13 @@
   "use strict";
   /* Where the HarperLinks server lives. Local dev: the dashboard on :4700.
      After deploying, point this at the server's public address. */
-  var AGENT_URL = "https://harperlinks-dashboard-production.up.railway.app";
+  /* Was the raw Railway URL. Two problems with that: it is a generated name
+     that can change, and it is a different SITE to harperlinks.com — so the
+     session cookie, which is SameSite=Lax, was never sent with the owner
+     check. Anyone signed in at app.harperlinks.com looked signed out here.
+     app.harperlinks.com is the same site as harperlinks.com, so the cookie
+     travels, and the page's CSP already allowed both hosts. */
+  var AGENT_URL = "https://app.harperlinks.com";
   var POS_KEY = "hw-fab-pos";
 
   var fab = document.getElementById('hwFab'), panel = document.getElementById('hwPanel');
@@ -3004,7 +3010,7 @@
      here. Read it from the same place rather than reaching for a global that
      doesn't exist — a ReferenceError at submit time would have looked like
      the server was down. */
-  var ASK_URL = "https://harperlinks-dashboard-production.up.railway.app";
+  var ASK_URL = "https://app.harperlinks.com";
 
   var list = document.getElementById('faqList');
   if (!list) return;
