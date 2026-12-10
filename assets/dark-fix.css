@@ -52,3 +52,6 @@ html.dark .hw-fab .px-c{transform-box:fill-box;transform-origin:center;animation
 /* new-style robot everywhere: no forehead light, no outline */
 .ai-face::before,.ap-face::before,.hw-pav::before{display:none!important}
 .hw-m.bot::after{display:none!important}
+
+/* the house robot, brighter: silver body with a soft light rim so he stands out on the dark page */
+html.dark .hw-fab .px-bot{filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 10px rgba(255,255,255,.14)) drop-shadow(0 6px 10px rgba(0,0,0,.35))!important}

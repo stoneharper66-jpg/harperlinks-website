@@ -2564,7 +2564,7 @@
         '<g class="px-arm"><rect class="px-crown" x="17" y="5.6" width="15" height="2.2" rx="1.1" fill="' + colour + '"/></g>' +
       '</g></svg>';
   }
-  fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span>'+(window.HLChars?HLChars.svg("robot","#8C8C96","px-bot"):smoothBot(FAB_CROWN,"px-bot"))+'</span><div class="hw-hint">Drag \u2022 Click \u2022 Throw</div>';
+  fab.innerHTML='<span class="px-wrap"><span class="fab-spark s1"></span><span class="fab-spark s2"></span><span class="fab-spark s3"></span>'+(window.HLChars?HLChars.svg("robot","#B9BEC9","px-bot"):smoothBot(FAB_CROWN,"px-bot"))+'</span><div class="hw-hint">Drag \u2022 Click \u2022 Throw</div>';
   /* the floating guy wears the brand by default, and takes on whichever
      employee is open so you always know who you're talking to */
   function paintFab(accent){
@@ -2990,7 +2990,7 @@
   function paintFace(el){
     var crowned = el.dataset.crown === "1";
     var coat = el._coat != null ? COATS[el._coat] : (TEAM[el.dataset.face]||TEAM.general).pal;
-    var FLAT = { general:["robot","#8C8C96"], sage:["sprout","#22C55E"], flynn:["flame","#F59E0B"], harper:["bean","#3E7BEA"],
+    var FLAT = { general:["robot","#B9BEC9"], sage:["sprout","#22C55E"], flynn:["flame","#F59E0B"], harper:["bean","#3E7BEA"],
                  riley:["bubble","#EF4444"], indi:["star","#E84393"], darcy:["gem","#8B5CF6"] };
     var fl = FLAT[el.dataset.face] || FLAT.general;
     el.innerHTML = window.HLChars ? HLChars.svg(fl[0], el._coat != null ? coat.B : fl[1], "flat-face") : botPixels(coat, { crown: crowned });
