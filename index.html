@@ -2325,6 +2325,11 @@
      page as a white slab. It now shows the same beige as everything else. */
   .cta{background:transparent}
   .cta-glow{display:none}
+
+  .faq2-a .faq2-li{display:block;padding-left:16px;position:relative;margin:4px 0}
+  .faq2-a .faq2-li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+  .faq2-caret{display:inline-block;width:2px;height:1em;background:currentColor;vertical-align:-2px;margin-left:2px;animation:faqBlink .8s steps(1) infinite}
+  @keyframes faqBlink{50%{opacity:0}}
 </style>
 
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
@@ -3210,10 +3215,25 @@
     })
     .then(function(r){ return r.json(); })
     .then(function(j){
-      pane.textContent = '';
-      var p = document.createElement('p');
-      p.textContent = j && j.reply ? j.reply : "Riley couldn't answer that one just now.";
-      pane.appendChild(p);
+      var full = j && j.reply ? j.reply : "Riley couldn't answer that one just now.";
+      // type it out like the dashboard does, with **bold** and "- " lists rendered
+      function md(t){
+        var e = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*\*/g,'');
+        e = e.replace(/\s+-\s+(?=<b>|[A-Z])/g,'\n- ');
+        return e.split('\n').map(function(l){
+          return /^\s*-\s+/.test(l) ? '<span class="faq2-li">'+l.replace(/^\s*-\s+/,'')+'</span>' : l;
+        }).join('<br>').replace(/<\/span><br>/g,'</span>').replace(/<br>(?=<span class="faq2-li">)/g,'');
+      }
+      var p = document.createElement('p'); pane.textContent = ''; pane.appendChild(p);
+      var n = 0;
+      return new Promise(function(done){
+        (function step(){
+          n = Math.min(full.length, n + Math.max(2, Math.round(full.length/160)));
+          p.innerHTML = md(full.slice(0, n)) + (n < full.length ? '<i class="faq2-caret"></i>' : '');
+          if (n < full.length) setTimeout(step, 18); else done();
+        })();
+      });
     })
     .catch(function(){
       pane.textContent = "Couldn't reach Riley just now \u2014 the questions on the left still work.";
