@@ -158,14 +158,14 @@
      when the state actually changes, never per scroll event. */
   /* One curve and one duration for the surface and the shape, or the glass
      arrives on its own timing and the fold reads as two separate moves. */
-  .nav-inner{transition:max-width .42s cubic-bezier(.22,1,.36,1), padding .42s cubic-bezier(.22,1,.36,1), border-radius .42s cubic-bezier(.22,1,.36,1)}
-  .nav-glass{transition:opacity .42s cubic-bezier(.22,1,.36,1)}
+  .nav-inner{transition:max-width .5s cubic-bezier(.33,1,.68,1), padding .5s cubic-bezier(.33,1,.68,1), border-radius .5s cubic-bezier(.33,1,.68,1)}
+  .nav-glass{transition:opacity .5s cubic-bezier(.33,1,.68,1)}
   nav.scrolled .nav-inner{max-width:940px;padding:7px 8px 7px 14px;border-radius:999px}
   nav.scrolled .nav-glass{box-shadow:0 10px 34px -12px rgba(14,17,22,.26),0 1px 2px rgba(14,17,22,.05)}
   nav.scrolled .nav-cta{padding:9px 18px}
   nav.scrolled .js-signin{padding:0 4px}
   .nav-cta{transition:transform var(--t-fast) var(--ease-out),box-shadow var(--t-2),
-           background-position .7s var(--ease),padding .42s cubic-bezier(.22,1,.36,1)}
+           background-position .7s var(--ease),padding .5s cubic-bezier(.33,1,.68,1)}
 
   @media(prefers-reduced-motion:reduce){
     .nav-inner,.nav-cta{transition:none}
@@ -476,6 +476,69 @@
   .showcase-card .sidefeat:nth-child(3){transition-delay:.26s}
   .showcase-card .sidefeat:nth-child(4){transition-delay:.36s}
   .showcase-card .sidefeat.in{opacity:1;transform:none;filter:blur(0)}
+
+  /* ------------------------------------------------------------------
+     ONE IN CHARGE, THEN THE SPECIALISTS
+
+     Seven equal cards in a 2-up grid said all seven are the same kind of
+     thing, and they are not — one is the one you talk to when you don't
+     know who to ask. He takes the top row on his own and the six pair off
+     underneath: 1, then 2, 2, 2.
+
+     At full width a portrait card is mostly empty, so his is laid on its
+     side — robot left, words right — and carries a gold hairline picked
+     from the crown rather than a different background colour. The other
+     six are left quiet on purpose; if everything stands out, nothing does.
+
+     Nothing here touches .ai-face. The robots are finished.
+     ------------------------------------------------------------------ */
+  .showcase-card .sidefeat.boss{
+    grid-column:1 / -1;
+    /* The heading and the body are one block beside the robot. As a bare
+       grid they were four separate items, so the title landed in column two
+       and the paragraph wrapped onto a row of its own underneath. */
+    display:flex;align-items:center;gap:28px;
+    padding:30px 34px;
+    background:linear-gradient(112deg,#FFFDF6 0%,#FFFEFC 54%);
+    border-color:rgba(238,198,93,.45);
+    box-shadow:
+      0 1px 1px rgba(60,54,42,.04),
+      0 10px 22px -14px rgba(60,54,42,.18),
+      0 30px 60px -34px rgba(140,108,24,.3);
+  }
+  .showcase-card .sidefeat.boss .boss-copy{min-width:0}
+  .showcase-card .sidefeat.boss h3{font-size:23px;margin-bottom:6px}
+  .showcase-card .sidefeat.boss p{max-width:64ch}
+  .showcase-card .sidefeat.boss .ai-chat-hint{top:50%;transform:translateY(-50%) translateX(6px)}
+  .showcase-card .sidefeat.boss:hover .ai-chat-hint{transform:translateY(-50%)}
+
+  /* With the boss spanning the row, the cards under him alternate the other
+     way round: even children now sit in the left column and odd in the
+     right. Without this they slid in crossing over each other. */
+  .showcase-card .sidefeat:not(.boss):nth-child(even){transform:translateX(-34px) scale(.97)}
+  .showcase-card .sidefeat:not(.boss):nth-child(odd){transform:translateX(34px) scale(.97)}
+  /* A full-width card sliding in sideways reads as a mistake, so he rises. */
+  .showcase-card .sidefeat.boss{transform:translateY(16px) scale(.99)}
+  .showcase-card .sidefeat:nth-child(5){transition-delay:.46s}
+  .showcase-card .sidefeat:nth-child(6){transition-delay:.56s}
+  .showcase-card .sidefeat:nth-child(7){transition-delay:.66s}
+
+  /* The six: a little more room to breathe and a hairline that reads as an
+     edge rather than a smudge. */
+  .showcase-card .sidefeat:not(.boss){padding:30px 28px}
+  .showcase-card .sidefeat h3{margin-bottom:8px}
+  .showcase-card .sidefeat p{font-size:14.5px;line-height:1.62}
+  .showcase-card .sidefeat:not(.boss) .ai-face{margin-bottom:20px}
+
+  @media(max-width:860px){
+    .showcase-card .sidefeat.boss{grid-template-columns:1fr;gap:18px;padding:24px 22px}
+    .showcase-card .sidefeat.boss h3{font-size:20px}
+    .showcase-card .sidefeat.boss .ai-chat-hint{top:30px;transform:translateX(6px)}
+    .showcase-card .sidefeat.boss:hover .ai-chat-hint{transform:none}
+    /* one column, so nothing alternates — they all just rise */
+    .showcase-card .sidefeat:not(.boss):nth-child(even),
+    .showcase-card .sidefeat:not(.boss):nth-child(odd){transform:translateY(16px) scale(.98)}
+  }
   .sidefeat:hover{transform:translateY(-8px);
     background:#FFFFFF;
     border-color:rgba(130,190,255,.45);
@@ -758,7 +821,11 @@
   /* nav: settles in on load, tightens on scroll */
   #nav{transition:padding var(--t-4) var(--ease),box-shadow var(--t-4) var(--ease);animation:navDrop .6s var(--ease-out) both}
   @keyframes navDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-  nav.scrolled{box-shadow:0 12px 32px -18px rgba(14,17,22,.28)}
+  /* This was a box-shadow on <nav>, which is left:0;right:0 — so it drew a
+     band all the way across the window and read as a bar sliding under the
+     pill. The pill casts its own shadow; the strip holding it should cast
+     nothing. */
+  nav.scrolled{box-shadow:none}
   /* buttons: full round, light under the cursor */
   .hero-cta,.nav-cta,.menu-cta,.su-btn,.price-cta,.hero-cta2{border-radius:var(--r-pill)}
   .hero-cta,.nav-cta,.su-btn,.price-cta{transition:transform var(--t-2) var(--ease-out),box-shadow var(--t-2),filter var(--t-2)}
@@ -980,8 +1047,10 @@
       <div class="sidefeat boss" data-ai="general" data-crown="1" role="button" tabindex="0" aria-label="HarperLinks, the buddy that runs the whole team. Tap to meet them.">
         <div class="ai-face" data-face="general" data-crown="1"></div>
         <span class="ai-chat-hint">Meet →</span>
-        <h3>HarperLinks, the one in charge</h3>
-        <p>Your main buddy. It knows what every other employee is up to, answers anything about your business, and is the one you talk to when you don't know who to ask.</p>
+        <div class="boss-copy">
+          <h3>HarperLinks, the one in charge</h3>
+          <p>Your main buddy. It knows what every other employee is up to, answers anything about your business, and is the one you talk to when you don't know who to ask.</p>
+        </div>
       </div>
       <div class="sidefeat" data-ai="sage" role="button" tabindex="0" aria-label="Sage, the content AI. Tap to meet them.">
         <div class="ai-face" data-face="sage"></div>
@@ -2260,7 +2329,6 @@
      app.harperlinks.com is the same site as harperlinks.com, so the cookie
      travels, and the page's CSP already allowed both hosts. */
   var AGENT_URL = "https://app.harperlinks.com";
-  var POS_KEY = "hw-fab-pos";
 
   var fab = document.getElementById('hwFab'), panel = document.getElementById('hwPanel');
   var msgs = document.getElementById('hwMsgs'), form = document.getElementById('hwForm'), input = document.getElementById('hwInput');
@@ -2646,12 +2714,16 @@
     if(panel.classList.contains('open')) placePanel(p);
     return p;
   }
-  var saved=null; try{saved=JSON.parse(localStorage.getItem(POS_KEY)||'null');}catch(e){}
+  /* He used to come back wherever you last dragged him, which meant a page
+     could open with the robot parked in a corner you chose days ago and had
+     forgotten about. He starts bottom-right now — that is the CSS default,
+     right:22px bottom:22px — and dragging still works for the rest of the
+     visit. The position is no longer written to localStorage, because
+     nothing reads it back. */
 
   var drag=null, flight=null;
   var calmMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isMobile=window.matchMedia&&matchMedia('(max-width:640px)').matches;
-  function savePos(){var p=clamp(fab.offsetLeft,fab.offsetTop);try{localStorage.setItem(POS_KEY,JSON.stringify(p));}catch(e){}}
   function impact(){fab.classList.remove('impact');void fab.offsetWidth;fab.classList.add('impact');setTimeout(function(){fab.classList.remove('impact');},200);hurtFace(450);say('hit');}
   function commitAt(px,py){
     fab.style.transition='none';
@@ -2675,7 +2747,7 @@
       fab.classList.add('dizzy');hurtFace(700);say('land',true);
       setTimeout(function(){fab.classList.remove('dizzy');},650);
     },300);
-    place(px,py);savePos();
+    place(px,py);
   }
   var LINES={
     throw_:["WHEEE!","aaaAAAH!","not again!!","I regret nothing!","airborne!!"],
@@ -2806,9 +2878,8 @@
     var cur=trail[trail.length-1];
     if(old&&cur&&cur.t>old.t){vx=(cur.x-old.x)/(cur.t-old.t)*1000;vy=(cur.y-old.y)/(cur.t-old.t)*1000;}
     var wasDrag=drag.moved;drag=null;
-    if(!wasDrag){savePos();toggle();return;}
+    if(!wasDrag){toggle();return;}
     if(!calmMotion&&Math.hypot(vx,vy)>620){startThrow(vx,vy);return;}
-    savePos();
   }
   fab.addEventListener('pointerup',endDrag);
   fab.addEventListener('pointercancel',endDrag);
@@ -2822,7 +2893,6 @@
     if(!r.ok)return;
     fab.style.display='flex';
     fabW=fab.offsetWidth||58;fabH=fab.offsetHeight||68;
-    if(saved)place(saved.x,saved.y);
   }).catch(function(){/* stay hidden */});
 
   /* ---- open/close + chat (persona-aware) ---- */
@@ -2849,15 +2919,34 @@
         : "G'day! Ask me anything about HarperLinks — pricing, what your AI team can do, or how the 7-day setup works. Or ask me about any of the team by name — Sage, Flynn, Harper, Riley, Indi or Darcy.")
       : t.greet);
   }
+  /* Measure twice: once with the content in, and again on the next frame in
+     case a web font or an image has changed the height under us. Both passes
+     clamp to the viewport, so it cannot finish outside the frame. */
+  function fitPanel(){
+    var at=clamp(fab.offsetLeft,fab.offsetTop);
+    placePanel(at);
+    requestAnimationFrame(function(){
+      if(panel.classList.contains('open')) placePanel(clamp(fab.offsetLeft,fab.offsetTop));
+    });
+  }
+  window.addEventListener('resize',function(){
+    if(panel.classList.contains('open')) placePanel(clamp(fab.offsetLeft,fab.offsetTop));
+  },{passive:true});
   function toggle(){
     var opening=!panel.classList.contains('open');
     if(opening){
-      placePanel(clamp(fab.offsetLeft,fab.offsetTop));
+      /* placePanel used to run HERE, before themePanel() had added the
+         suggestions and greetIfNew() had added the greeting — so it measured
+         an almost empty panel, positioned for that height, and then the
+         content arrived and pushed the bottom off the screen. Every click
+         after the first was fine because the content was already in it.
+         Fill it first, then measure. */
       currentPersona='general';
       themePanel(currentPersona);
       panel.classList.add('open');fab.classList.add('active');
       checkOwner();
       greetIfNew(currentPersona);
+      fitPanel();
       setTimeout(function(){input.focus();},180);
     }else{
       panel.classList.remove('open');fab.classList.remove('active');
@@ -2865,11 +2954,11 @@
   }
   // the floating robot always opens the generalist
   function openPersona(id){
-    placePanel(clamp(fab.offsetLeft,fab.offsetTop));
     themePanel(id);
     if(!panel.classList.contains('open')){panel.classList.add('open');fab.classList.add('active');}
     checkOwner();
     greetIfNew(id);
+    fitPanel();
     setTimeout(function(){input.focus();},180);
   }
   // switch persona without opening chat
