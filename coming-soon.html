@@ -87,6 +87,14 @@
   .needs button{height:36px;margin:0;padding:0 13px;border-radius:18px;border:1px solid #E0E0E5;background:#fff;color:var(--ink);font-size:13.5px;font-weight:500;transition:all .15s}
   .needs button:hover{opacity:1;border-color:var(--ink)}
   .needs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .vhead{margin:0;font-size:14px;color:var(--dim);text-align:left;line-height:1.45}
+  .vhead b{color:var(--ink);font-weight:600}
+  .vcode{height:58px!important;text-align:center;font:600 28px/1 ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:.45em;padding-left:.45em!important}
+  .vcode::placeholder{color:#D2D2D7;letter-spacing:.45em}
+  .vlinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .lnk{height:auto!important;margin:0;padding:2px 0!important;border:0!important;background:none!important;color:var(--blue)!important;font-size:13.5px!important;font-weight:500;cursor:pointer}
+  .lnk:disabled{color:#A1A1A6!important;cursor:default}
+  .err.fix{cursor:pointer;text-decoration:underline}
   .frow{display:flex;gap:8px}
   .frow #go{flex:1}
   .frow .back{flex:none;padding:0 18px;background:#F2F2F5;color:var(--ink)}
@@ -283,7 +291,12 @@
           <div class="fp" id="fp1">
             <input name="name" autocomplete="name" placeholder="Your name" required />
             <input name="email" type="email" autocomplete="email" placeholder="Email" required />
-            <input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required />
+            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile number (optional)" />
+          </div>
+          <div class="fp" id="fpv" hidden>
+            <p class="vhead">Enter the 6-digit code we sent to <b id="vto"></b></p>
+            <input name="code" class="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit code" />
+            <div class="vlinks"><button type="button" class="lnk" id="vresend">Send a new code</button><button type="button" class="lnk" id="vswap" hidden></button></div>
           </div>
           <div class="fp" id="fp2" hidden>
             <input name="business" autocomplete="organization" placeholder="Business name" required />
@@ -446,6 +459,9 @@
   var claim = null, page = 1;
   var NEEDS = ["Social media", "Leads & sales", "Bookings", "Customer support", "Website", "Automations"];
   var needsBox = document.getElementById("needs"), backBtn = document.getElementById("back");
+  var fpv = document.getElementById("fpv"), vto = document.getElementById("vto"), vresend = document.getElementById("vresend"), vswap = document.getElementById("vswap");
+  var verify = { token: "", email: "", channel: "email", sms: false, timer: 0 };
+  fetch(API + "/api/public/verify/options").then(function (r) { return r.json(); }).then(function (o) { verify.sms = !!o.sms; }).catch(function () {});
   var fp1 = document.getElementById("fp1"), fp2 = document.getElementById("fp2"), fsteps = form.querySelectorAll(".fsteps span");
   NEEDS.forEach(function (n) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", "false");
@@ -455,14 +471,48 @@
   form.noWebsite.addEventListener("change", function () { form.website.disabled = form.noWebsite.checked; if (form.noWebsite.checked) { form.website.value = ""; form.website.classList.remove("bad"); } });
   form.addEventListener("input", function (e) { if (e.target.classList) e.target.classList.remove("bad"); });
   function showPage(n) {
-    page = n; fp1.hidden = n !== 1; fp2.hidden = n !== 2; backBtn.hidden = n !== 2;
+    page = n; fp1.hidden = n !== 1; fpv.hidden = n !== "v"; fp2.hidden = n !== 2; backBtn.hidden = n === 1;
     fsteps[0].classList.toggle("on", true); fsteps[1].classList.toggle("on", n === 2);
-    go.textContent = n === 1 ? "Continue" : "Claim my spot"; err.textContent = "";
+    go.textContent = n === 1 ? "Continue" : n === "v" ? "Verify" : "Claim my spot"; err.textContent = ""; err.classList.remove("fix"); err.onclick = null;
+    if (n === "v" && matchMedia("(hover:hover)").matches) setTimeout(function () { form.code.focus(); }, 50);
   }
-  backBtn.addEventListener("click", function () { showPage(1); });
+  backBtn.addEventListener("click", function () { showPage(page === 2 && !verify.token ? "v" : 1); });
+  form.code.addEventListener("input", function () {
+    form.code.value = form.code.value.replace(/\D/g, "").slice(0, 6);
+    if (form.code.value.length === 6) form.requestSubmit();
+  });
+  // Ask the server to send a code. It checks the email is real (and the
+  // phone, if given) before sending anything.
+  function sendCode(channel) {
+    var data = { email: form.email.value.trim(), phone: form.phone.value.trim(), channel: channel };
+    go.disabled = true; go.textContent = "Sending code…"; err.textContent = "";
+    return post("/api/public/verify/start", data).then(function (x) {
+      go.disabled = false;
+      if (!x.ok) {
+        go.textContent = page === "v" ? "Verify" : "Continue";
+        if (x.j.suggest) { wrong("email", x.j.error); err.classList.add("fix"); err.onclick = function () { form.email.value = x.j.suggest; form.email.classList.remove("bad"); err.textContent = ""; err.classList.remove("fix"); }; return; }
+        return x.j.field && x.j.field !== page ? wrong(x.j.field, x.j.error) : (err.textContent = x.j.error || "Something went wrong. Try again?");
+      }
+      verify.email = x.j.email; verify.channel = x.j.channel; verify.token = "";
+      vto.textContent = x.j.sentTo; form.code.value = "";
+      showPage("v");
+      var other = channel === "email" ? "sms" : "email", hasMobile = !!form.phone.value.trim();
+      vswap.hidden = other === "sms" ? !(verify.sms && hasMobile) : false;
+      vswap.textContent = other === "sms" ? "Text it to my phone instead" : "Email it instead";
+      vswap.onclick = function () { sendCode(other); };
+      cooldown();
+    }).catch(function () { go.disabled = false; go.textContent = "Continue"; err.textContent = "Couldn't reach us. Check your connection and try again."; });
+  }
+  function cooldown() {
+    var left = 30; clearInterval(verify.timer); vresend.disabled = true;
+    (function tick() { vresend.textContent = left > 0 ? "Send a new code (" + left + "s)" : "Send a new code"; if (left-- <= 0) { vresend.disabled = false; clearInterval(verify.timer); } })();
+    verify.timer = setInterval(function () { vresend.textContent = left > 0 ? "Send a new code (" + left + "s)" : "Send a new code"; if (left-- <= 0) { vresend.disabled = false; clearInterval(verify.timer); } }, 1000);
+  }
+  vresend.addEventListener("click", function () { sendCode(verify.channel); });
   function wrong(field, msg) {
-    var p2 = ["business", "description", "website", "needs"].indexOf(field) >= 0;
-    if (p2 !== (page === 2)) showPage(p2 ? 2 : 1);
+    var want = ["business", "description", "website", "needs"].indexOf(field) >= 0 ? 2 : field === "code" ? "v" : 1;
+    if (field === "verify") { verify.token = ""; want = 1; }
+    if (want !== page) showPage(want);
     err.textContent = msg;
     var el = field === "needs" ? needsBox : form[field];
     if (el) { el.classList.add("bad"); if (el.focus && field !== "needs") el.focus(); }
@@ -474,8 +524,24 @@
     var data = { name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim() };
     if (!data.name) return wrong("name", "What's your name?");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return wrong("email", "That email doesn't look right.");
-    if (data.phone.replace(/\D/g, "").length < 8) return wrong("phone", "What's the best number to reach you on?");
-    if (page === 1) { showPage(2); if (matchMedia("(hover:hover)").matches) form.business.focus(); return; }
+    if (data.phone && data.phone.replace(/\D/g, "").length < 8) return wrong("phone", "That doesn't look like a phone number. Try 04xx xxx xxx.");
+    if (page === 1) {
+      // Already verified this email? Go straight on.
+      if (verify.token && verify.email === data.email.toLowerCase()) { showPage(2); return; }
+      return sendCode("email");
+    }
+    if (page === "v") {
+      var code = form.code.value.replace(/\D/g, "");
+      if (code.length !== 6) return wrong("code", "Enter the 6-digit code.");
+      go.disabled = true; go.textContent = "Checking…";
+      return post("/api/public/verify/check", { email: verify.email, code: code }).then(function (x) {
+        go.disabled = false;
+        if (!x.ok) { go.textContent = "Verify"; form.code.value = ""; return wrong("code", x.j.error || "That code isn't right."); }
+        verify.token = x.j.token; showPage(2);
+        if (matchMedia("(hover:hover)").matches) form.business.focus();
+      }).catch(function () { go.disabled = false; go.textContent = "Verify"; err.textContent = "Couldn't reach us. Try again?"; });
+    }
+    data.verifyToken = verify.token;
     data.business = form.business.value.trim();
     data.description = form.description.value.trim();
     data.website = form.website.value.trim();
