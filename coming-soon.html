@@ -120,9 +120,35 @@
   .steps li.done .n{background:var(--blue);border-color:var(--blue);color:#fff}
   .steps b{display:block;font-size:15px;letter-spacing:-.01em}
   .steps span{display:block;font-size:13.5px;color:var(--dim);line-height:1.45;margin-top:1px}
-  .reach{opacity:0;animation:stepIn .55s 1.05s cubic-bezier(.16,1,.3,1) forwards}
-  .reach p{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-  .links{display:flex;flex-wrap:wrap;gap:8px}
+  .steps span b{display:inline;font-size:inherit;font-weight:600;letter-spacing:0;color:var(--ink)}
+  /* progress across the three onboarding steps, above Harper's chat */
+  .prog{position:relative;display:flex;justify-content:space-between;list-style:none;margin:0 -8px 20px;padding:0}
+  .prog::before,.prog .fill{content:"";position:absolute;top:13px;left:44px;height:2px;border-radius:2px}
+  .prog::before{right:44px;background:#EDEDF0}
+  .prog .fill{width:calc((100% - 88px) * var(--p,0));background:var(--blue);transition:width .7s cubic-bezier(.16,1,.3,1)}
+  .prog li{position:relative;z-index:1;width:88px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+  .prog .d{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #E0E0E5;font-size:12px;font-weight:700;color:var(--dim);transition:background .3s,border-color .3s,color .3s}
+  .prog small{font-size:12px;line-height:1.25;color:var(--dim);transition:color .3s}
+  .prog li.on .d{border-color:var(--blue);color:var(--blue);animation:ring 1.8s ease-in-out infinite}
+  .prog li.on small{color:var(--ink);font-weight:600}
+  .prog li.done .d{background:var(--blue);border-color:var(--blue);color:#fff;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+  .prog li.done small{color:var(--ink)}
+  @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(62,123,234,.28)}50%{box-shadow:0 0 0 6px rgba(62,123,234,0)}}
+  @keyframes pop{0%{transform:scale(.6)}100%{transform:none}}
+  /* step 2 still to do: the one thing to press */
+  .steps li.todo .n{border-color:var(--blue);color:var(--blue);animation:ring 1.8s ease-in-out infinite}
+  .steps .go2{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;height:42px;padding:0 18px;border:0;border-radius:21px;background:var(--blue);color:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:transform .15s,filter .15s}
+  .steps .go2:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .steps .go2 em{font-style:normal;font-weight:500;opacity:.8;font-size:13px}
+  .wait{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#F5F5F7;opacity:0;animation:stepIn .55s 1.05s cubic-bezier(.16,1,.3,1) forwards}
+  .wait p{margin:0;flex:1;font-size:13.5px;line-height:1.45;color:var(--dim)}
+  .wait p b{color:var(--ink);font-weight:600}
+  .wait button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid #D9D9DE;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .wait button:hover{border-color:var(--ink)}
+  /* follow along: bottom-left of the page on wide screens, in the footer on small ones */
+  .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:28px 20px 0}
+  @media (min-width:1240px){.links{position:fixed;left:24px;bottom:22px;z-index:40;padding:0;justify-content:flex-start;max-width:290px}}
+  .links a,.links button{height:36px!important;padding:0 13px!important;font-size:13.5px!important;background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   .links a,.links button{display:inline-flex;align-items:center;gap:8px;height:40px;margin:0;padding:0 14px;border-radius:20px;border:1px solid #E0E0E5;background:#fff;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
   .links a:hover,.links button:hover{opacity:1;border-color:var(--ink);transform:translateY(-1px)}
   .links svg{width:17px;height:17px;flex:none}
@@ -209,6 +235,13 @@
     </div>
   </section>
 </main>
+
+<nav class="links" id="links" aria-label="Follow HarperLinks">
+  <a href="https://instagram.com/Harperlinks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+  <a href="https://tiktok.com/@Harper.links" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.7a7.9 7.9 0 0 0 4.4 1.4V6.8a4.5 4.5 0 0 1-4.4-4.8z"/></svg>TikTok</a>
+  <a href="mailto:harperlinksteam@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Email us</a>
+  <button type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6"/></svg><span>Tell a friend</span></button>
+</nav>
 
 <footer>
   <a href="/privacy">Privacy</a>
@@ -340,7 +373,7 @@
     post("/api/public/reserve", data)
       .then(function (x) {
         if (!x.ok) throw new Error(x.j.error || "Something went wrong. Try again?");
-        claim = { first: data.name.split(" ")[0], email: data.email, percent: x.j.percent, token: x.j.token, already: x.j.already };
+        claim = { first: data.name.split(" ")[0], email: data.email, percent: x.j.percent, token: x.j.token, already: x.j.already, detailsDone: x.j.detailsDone };
         if (window.gtag) gtag("event", "claim_launch_spot", { tier: x.j.tier });
         toChat();
       })
@@ -354,6 +387,8 @@
     s1.classList.add("out");
     wait(280).then(function () {
       s1.hidden = true; s2.hidden = false; s2.classList.add("in");
+      s2.insertBefore(prog, s2.firstChild);
+      setProg(claim.detailsDone ? 2 : 1, 0);
       fit();
       runQuestions();
     });
@@ -397,13 +432,15 @@
     var t = Thread(document.getElementById("thread"), face, follow);
     var answer = document.getElementById("answer");
     var obs = new ResizeObserver(fit); obs.observe(s2);
+    // What the "Start step 2" button runs, for anyone who chose Later.
+    startQuestions = function () { t.say("Great, let's go.").then(questions); };
 
     // Ask one question; resolves with the answer ("" when skipped).
     function ask(q, o) {
       o = o || {};
       return t.say(q).then(function () {
         return new Promise(function (done) {
-          function reply(v) { answer.innerHTML = ""; t.me(v); done(v); }
+          function reply(v) { answer.innerHTML = ""; t.me(v); bump(); done(v); }
           if (o.chips) {
             answer.innerHTML = '<div class="chips"></div>';
             o.chips.forEach(function (c) {
@@ -415,7 +452,7 @@
             var ta = askBox(answer, o.ph || "Type here…", reply);
             if (o.skip) {
               var s = document.createElement("button"); s.type = "button"; s.className = "skip"; s.textContent = o.skip;
-              s.addEventListener("click", function () { t.me(o.skip); answer.innerHTML = ""; done(""); });
+              s.addEventListener("click", function () { t.me(o.skip); answer.innerHTML = ""; bump(); done(""); });
               answer.appendChild(s);
             }
             if (matchMedia("(hover:hover)").matches) ta.focus({ preventScroll: true });
@@ -434,15 +471,29 @@
       });
     }
 
-    if (claim.already || !claim.token) {
-      t.say("Welcome back, " + esc(claim.first) + ". Your spot is still saved: <b>" + claim.percent + "% off for life</b>.")
-        .then(function () { return t.say("We'll email you before launch. If anything's changed, just reply to that email."); })
-        .then(function () { finish(false); });
+    var back = "Welcome back, " + esc(claim.first) + ". Your spot is still saved: <b>" + claim.percent + "% off for life</b>.";
+    if (claim.detailsDone || !claim.token) {
+      t.say(back)
+        .then(function () { return t.say(claim.detailsDone ? "I've already got your business details, so you're all set. If anything's changed, just reply to our email." : "We'll email you before launch. If anything's changed, just reply to that email."); })
+        .then(function () { finish(claim.detailsDone ? "done" : "unknown"); });
+      return;
+    }
+    if (claim.already) {
+      t.say(back)
+        .then(function () { return ask("You haven't told me about your business yet. It takes about a minute, and it's how we get your AI team ready. Do it now?", { chips: ["Let's do it", "Later"] }); })
+        .then(function (v) { if (v === "Later") { t.say("No worries. It's waiting for you below whenever you're ready.").then(function () { finish("todo"); }); } else questions(); });
       return;
     }
     t.say("You're in, " + esc(claim.first) + ". <b>" + claim.percent + "% off for life</b> is yours.")
-      .then(function () { return t.say("I'm Harper. A few quick questions so we can get your AI team ready for you."); })
-      .then(function () {
+      .then(function () { return t.say("I'm Harper. Step 2 is a few quick questions so we can get your AI team ready for you."); })
+      .then(questions);
+
+    // Step 2, from the top. Also what the "Tell Harper about your business"
+    // button runs if they chose Later.
+    function questions() {
+      var prev = document.querySelector(".next"); if (prev) prev.remove();
+      answered = 0; setProg(1, 0);
+      return Promise.resolve().then(function () {
         return askUntil("First, what does your business do? Tell me like you'd tell a new customer.", { ph: "We're a…" }, function (v) {
           if (onlyUrl(v)) { details.website = tidyUrl(v); return "Got your website, thanks. In a sentence or two, what does the business actually do?"; }
           if (findUrl(v)) details.website = findUrl(v);
@@ -486,8 +537,26 @@
         return save().then(function () { saved = true; });
       })
       .then(function () { return t.say("Perfect, thanks " + esc(claim.first) + ". That's everything I need."); })
-      .then(function () { finish(true); setTimeout(function () { obs.disconnect(); fit(); }, 2200); });
+      .then(function () { finish("done"); setTimeout(fit, 2200); });
+    }
   }
+
+  /* ---------- the three steps across the top ---------- */
+  var prog = document.createElement("ol"); prog.className = "prog"; prog.setAttribute("aria-label", "Your progress");
+  prog.innerHTML = '<i class="fill"></i>' + ["Spot saved", "Your business", "Launch"].map(function (l, i) {
+    return '<li><span class="d">' + (i + 1) + "</span><small>" + l + "</small></li>";
+  }).join("");
+  var answered = 0, startQuestions = null;
+  // on = the step happening now (0-based); part = how far into it (0–1).
+  function setProg(on, part) {
+    [].forEach.call(prog.querySelectorAll("li"), function (li, i) {
+      li.className = i < on ? "done" : i === on ? "on" : "";
+      li.querySelector(".d").innerHTML = i < on ? ICON.tick : String(i + 1);
+    });
+    // The line reaches the current dot, then creeps toward the next as questions get answered.
+    prog.style.setProperty("--p", on <= 0 ? 0 : on === 1 ? .5 + .5 * (part || 0) : 1);
+  }
+  function bump() { answered++; setProg(1, Math.min(.9, answered / 6)); }
 
   /* ---------- the end: what happens next, and how to reach us ---------- */
   var ICON = {
@@ -497,33 +566,38 @@
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6"/></svg>',
     tick: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   };
-  function finish(told) {
+  // state: "done" (told Harper), "todo" (chose Later), "unknown" (no token)
+  function finish(state) {
     var stage = document.querySelector(".stage");
     stage.classList.add("party"); setTimeout(function () { stage.classList.remove("party"); }, 1500);
+    setProg(state === "todo" ? 1 : 2, 0);
+    var two = state === "done"
+      ? '<li class="done"><span class="n">' + ICON.tick + "</span><div><b>Harper has your business details</b><span>Stone and Terry read them" + (details.website ? " and look over your website" : "") + ", so your AI team is ready on day one.</span></div></li>"
+      : state === "todo"
+      ? '<li class="todo"><span class="n">2</span><div><b>Tell Harper about your business</b><span>Five quick questions, about a minute. It\'s how we get your AI team ready.</span><button type="button" class="go2" id="go2">Start step 2 <em>· 1 min</em></button></div></li>'
+      : '<li><span class="n">2</span><div><b>We get to know your business</b><span>Stone and Terry look over what you\'ve told us.</span></div></li>';
     var n = document.createElement("div"); n.className = "next";
     n.innerHTML =
-      "<h3>You're on the list.</h3><p class=\"lede\">Here's what happens next.</p>" +
+      "<h3>" + (state === "todo" ? "One step left." : "You're on the list.") + "</h3><p class=\"lede\">" + (state === "todo" ? "Finish step 2 so we can get your team ready." : "Here's what happens next.") + "</p>" +
       '<ol class="steps">' +
         '<li class="done"><span class="n">' + ICON.tick + "</span><div><b>Your spot is saved</b><span>" + claim.percent + "% off for life, held for " + esc(claim.email) + ".</span></div></li>" +
-        '<li><span class="n">2</span><div><b>We get to know your business</b><span>' + (told ? "Stone and Terry read what you told Harper" + (details.website ? " and look over your website" : "") + "." : "Stone and Terry look over what you've told us.") + "</span></div></li>" +
-        '<li><span class="n">3</span><div><b>We email you before launch</b><span>You\'ll be first in, at your launch price.</span></div></li>' +
+        two +
+        '<li><span class="n">3</span><div><b>We email you before launch</b><span>Look out for <b>harperlinksteam@gmail.com</b>. You\'ll be first in, at your launch price.</span></div></li>' +
       "</ol>" +
-      '<div class="reach"><p>Follow along</p><div class="links">' +
-        '<a href="https://instagram.com/Harperlinks" target="_blank" rel="noopener">' + ICON.ig + "Instagram</a>" +
-        '<a href="https://tiktok.com/@Harper.links" target="_blank" rel="noopener">' + ICON.tt + "TikTok</a>" +
-        '<a href="mailto:harperlinksteam@gmail.com">' + ICON.mail + "Email us</a>" +
-        '<button type="button" id="share">' + ICON.share + "<span>Tell a friend</span></button>" +
-      "</div></div>";
+      '<div class="wait"><p><b>Got a question while you wait?</b> Our robot knows everything about HarperLinks.</p><button type="button" id="askbot">Ask the robot</button></div>';
     s2.appendChild(n);
-    n.querySelector("#share").addEventListener("click", function () {
-      var label = this.querySelector("span"), url = "https://harperlinks.com";
-      var msg = { title: "HarperLinks", text: "An AI team for small business. The first 10 people get 50% off for life.", url: url };
-      if (navigator.share) { navigator.share(msg).catch(function () {}); return; }
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { label.textContent = "Link copied"; }, function () { label.textContent = url; });
-    });
+    var g2 = n.querySelector("#go2");
+    if (g2) g2.addEventListener("click", function () { if (startQuestions) startQuestions(); });
+    n.querySelector("#askbot").addEventListener("click", function () { if (window.csRobot) csRobot.toggle(true); });
     fit();
     [300, 800, 1400].forEach(function (ms) { setTimeout(fit, ms); });
   }
+  document.getElementById("share").addEventListener("click", function () {
+    var label = this.querySelector("span"), url = "https://harperlinks.com";
+    var msg = { title: "HarperLinks", text: "Your business, run by an AI team. The first 10 people get 50% off for life.", url: url };
+    if (navigator.share) { navigator.share(msg).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { label.textContent = "Link copied"; }, function () { label.textContent = url; });
+  });
 
   /* ---------- the HarperLinks robot (assets/cs-robot.js does the body) ---------- */
   var rp = document.getElementById("rp"), R = window.csRobot;
