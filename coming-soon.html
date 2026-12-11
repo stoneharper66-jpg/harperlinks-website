@@ -37,7 +37,20 @@
   .bot svg{display:block;width:100%;height:auto;overflow:visible}
   .bot em{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);opacity:0;white-space:nowrap;font-style:normal;font-size:12px;font-weight:500;color:#fff;background:var(--ink);padding:4px 8px;border-radius:7px;transition:opacity .18s,transform .18s}
   .bot em small{display:none}
-  .bot:hover em,.bot:focus em{opacity:1;transform:translate(-50%,0)}
+  .bot:hover em,.bot:focus-visible em{opacity:1;transform:translate(-50%,0)}
+  .bot{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+  .bot svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  .bot:hover svg{transform:translateY(-3px) scale(1.06)}
+  .bot:active svg{transform:scale(.92)}
+  .bot.on svg{transform:translateY(-5px) scale(1.1)}
+  .bot.on em{opacity:0!important}
+  .bot.on::after{content:"";position:absolute;left:50%;bottom:-7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--blue)}
+  .rp .who{display:flex;align-items:center;gap:10px;min-width:0}
+  .rp .who .rface{width:30px;flex:none;display:none}
+  .rp .who .rface svg{display:block;width:30px;height:auto;overflow:visible}
+  .rp.as-bot .who .rface{display:block}
+  .rp .who small{display:block;font-size:12px;font-weight:500;color:var(--dim);margin-top:1px}
+  .rp .who small:empty{display:none}
 
   .card{background:#fff;border-radius:24px;padding:28px;border:1px solid #EDEDF0;box-shadow:0 20px 50px -28px rgba(0,0,0,.18)}
   .card h2{margin:0 0 20px;font-size:17px;font-weight:600;letter-spacing:-.01em}
@@ -216,7 +229,7 @@
   <p class="sub">Your business, run by an AI team.</p>
 
   <section class="stage" aria-labelledby="offer">
-    <div class="team" id="team" aria-hidden="true"></div>
+    <div class="team" id="team" role="group" aria-label="Meet the AI team"></div>
     <div class="card" id="card">
       <div class="step" id="s1">
         <h2 id="offer">First 10 people get 50% off for life.</h2>
@@ -250,7 +263,7 @@
 
 
 <section class="rp shut" id="rp" aria-label="Ask HarperLinks" aria-hidden="true">
-  <header><b>Ask HarperLinks</b><button class="x" id="rx" type="button" aria-label="Close">×</button></header>
+  <header><div class="who"><span class="rface" id="rface"></span><div><b id="rtitle">Ask HarperLinks</b><small id="rrole"></small></div></div><button class="x" id="rx" type="button" aria-label="Close">×</button></header>
   <div class="thread" id="rthread" aria-live="polite"></div>
   <form id="rform"><div class="ask"><textarea id="rin" rows="1" placeholder="Ask anything…" aria-label="Your question"></textarea><button class="send" type="submit" aria-label="Send"></button></div></form>
 </section>
@@ -261,17 +274,24 @@
 (function () {
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:4799" : "https://app.harperlinks.com";
   var TEAM = [
-    { name: "Riley", role: "Support", shape: "bubble", col: "#EF4444" },
-    { name: "Harper", role: "Bookings", shape: "bean", col: "#3E7BEA" },
-    { name: "Flynn", role: "Sales", shape: "flame", col: "#F59E0B" },
-    { name: "Sage", role: "Social", shape: "sprout", col: "#22C55E" },
-    { name: "Indi", role: "Website", shape: "star", col: "#E84393" },
-    { name: "Darcy", role: "Automations", shape: "gem", col: "#8B5CF6" },
+    { id: "riley", name: "Riley", role: "Support", shape: "bubble", col: "#EF4444",
+      hi: "Hi, I'm Riley. I look after your customers: I answer their questions day and night from what I know about your business, and pass anything tricky straight to you. Ask me how I'd handle yours." },
+    { id: "harper", name: "Harper", role: "Bookings", shape: "bean", col: "#3E7BEA",
+      hi: "Hi, I'm Harper, your receptionist. I book appointments with no double-ups, send reminders, and catch after-hours enquiries so nobody waits till morning. Want to know how bookings would work for you?" },
+    { id: "flynn", name: "Flynn", role: "Sales", shape: "flame", col: "#F59E0B",
+      hi: "Hey, I'm Flynn. I look after sales: every enquiry gets caught, scored and followed up at the right time, so leads don't go cold while you're busy. Ask me where yours might be slipping." },
+    { id: "sage", name: "Sage", role: "Social", shape: "sprout", col: "#22C55E",
+      hi: "Hi, I'm Sage, your social media manager. I write posts in your voice, make the pictures and videos, and keep Instagram, Facebook and TikTok posting on schedule. Want a few post ideas for your business?" },
+    { id: "indi", name: "Indi", role: "Website", shape: "star", col: "#E84393",
+      hi: "Hi, I'm Indi. I build your website, make the changes you ask for, and security-check every edit before it goes live. Share your site and I'll tell you what I'd improve." },
+    { id: "darcy", name: "Darcy", role: "Automations", shape: "gem", col: "#8B5CF6",
+      hi: "Hey, I'm Darcy. I run your automations: when something happens, the right thing follows, from follow-up tasks to daily reports. Tell me what eats your time and I'll say what I'd automate first." },
   ];
   var team = document.getElementById("team");
   TEAM.forEach(function (t, i) {
     var b = document.createElement("span");
-    b.className = "bot"; b.tabIndex = 0; 
+    b.className = "bot"; b.tabIndex = 0; b.setAttribute("role", "button");
+    b.setAttribute("aria-label", "Chat with " + t.name + ", " + t.role); b.dataset.id = t.id;
     b.innerHTML = (window.HLChars ? HLChars.svg(t.shape, t.col) : "") + "<em>" + t.name + "<small>" + t.role + "</small></em>";
     team.appendChild(b);
   });
@@ -605,12 +625,23 @@
   rp.querySelector(".send").innerHTML = SEND;
   var vid = localStorage.getItem("hl-vid") || ("v-" + Math.random().toString(36).slice(2) + Date.now().toString(36));
   try { localStorage.setItem("hl-vid", vid); } catch (e) {}
-  var greeted = false, busy = false;
+  // One chat panel, many voices: the robot ("general") and each teammate get
+  // their own conversation, and the panel opens beside whoever you tapped.
+  var who = "general", busy = false, anchor = null;
+  var chats = { general: { el: document.getElementById("rthread"), t: rt, greeted: false,
+    hi: "Hi! Ask me anything about HarperLinks: what it does, what it'll cost, or how the launch spots work." } };
+  var rface = document.getElementById("rface"), rtitle = document.getElementById("rtitle"), rrole = document.getElementById("rrole");
+  function chatFor(id) {
+    if (chats[id]) return chats[id];
+    var t = TEAM.filter(function (x) { return x.id === id; })[0];
+    var el = document.createElement("div"); el.className = "thread"; el.setAttribute("aria-live", "polite"); el.hidden = true;
+    chats.general.el.parentNode.insertBefore(el, chats.general.el.nextSibling);
+    var face = window.HLChars ? HLChars.svg(t.shape, t.col) : "";
+    return (chats[id] = { el: el, t: Thread(el, face), greeted: false, hi: t.hi, team: t, face: face });
+  }
   function isOpen() { return !rp.classList.contains("shut"); }
-  // Open the chat beside the robot, wherever he's been thrown to.
-  function placePanel() {
-    if (!R || matchMedia("(max-width:640px)").matches) return;
-    var p = R.where(), pw = rp.offsetWidth || 340, ph = rp.offsetHeight || 420, GAP = 12, EDGE = 10;
+  function place(p) {
+    var pw = rp.offsetWidth || 340, ph = rp.offsetHeight || 420, GAP = 12, EDGE = 10;
     var left = p.x + p.w / 2 < innerWidth / 2 ? p.x : p.x + p.w - pw;
     left = Math.min(Math.max(EDGE, left), innerWidth - pw - EDGE);
     var top = p.y - ph - GAP >= EDGE ? p.y - ph - GAP : p.y + p.h + GAP;
@@ -621,21 +652,61 @@
     rp.style.left = left + "px"; rp.style.top = top + "px"; rp.style.right = "auto"; rp.style.bottom = "auto";
     rp.style.transformOrigin = (left < p.x ? "100%" : "0%") + (top < p.y ? " 100%" : " 0%");
   }
-  function openRobot(on) {
-    if (on) placePanel();
-    rp.classList.toggle("shut", !on); rp.setAttribute("aria-hidden", on ? "false" : "true");
-    if (on && !greeted) { greeted = true; rt.typing()("Hi! Ask me anything about HarperLinks: what it does, what it'll cost, or how the launch spots work."); }
-    if (on && matchMedia("(hover:hover)").matches) rin.focus({ preventScroll: true });
+  // Beside the robot wherever he's been thrown, or beside the card for a teammate
+  // (left half of the row opens on the left, right half on the right).
+  function placePanel() {
+    if (matchMedia("(max-width:640px)").matches) return;
+    if (who === "general") { if (R) place(R.where()); return; }
+    if (!anchor) return;
+    var b = anchor.getBoundingClientRect(), c = document.querySelector(".card").getBoundingClientRect();
+    var pw = rp.offsetWidth || 340, ph = rp.offsetHeight || 420, GAP = 18, EDGE = 10;
+    var right = b.left + b.width / 2 >= c.left + c.width / 2;
+    var left = right ? c.right + GAP : c.left - pw - GAP;
+    if (left < EDGE || left + pw > innerWidth - EDGE) { place({ x: b.left, y: b.top, w: b.width, h: b.height }); return; }
+    var top = Math.min(Math.max(EDGE, b.top), innerHeight - ph - EDGE);
+    rp.style.left = left + "px"; rp.style.top = top + "px"; rp.style.right = "auto"; rp.style.bottom = "auto";
+    rp.style.transformOrigin = (right ? "0%" : "100%") + " 0%";
   }
-  if (R) { R.isOpen = isOpen; R.onToggle = openRobot; R.onMove = function () { if (isOpen()) placePanel(); }; }
-  document.getElementById("rx").addEventListener("click", function () { R ? R.toggle(false) : openRobot(false); });
-  addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) (R ? R.toggle(false) : openRobot(false)); });
+  function show(id) {
+    who = id; var c = id === "general" ? chats.general : chatFor(id);
+    Object.keys(chats).forEach(function (k) { chats[k].el.hidden = k !== id; });
+    rp.classList.toggle("as-bot", id !== "general");
+    rface.innerHTML = c.face || ""; rtitle.textContent = c.team ? c.team.name : "Ask HarperLinks"; rrole.textContent = c.team ? c.team.role : "";
+    rin.placeholder = c.team ? "Ask " + c.team.name + " anything…" : "Ask anything…";
+    [].forEach.call(team.querySelectorAll(".bot"), function (b) { b.classList.toggle("on", b.dataset.id === id); });
+    if (R) R.fab.classList.toggle("active", id === "general");
+    placePanel();
+    rp.classList.remove("shut"); rp.setAttribute("aria-hidden", "false");
+    if (!c.greeted) { c.greeted = true; c.t.typing()(c.hi); }
+    if (matchMedia("(hover:hover)").matches) rin.focus({ preventScroll: true });
+  }
+  function closePanel() {
+    rp.classList.add("shut"); rp.setAttribute("aria-hidden", "true");
+    [].forEach.call(team.querySelectorAll(".bot.on"), function (b) { b.classList.remove("on"); });
+    if (R) R.fab.classList.remove("active");
+  }
+  function openRobot(on) { on ? show("general") : closePanel(); }
+  // The robot counts as open only when it's his chat showing, so tapping him
+  // while a teammate is talking swaps to him instead of closing everything.
+  if (R) { R.isOpen = function () { return isOpen() && who === "general"; }; R.onToggle = openRobot; R.onMove = function () { if (isOpen() && who === "general") placePanel(); }; }
+  team.addEventListener("click", function (e) {
+    var b = e.target.closest(".bot"); if (!b) return;
+    if (isOpen() && who === b.dataset.id) { closePanel(); return; }
+    anchor = b; show(b.dataset.id);
+  });
+  team.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest(".bot")) { e.preventDefault(); e.target.closest(".bot").click(); }
+  });
+  addEventListener("resize", function () { if (isOpen()) placePanel(); });
+  document.getElementById("rx").addEventListener("click", closePanel);
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) closePanel(); });
   function md(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); }
   function askRobot() {
     var q = rin.value.trim(); if (!q || busy) return;
-    busy = true; rin.value = ""; rin.style.height = ""; rt.me(q);
-    var put = rt.typing();
-    post("/api/public/ask", { visitorId: vid, message: q })
+    var c = chats[who], persona = who;
+    busy = true; rin.value = ""; rin.style.height = ""; c.t.me(q);
+    var put = c.t.typing();
+    post("/api/public/ask", { visitorId: vid, message: q, persona: persona === "general" ? undefined : persona })
       .then(function (x) { return put(md(x.j.reply || x.j.error || "I couldn't answer that just now. Try again in a moment?")); })
       .catch(function () { return put("I can't reach the team right now. Try again in a moment?"); })
       .then(function () { busy = false; });
