@@ -23,7 +23,7 @@ const TYPES = {
 const COMPRESS = new Set([".html", ".css", ".js", ".json", ".svg", ".txt", ".xml"]);
 const REDIRECTS = { "/terms.html": "/terms", "/privacy.html": "/privacy" };
 // Never served, even though they sit in the folder.
-const PRIVATE = /^\/(\.|node_modules\/|server\.js$|package(-lock)?\.json$|netlify\.toml$|_headers$|wrangler\.jsonc$|deploy\.sh$)/;
+const PRIVATE = /^\/(\.|node_modules\/|server\.js$|coming-soon\.html$|package(-lock)?\.json$|netlify\.toml$|_headers$|wrangler\.jsonc$|deploy\.sh$)/;
 
 // _headers: "path pattern" lines followed by indented "Name: value" lines.
 function loadHeaders() {
@@ -98,6 +98,20 @@ const server = http.createServer((req, res) => {
       .replace("connect-src 'self'", "connect-src 'self' http://localhost:4799")
       .replace(/;\s*upgrade-insecure-requests/, "");
   }
+  // Coming soon: the only page anyone sees is coming-soon.html (plus the
+  // privacy and terms pages it links to, and the files it needs). The real
+  // site stays in the folder, untouched, for when we open. COMING_SOON=off
+  // shows the full site (for building it locally).
+  if (process.env.COMING_SOON !== "off") {
+    const isFile = /\.(css|js|png|jpe?g|webp|svg|gif|ico|woff2?|mp4|webm|txt|xml)$/i.test(urlPath);
+    const open = urlPath === "/privacy" || urlPath === "/terms" || urlPath === "/robots.txt" || urlPath.startsWith("/assets/") || urlPath === "/favicon.ico";
+    if (urlPath === "/" || urlPath === "/index.html") {
+      return send(req, res, path.join(ROOT, "coming-soon.html"), 200, extra);
+    }
+    if (!open && !isFile) { res.writeHead(302, { Location: "/", "Cache-Control": "no-store" }); return res.end(); }
+    if (!open && isFile && !/\.(png|jpe?g|webp|svg|ico)$/i.test(urlPath)) { res.writeHead(302, { Location: "/" }); return res.end(); }
+  }
+
   const hit = PRIVATE.test(urlPath) ? null : resolve(urlPath);
   if (hit && hit.redirect) { res.writeHead(301, { Location: hit.redirect + query }); return res.end(); }
   if (hit) return send(req, res, hit.file, 200, extra);
