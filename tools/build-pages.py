@@ -21,8 +21,6 @@ PAGES = [
     # slug, folder, title, description, main section id
     ("home", "", "HarperLinks — Your business, on autopilot.",
      None, "top"),
-    ("bots", "bots", "Bot shop — HarperLinks",
-     "Twenty ready-made AI bots for trades, salons, cafes, sales and admin. Add one and it joins your HarperLinks AI team.", "bots"),
     ("pricing", "pricing", "Pricing — HarperLinks",
      "Four plans, every feature on all of them. Founding members get 50% off for life.", "pricing"),
     ("how", "how-it-works", "How it works — HarperLinks",

@@ -986,7 +986,6 @@
       <span class="logo-mark brandmark" aria-hidden="true"></span>
     </a>
     <div class="nav-links-desk">
-      <a href="/bots/" data-nav="bots">Bots</a>
       <a href="/pricing/" data-nav="pricing">Pricing</a>
       <a href="/how-it-works/" data-nav="how">How it works</a>
       <a href="/faq/" data-nav="faq" aria-current="page">FAQ</a>
@@ -1003,7 +1002,6 @@
 
 <div class="menu" id="menu">
   <a href="/" data-nav="home">Home</a>
-  <a href="/bots/" data-nav="bots">Bots</a>
   <a href="/pricing/" data-nav="pricing">Pricing</a>
   <a href="/how-it-works/" data-nav="how">How it works</a>
   <a href="/faq/" data-nav="faq" aria-current="page">FAQ</a>
@@ -1028,7 +1026,7 @@
         <p class="hb-sub reveal d2">They answer your customers, book your jobs, follow up your leads and post for you, all trained on your business. You just approve the big stuff.</p>
         <div class="hero-ctas reveal d3">
           <a class="hero-cta" href="#launch">Get started</a>
-          <a class="hero-ghost" href="/bots/">Browse the bots</a>
+          <a class="hero-ghost" href="/how-it-works/">How it works</a>
         </div>
         <p class="trial-line reveal d3">Free for 7 days · cancel anytime</p>
       </div>
@@ -1127,26 +1125,8 @@
   </div>
 </section>
 
-<!-- ============================ BOTS (teaser on home, full shop on /bots/) ============================ -->
-<section id="bots-teaser" data-pages="home">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="pill">Bot shop</span>
-      <h2>A bot for every job.</h2>
-      <p>Twenty ready-made specialists, from quotes to rebookings to overdue invoices. Add one and it joins your AI team.</p>
-    </div>
-    <div class="bs bs-teaser" data-bot-shop="teaser"></div>
-    <div class="bs-more"><a href="/bots/">Browse all the bots</a></div>
-  </div>
-</section>
+<!-- Bot shop removed for now (the six teammates + the HarperLinks robot are the team). assets/bots-shop.js is kept so it can come back. -->
 
-<section id="bots" data-pages="bots">
-  <div class="wrap">
-    <div class="bs" data-bot-shop="full"></div>
-  </div>
-</section>
-
-<!-- ============================ HOW IT WORKS ============================ -->
 <section id="how" data-pages="how">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1404,7 +1384,6 @@
     </div>
     <div class="foot-col">
       <h4>Product</h4>
-      <a href="/bots/">Bots</a>
       <a href="/how-it-works/">How it works</a>
       <a href="/pricing/">Pricing</a>
     </div>
@@ -1864,6 +1843,8 @@
   .hw-fab.impact .px-bot{animation:hwSquash .18s var(--ease-out)}
   @keyframes hwSquash{0%{transform:scale(1.32,.62)}60%{transform:scale(.9,1.12)}100%{transform:scale(1,1)}}
   .hw-fab.dizzy .px-bot{animation:hwDizzy .65s var(--ease-out)}
+  .hw-m.typing::after{content:'';display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.5;animation:hwCaret .8s steps(2) infinite}
+  @keyframes hwCaret{50%{opacity:0}}
   .px-bot .face-hurt{display:none}
   .px-bot.hurt .face-normal{display:none}
   .px-bot.hurt .face-hurt{display:block}
@@ -2484,7 +2465,7 @@
      check. Anyone signed in at app.harperlinks.com looked signed out here.
      app.harperlinks.com is the same site as harperlinks.com, so the cookie
      travels, and the page's CSP already allowed both hosts. */
-  var AGENT_URL = (typeof HL_APP !== "undefined") ? HL_APP : "https://app.harperlinks.com";
+  var AGENT_URL = (typeof HL_APP !== "undefined") ? HL_APP : (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:4799" : "https://app.harperlinks.com");
 
   var fab = document.getElementById('hwFab'), panel = document.getElementById('hwPanel');
   var msgs = document.getElementById('hwMsgs'), form = document.getElementById('hwForm'), input = document.getElementById('hwInput');
@@ -2726,8 +2707,33 @@
   }
   function add(kind,text){
     if(kind==='user' && asksEl) asksEl.hidden = true;
-    var el=document.createElement('div'); el.className='hw-m '+kind; el.textContent=text;
-    thread(currentPersona).appendChild(el); msgs.scrollTop=msgs.scrollHeight; return el;
+    var el=document.createElement('div'); el.className='hw-m '+kind;
+    thread(currentPersona).appendChild(el);
+    // the team's replies type out, a few letters at a time, like someone typing
+    if(/^bot/.test(kind) && !/wait/.test(kind)) typeOut(el, plain(text));
+    else el.textContent=text;
+    msgs.scrollTop=msgs.scrollHeight; return el;
+  }
+  // markdown has no place in a little chat bubble: drop the ** and #'s
+  function plain(t){
+    return String(t||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1')
+      .replace(/`([^`]+)`/g,'$1').replace(/^#{1,6}\s+/gm,'').replace(/^\s*[-*]\s+/gm,'• ').trim();
+  }
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function typeOut(el,text){
+    if(RM){el.textContent=text;return;}
+    var i=0; el.classList.add('typing');
+    (function step(){
+      if(!el.isConnected)return;
+      i=Math.min(text.length,i+2);
+      el.textContent=text.slice(0,i);
+      var nearBottom=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<80;
+      if(nearBottom)msgs.scrollTop=msgs.scrollHeight;
+      if(i<text.length){
+        var c=text.charAt(i-1);
+        setTimeout(step,/[.!?]/.test(c)?260:/[,;:]/.test(c)?120:32);
+      } else el.classList.remove('typing');
+    })();
   }
 
   /* ---- position, drag, THROW (same physics as the dashboard robot) ---- */
@@ -3204,7 +3210,7 @@
         var d=box.querySelectorAll('.hw-th i');d.forEach(function(x){x.remove();});
         tl.textContent=done?('Did '+done+' step'+(done>1?'s':'')):'Thought it through';
         if(msg)add('bot',msg);busy=false;input.focus();}
-      sseStream('/api/chat/stream',{sessionId:'site-'+vid,message:text},function(ev){
+      sseStream('/api/chat/stream',{sessionId:'site-'+vid,message:text,surface:'site'},function(ev){
         if(ev.phase==='model')tl.textContent='Thinking…';
         else if(ev.phase==='tool-start'){tl.textContent='Working…';
           var r=document.createElement('div');r.className='hw-step pending';
