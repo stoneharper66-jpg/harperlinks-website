@@ -494,6 +494,7 @@
         return x.j.field && x.j.field !== page ? wrong(x.j.field, x.j.error) : (err.textContent = x.j.error || "Something went wrong. Try again?");
       }
       verify.email = x.j.email; verify.channel = x.j.channel; verify.token = "";
+      try { localStorage.setItem("hl-claim", JSON.stringify({ name: form.name.value.trim(), email: x.j.email, phone: form.phone.value.trim(), channel: x.j.channel, sentTo: x.j.sentTo, at: Date.now() })); } catch (e) {}
       vto.textContent = x.j.sentTo; form.code.value = "";
       showPage("v");
       var other = channel === "email" ? "sms" : "email", hasMobile = !!form.phone.value.trim();
@@ -509,6 +510,20 @@
     verify.timer = setInterval(function () { vresend.textContent = left > 0 ? "Send a new code (" + left + "s)" : "Send a new code"; if (left-- <= 0) { vresend.disabled = false; clearInterval(verify.timer); } }, 1000);
   }
   vresend.addEventListener("click", function () { sendCode(verify.channel); });
+  /* The "Fill in my code" button in the email lands here with ?code=123456.
+     Pick up where they left off on this device and check the code for them. */
+  (function () {
+    var m = /[?&]code=(\d{6})(?:&|$)/.exec(location.search);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname + location.hash);
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem("hl-claim") || "null"); } catch (e) {}
+    if (!saved || Date.now() - saved.at > 10 * 60 * 1000) { err.textContent = "Open the link on the device where you started, or type the code there."; return; }
+    form.name.value = saved.name || ""; form.email.value = saved.email || ""; form.phone.value = saved.phone || "";
+    verify.email = saved.email; verify.channel = saved.channel || "email"; vto.textContent = saved.sentTo || saved.email;
+    showPage("v"); form.code.value = m[1];
+    setTimeout(function () { form.requestSubmit(); }, 400);
+  })();
   function wrong(field, msg) {
     var want = ["business", "description", "website", "needs"].indexOf(field) >= 0 ? 2 : field === "code" ? "v" : 1;
     if (field === "verify") { verify.token = ""; want = 1; }
