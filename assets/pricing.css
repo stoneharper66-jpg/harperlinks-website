@@ -1,0 +1,52 @@
+/* Pricing cards, Dec 11 redesign. Loaded last, so it wins over the generated
+   light layer. Order inside each card: name, who it's for, price, button, the
+   fine print, then credits and what's included. The popular plan is the one
+   dark card. */
+html.dark.light #pricing .price-grid.four{gap:16px;max-width:1180px;align-items:stretch}
+html.dark.light #pricing .price-card{background:#FFFFFF!important;border:1px solid #E5E5EA!important;border-radius:28px;
+  padding:28px 24px 26px!important;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:transform .25s,box-shadow .25s}
+html.dark.light #pricing .price-card:hover{transform:translateY(-4px);box-shadow:0 22px 50px -18px rgba(0,0,0,.18)}
+html.dark.light #pricing .price-name{font-size:20px;font-weight:650;letter-spacing:-.015em;color:#1D1D1F}
+html.dark.light #pricing .price-for{color:#6E6E73;font-size:14px;line-height:1.45;min-height:42px;margin-top:6px}
+html.dark.light #pricing .price-was{margin-top:18px;min-height:26px;display:flex;align-items:center;gap:8px}
+html.dark.light #pricing .price-amt{margin:6px 0 0;flex-wrap:nowrap;white-space:nowrap}
+html.dark.light #pricing .price-amt b{font-size:36px!important;font-weight:700;letter-spacing:-.035em;color:#1D1D1F}
+html.dark.light #pricing .price-amt span{color:#8E8E93;font-size:14px}
+
+/* button sits right under the price */
+html.dark.light #pricing .price-cta{order:6;margin:20px 0 0;padding:13px 16px;border-radius:999px;font-weight:600;font-size:15px;
+  background:#F2F2F4!important;border:0!important;color:#1D1D1F!important;box-shadow:none}
+html.dark.light #pricing .price-cta:hover{background:#E8E8EC!important;transform:translateY(-1px);box-shadow:none;filter:none}
+html.dark.light #pricing .price-sub{order:7;text-align:center;color:#8E8E93;font-size:12px;line-height:1.45;margin:10px 0 0;min-height:34px}
+
+/* credits: a quiet line with a divider, then the list */
+html.dark.light #pricing .price-credits{order:8;display:flex;align-items:center;gap:0;white-space:pre;margin:20px 0 0;padding:16px 0 0;border:0!important;border-top:1px solid #EDEDF0!important;
+  background:none!important;border-radius:0!important;box-shadow:none!important;font-size:14px;color:#3A3A3C;justify-content:flex-start}
+html.dark.light #pricing .price-credits::before{content:"";width:16px;height:16px;flex-shrink:0;margin-right:8px;
+  background:#3E7BEA;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2L4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E") center/contain no-repeat}
+html.dark.light #pricing .price-credits b{color:#1D1D1F;font-weight:650}
+html.dark.light #pricing .price-list{order:9;margin:14px 0 0;gap:10px;flex:0 0 auto}
+html.dark.light #pricing .price-list li{color:#3A3A3C;font-size:14px}
+html.dark.light #pricing .price-list svg{stroke:#3E7BEA;width:17px;height:17px}
+
+/* the popular plan: one dark card */
+html.dark.light #pricing .price-card.featured{background:#0E0E10!important;border-color:#0E0E10!important;
+  box-shadow:0 30px 60px -24px rgba(14,14,16,.55)}
+html.dark.light #pricing .price-card.featured .price-name,
+html.dark.light #pricing .price-card.featured .price-amt b,
+html.dark.light #pricing .price-card.featured .price-credits b{color:#FFFFFF!important}
+html.dark.light #pricing .price-card.featured .price-for,
+html.dark.light #pricing .price-card.featured .price-amt span,
+html.dark.light #pricing .price-card.featured .price-sub{color:#A1A1A6!important}
+html.dark.light #pricing .price-card.featured .price-was s{color:#8E8E93!important}
+html.dark.light #pricing .price-card.featured .price-credits{border-top-color:#2A2A2E!important;color:#D1D1D6}
+html.dark.light #pricing .price-card.featured .price-credits::before{background:#7FA8FF}
+html.dark.light #pricing .price-card.featured .price-list li{color:#D1D1D6!important}
+html.dark.light #pricing .price-card.featured .price-list svg{stroke:#7FA8FF}
+html.dark.light #pricing .price-card.featured .price-cta{background:#FFFFFF!important;color:#0E0E10!important}
+html.dark.light #pricing .price-card.featured .price-cta:hover{background:#ECECEF!important}
+html.dark.light #pricing .price-badge{background:#3E7BEA!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px -6px rgba(62,123,234,.7)}
+
+/* current page in the nav */
+html.dark.light .nav-links-desk a[aria-current="page"],html.dark.light .menu a[aria-current="page"]{color:#1D1D1F!important;font-weight:600}

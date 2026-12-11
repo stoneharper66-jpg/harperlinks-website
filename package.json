@@ -1,0 +1,7 @@
+{
+  "name": "harperlinks-website",
+  "private": true,
+  "description": "HarperLinks marketing site. `npm start` serves it (used on Railway).",
+  "scripts": { "start": "node server.js", "build": "python3 tools/build-pages.py" },
+  "engines": { "node": ">=18" }
+}

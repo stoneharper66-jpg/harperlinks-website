@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark light">
 <head>
 <!-- Google tag (Analytics) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVBCFD6D"></script>
@@ -10,8 +10,6 @@
 </script>
 <meta charset="utf-8" />
 <title>HarperLinks — Your business, on autopilot.</title>
-<link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/assets/fonts/eb-garamond-400.woff2" as="font" type="font/woff2" crossorigin />
     <noscript>
       <!-- Everything on this page is .reveal, which is opacity:0 until the
            script puts it back. Without this the site is blank to anybody
@@ -28,7 +26,7 @@
      reference it. It was 404ing, which is why some surfaces kept
      falling back to whatever they had cached. -->
 <link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2" />
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=2" />
 <meta property="og:title" content="HarperLinks — Your business, on autopilot." />
 <meta property="og:description" content="AI employees that learn your website, write your content, run your calendar and capture leads." />
 <meta property="og:image" content="https://harperlinks.com/assets/og-1200x630.png?v=2" />
@@ -38,7 +36,7 @@
 <meta name="twitter:title" content="HarperLinks — Your business, on autopilot." />
 <meta name="twitter:description" content="AI employees that learn your website, write your content, run your calendar and capture leads." />
 <meta name="twitter:image" content="https://harperlinks.com/assets/og-1200x630.png?v=2" />
-<link rel="apple-touch-icon" href="assets/apple-touch-512.png?v=2" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-512.png?v=2" />
 <meta property="og:type" content="website" />
 <style>
   :root{
@@ -62,31 +60,24 @@
     --border:rgba(26,26,26,0.16); --dborder:rgba(26,26,26,0.16);
     --card:#FFFFFF; --dcard:#FFFFFF;
     --ink-soft:#EDEBE4; --ink-line:rgba(26,26,26,.12);
-    --head:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-    --display:"EB Garamond",Iowan Old Style,Palatino,Georgia,serif;
-    --body:"Figtree",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    /* Apple's San Francisco everywhere (Dec 11), same as the dashboard */
+    --head:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    --body:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
     --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1); --t-fast:.16s; --t-mid:.32s;
     --accent-border:rgba(26,26,26,.30); --accent-tint:rgba(26,26,26,.08);
     --grad:#1A1A1A;
   }
-  /* Self-hosted, preloaded in <head>. Same two faces as the dashboard. */
-  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:"Figtree";src:url("/assets/fonts/figtree-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-  @font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-400i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
-  /* On a marketing page the headline IS the product, so the serif runs
-     wider here than in the dashboard — every h1 and h2, not a short list.
-     Weight 400: at this size a book face carries without being bolded,
-     and bolding Garamond is what makes it look like a default. */
+  /* Headlines the Apple way: San Francisco semibold, tracked in tight. */
   h1,h2,.hero h1,.hero h2{
-    font-family:var(--display);font-weight:400;
-    letter-spacing:-0.004em;line-height:1.08}
+    font-family:var(--display);font-weight:600;
+    letter-spacing:-0.025em;line-height:1.08}
   h1{font-size:clamp(34px,5.4vw,66px)}
   h2{font-size:clamp(26px,3.4vw,40px)}
   /* The Wispr move: second half of the line dropped into italic. */
-  h1 em,h2 em,.display-soft{font-style:italic;color:var(--muted);font-weight:400}
+  /* second half of the line in grey, not italic — Apple's two-tone headline */
+  h1 em,h2 em,.display-soft{font-style:normal;color:var(--muted);font-weight:600}
 
   *{box-sizing:border-box}
   /* canvas = footer end colour so iOS overscroll / short viewports below the footer never flash white.
@@ -196,9 +187,9 @@
      link that lived at assets/logo-alpha.png?v=2 until a clean-up deleted it —
      recovered from git, trimmed and resized. It is 3:2, so a square box
      would letterbox it, and it carries its own glow, so no drop-shadow. */
-  .brandmark{display:inline-block;background:url("assets/logo-mark-sm.png?v=2") center/contain no-repeat;
+  .brandmark{display:inline-block;background:url("/assets/logo-mark-sm.png?v=2") center/contain no-repeat;
     aspect-ratio:534/697}
-  .hero-lockup-mark.brandmark{background-image:url("assets/logo-mark.png?v=2")}
+  .hero-lockup-mark.brandmark{background-image:url("/assets/logo-mark.png?v=2")}
   .logo-mark{width:24px;height:31px;display:block}
   .logo-word{font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:-0.01em}
   .logo-word b{color:var(--text);font-weight:800}
@@ -280,7 +271,7 @@
      after "whole", which left a three-line headline with a stranded word. */
   .hero h1{font-size:clamp(42px,7.8vw,82px);font-weight:800;letter-spacing:-0.025em;line-height:1.07;max-width:21ch;margin:0 auto;color:var(--text)}
   .hero h1 .gr{white-space:nowrap;
-    color:var(--text);font-style:italic;
+    color:var(--text);font-style:normal;
     filter:drop-shadow(0 4px 30px color-mix(in srgb, var(--accent) 35%, transparent))}
   .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dmuted);font-weight:400;max-width:620px;margin:24px auto 0;line-height:1.65}
   .hero-ctas{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:38px}
@@ -338,7 +329,7 @@
   .pipe-node>*{position:relative;z-index:1}
 
   /* the marker sits ON the line, so the line reads as threaded through it */
-  .pipe-node .pnum{font-family:var(--display);font-style:italic;font-size:30px;
+  .pipe-node .pnum{font-family:var(--display);font-style:normal;font-size:30px;
     font-weight:400;letter-spacing:0;line-height:1;color:var(--text);
     background:var(--dark);padding:0 14px 0 0;align-self:flex-start;
     margin-top:-26px;transition:color var(--t-2)}
@@ -379,7 +370,7 @@
 
 
   /* ===== pricing v2: four plans, credits, Launch Packs, top-ups ===== */
-  .price-grid.four{grid-template-columns:repeat(4,1fr);gap:14px;max-width:1160px}
+  .price-grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1160px}
   .price-grid.four .price-card{padding:26px 22px}
   .price-grid.four .price-amt b{font-size:34px}
   .price-credits{font-family:var(--head);font-weight:650;font-size:14px;color:var(--accent);
@@ -593,7 +584,7 @@
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:980px;margin:0 auto}
   .step{text-align:center;padding:0 8px;position:relative}
   .snum{font-family:var(--head);font-size:48px;font-weight:700;line-height:1.12;margin-bottom:12px;padding-bottom:.06em;
-    color:var(--accent);font-style:italic}
+    color:var(--accent);font-style:normal}
   .step h3{font-size:21px;font-weight:600;margin-bottom:10px;min-height:2.2em;color:var(--text)}
   .step p{color:var(--dmuted);font-size:15px;line-height:1.65;max-width:30ch;margin:0 auto}
   .step:not(:last-child)::after{content:"";position:absolute;top:28px;right:-38px;width:44px;height:14px;transform:translateY(-50%);
@@ -625,8 +616,24 @@
      just that colour with extra steps — and with the italic I added it
      also cropped the last glyph, because an oblique overhangs its own
      box and the clip has no idea. Plain colour, italic kept. */
-  .price-card.featured .price-amt b{color:var(--text);font-style:italic;padding-right:.06em}
+  .price-card.featured .price-amt b{color:var(--text);font-style:normal;padding-right:.06em}
   .price-amt span{color:var(--dmuted);font-size:14px}
+  /* launch offer: filled in from the dashboard's live spot count */
+  .offer-note{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--text)}
+  .offer-note i{width:7px;height:7px;border-radius:50%;background:var(--accent,#3e7bea);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,#3e7bea) 22%,transparent)}
+  .price-amt s{color:var(--dmuted);font-size:17px;font-weight:600;text-decoration-thickness:2px;text-decoration-color:rgba(255,80,80,.75)}
+  /* launch offer: a solid blue pill, the same colour as the buy buttons (as on Larpify) */
+  .price-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .price-was{display:flex;align-items:center;gap:10px;margin:16px 0 -8px;min-height:24px}
+  .price-was s{color:var(--dmuted);font-size:16px;font-weight:600;text-decoration-thickness:2px;text-decoration-color:rgba(255,90,90,.8)}
+  .price-off{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:6px 11px;background:#3E7BEA!important;
+    color:#fff!important;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1;
+    box-shadow:0 6px 18px rgba(62,123,234,.4)}
+  .price-grid.four .price-amt b{font-size:34px;white-space:nowrap}
+  .price-for{min-height:0}
+  .offer-note{padding:10px 18px;border-radius:999px;background:rgba(62,123,234,.14)!important;border:1px solid rgba(62,123,234,.55)!important;font-size:15px}
+  .offer-note b{color:#6FA0FF!important}
+  .offer-note i{background:#3E7BEA!important;box-shadow:0 0 0 4px rgba(62,123,234,.25)!important}
   .price-sub{color:var(--dmuted);font-size:12.5px;margin-bottom:20px}
   .price-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:11px;flex:1}
   .price-list li{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:13.5px;line-height:1.5}
@@ -678,7 +685,7 @@
   .cta .wrap{position:relative}
   .cta-logo{display:none}
   .cta h2{font-size:clamp(32px,5.2vw,58px);font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-bottom:18px;color:var(--text)}
-  .cta h2 .gr{color:var(--text);font-style:italic}
+  .cta h2 .gr{color:var(--text);font-style:normal}
   .cta p{color:var(--muted);font-size:clamp(16px,2.1vw,20px);max-width:580px;margin:0 auto 36px;line-height:1.6}
 
   /* footer carries the CTA's glow down and fades it out — no flat black slab */
@@ -824,6 +831,10 @@
   /* ===== design pass v2 ===== */
   /* logo lockup: wordmark first, the mark raised after it — the new brand */
   .logo-slot{flex-direction:row-reverse;gap:3px;min-height:44px;align-items:center}
+  /* Wordmark (Dec 11): the H mark then "arperlinks", so it reads "Harperlinks" */
+  .logo-slot{flex-direction:row!important;align-items:center!important;justify-content:center;gap:0!important;text-decoration:none}
+  .logo-slot .logo-mark{align-self:auto!important}
+  .logo-rest{font:600 22px/1 var(--head);letter-spacing:-.02em;color:var(--text);white-space:nowrap;position:relative;top:-4px;margin-left:2px}
   .logo-slot .logo-mark{width:22px;height:28px;align-self:center;margin-top:0}
   /* nav: settles in on load, tightens on scroll */
   #nav{transition:padding var(--t-4) var(--ease),box-shadow var(--t-4) var(--ease);animation:navDrop .6s var(--ease-out) both}
@@ -950,8 +961,13 @@
 <link rel="stylesheet" href="/assets/dark.css">
 <link rel="stylesheet" href="/assets/dark-fix.css">
 <link rel="stylesheet" href="/assets/clean.css">
+<link rel="stylesheet" href="/assets/light.css">
+<link rel="stylesheet" href="/assets/light-fix.css">
+<link rel="stylesheet" href="/assets/pricing.css">
+<link rel="stylesheet" href="/assets/bots-shop.css">
+<style>body.page-home [data-pages]:not([data-pages~="home"]){display:none!important}</style>
 </head>
-<body>
+<body class="page-home">
 
 <a class="skip" href="#top">Skip to content</a>
 
@@ -966,16 +982,14 @@
 <nav id="nav">
   <div class="nav-inner">
     <span class="nav-glass" aria-hidden="true"></span>
-    <a href="#top" class="logo-slot" aria-label="HarperLinks home">
+    <a href="/" class="logo-slot" aria-label="HarperLinks home">
       <span class="logo-mark brandmark" aria-hidden="true"></span>
-      <!-- wordmark removed: the mark is an H, so setting the name beside
-           it says HarperLinks twice -->
     </a>
     <div class="nav-links-desk">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
+      <a href="/bots/" data-nav="bots">Bots</a>
+      <a href="/pricing/" data-nav="pricing">Pricing</a>
+      <a href="/how-it-works/" data-nav="how">How it works</a>
+      <a href="/faq/" data-nav="faq">FAQ</a>
     </div>
     <div class="nav-right">
       <a href="https://app.harperlinks.com" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
@@ -988,17 +1002,17 @@
 </nav>
 
 <div class="menu" id="menu">
-  <a href="#top">Home</a>
-  <a href="#features">Features</a>
-  <a href="#how">How it works</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#faq">FAQ</a>
+  <a href="/" data-nav="home" aria-current="page">Home</a>
+  <a href="/bots/" data-nav="bots">Bots</a>
+  <a href="/pricing/" data-nav="pricing">Pricing</a>
+  <a href="/how-it-works/" data-nav="how">How it works</a>
+  <a href="/faq/" data-nav="faq">FAQ</a>
   <a href="https://app.harperlinks.com" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
   <a href="#launch" class="menu-cta">Get started</a>
 </div>
 
 <!-- ============================ HERO (dark) ============================ -->
-<header class="hero" id="top">
+<header class="hero" id="top" data-pages="home">
   <div class="hero-glow1"></div>
   <div class="hero-glow2"></div>
   <div class="wrap">
@@ -1014,7 +1028,7 @@
         <p class="hb-sub reveal d2">They answer your customers, book your jobs, follow up your leads and post for you, all trained on your business. You just approve the big stuff.</p>
         <div class="hero-ctas reveal d3">
           <a class="hero-cta" href="#launch">Get started</a>
-          <a class="hero-ghost" href="#how">See how it works</a>
+          <a class="hero-ghost" href="/bots/">Browse the bots</a>
         </div>
         <p class="trial-line reveal d3">Free for 7 days · cancel anytime</p>
       </div>
@@ -1057,7 +1071,7 @@
 </header>
 
 <!-- ============================ FEATURES ============================ -->
-<section id="features">
+<section id="features" data-pages="home">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="pill">Features</span>
@@ -1113,8 +1127,27 @@
   </div>
 </section>
 
+<!-- ============================ BOTS (teaser on home, full shop on /bots/) ============================ -->
+<section id="bots-teaser" data-pages="home">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pill">Bot shop</span>
+      <h2>A bot for every job.</h2>
+      <p>Twenty ready-made specialists, from quotes to rebookings to overdue invoices. Add one and it joins your AI team.</p>
+    </div>
+    <div class="bs bs-teaser" data-bot-shop="teaser"></div>
+    <div class="bs-more"><a href="/bots/">Browse all the bots</a></div>
+  </div>
+</section>
+
+<section id="bots" data-pages="bots">
+  <div class="wrap">
+    <div class="bs" data-bot-shop="full"></div>
+  </div>
+</section>
+
 <!-- ============================ HOW IT WORKS ============================ -->
-<section id="how">
+<section id="how" data-pages="how">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="pill">How it works</span>
@@ -1142,67 +1175,69 @@
 </section>
 
 <!-- ============================ PRICING (dark band) ============================ -->
-<section id="pricing">
+<section id="pricing" data-pages="pricing">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="pill">Pricing</span>
       <h2>Four plans. Every feature on all of them.</h2>
       <p>Plans differ by how many AI credits you get, not by what you're allowed to use. Every plan starts with a <b>7-day free trial</b>, and founding members keep their price for life.</p>
+      <p class="offer-note" id="launchOffer" hidden><i></i><span></span></p>
     </div>
     <div class="price-grid four">
       <div class="price-card reveal d1">
-        <div class="price-name">Starter</div>
-        <div class="price-for">For a one-person business getting started.</div>
+        <div class="price-head"><div class="price-name">Starter</div></div>
+        <div class="price-for">For one-person businesses starting out.</div>
         <div class="price-amt"><b>A$99</b><span>/month</span></div>
         <div class="price-credits"><b>1,000</b> credits a month</div>
         <div class="price-sub">7 days free, then billed monthly · cancel anytime</div>
         <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Do-it-yourself setup</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Weekly AI report</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Riley + email support</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Credits reset each month</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Credits reset monthly</li>
         </ul>
         <a class="price-cta" data-plan="starter" href="#launch">Start with Starter</a>
       </div>
       <div class="price-card reveal d2">
-        <div class="price-name">Professional</div>
-        <div class="price-for">For solo operators who want content and leads handled.</div>
+        <div class="price-head"><div class="price-name">Professional</div></div>
+        <div class="price-for">For owners who want it done for them.</div>
         <div class="price-amt"><b>A$249</b><span>/month</span></div>
         <div class="price-credits"><b>3,000</b> credits a month</div>
         <div class="price-sub">7 days free, then billed monthly · cancel anytime</div>
         <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Website + dashboard built for you</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Ready in 7 days</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Daily AI report</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Unused credits roll over a month</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Email support</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Credits roll over a month</li>
         </ul>
         <a class="price-cta" data-plan="professional" href="#launch">Start with Professional</a>
       </div>
       <div class="price-card featured reveal d3">
         <div class="price-badge">Most popular</div>
-        <div class="price-name">Business</div>
-        <div class="price-for">For teams that want the whole front office automated.</div>
+        <div class="price-head"><div class="price-name">Business</div></div>
+        <div class="price-for">For teams automating the front office.</div>
         <div class="price-amt"><b>A$499</b><span>/month</span></div>
         <div class="price-credits"><b>10,000</b> credits a month</div>
         <div class="price-sub">7 days free, then billed monthly · cancel anytime</div>
         <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Daily AI report</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Unused credits roll over a month</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>10% off every top-up</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Priority support</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Everything in Professional</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>3 automations set up</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>AI buddy trained on your FAQs</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>10% off top-ups + priority support</li>
         </ul>
         <a class="price-cta" data-plan="business" href="#launch">Start with Business</a>
       </div>
       <div class="price-card reveal d4">
-        <div class="price-name">Enterprise</div>
-        <div class="price-for">For established businesses that want the lot, set up hands-on.</div>
+        <div class="price-head"><div class="price-name">Enterprise</div></div>
+        <div class="price-for">For businesses that want the lot.</div>
         <div class="price-amt"><b>A$999</b><span>/month</span></div>
         <div class="price-credits"><b>30,000</b> credits a month</div>
         <div class="price-sub">7 days free, then billed monthly · cancel anytime</div>
         <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Launch Pack included</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Everything in Business</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Monthly website changes</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Credits roll over two months</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>20% off every top-up</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Custom workflows &amp; signed webhooks</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Direct line to us</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>20% off top-ups + direct line</li>
         </ul>
         <a class="price-cta" data-plan="enterprise" href="#launch">Talk to us</a>
       </div>
@@ -1218,7 +1253,7 @@
           <tr><td>Social post + hashtags</td><td>Sage</td><td>5</td></tr>
           <tr><td>A week of content (7 posts)</td><td>Sage</td><td>30</td></tr>
           <tr><td>Branded image</td><td>Sage</td><td>20</td></tr>
-          <tr><td>Short video, per 15 seconds</td><td>Sage</td><td>400</td></tr>
+          <tr><td>Short video, per 15 seconds</td><td>Sage</td><td>120</td></tr>
           <tr><td>Lead captured &amp; scored</td><td>Flynn</td><td>1</td></tr>
           <tr><td>Follow-up drafted</td><td>Flynn</td><td>3</td></tr>
           <tr><td>Support reply</td><td>Riley</td><td>2</td></tr>
@@ -1226,7 +1261,7 @@
           <tr><td>Automation run</td><td>Darcy</td><td>2</td></tr>
           <tr><td>Daily or weekly report</td><td>Darcy</td><td>10</td></tr>
           <tr><td>Website edit + security scan</td><td>Indi</td><td>50–100</td></tr>
-          <tr><td>Full website build</td><td>Indi</td><td>1,500</td></tr>
+          <tr><td>Full website build</td><td>Indi</td><td>800</td></tr>
         </tbody>
       </table>
       <p class="credits-foot">A typical Starter month is around 800 credits. Professional about 1,500. Business about 6,000.</p>
@@ -1258,13 +1293,13 @@
       <p class="credits-foot">Business gets 10% off top-ups, Enterprise 20%. Top-up credits never expire while your plan is active. You buy them inside your dashboard, in a couple of taps, with your discount already applied.</p>
     </div>
 
-    <div class="price-note reveal d3"><b>Getting set up:</b> the heavy first-month work is a one-off <a href="#pricing">Launch Pack</a>, included free on Enterprise. Your monthly credits stay for your own day-to-day work.</div>
+    <div class="price-note reveal d3"><b>Getting set up:</b> the heavy first-month work is a one-off <a href="/pricing/">Launch Pack</a>, included free on Enterprise. Your monthly credits stay for your own day-to-day work.</div>
     <div class="price-note soon-note reveal d3"><b>Coming soon:</b> the AI phone receptionist. It's still in development, so it isn't part of any plan yet — we'll tell you the day it lands.</div>
   </div>
 </section>
 
 <!-- ============================ FAQ ============================ -->
-<section id="faq">
+<section id="faq" data-pages="faq pricing">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="pill">FAQ</span>
@@ -1361,7 +1396,7 @@
 <footer>
   <div class="wrap foot-inner">
     <div class="foot-brand">
-      <a href="#top" class="logo-slot" aria-label="HarperLinks home">
+      <a href="/" class="logo-slot" aria-label="HarperLinks home">
         <span class="logo-mark brandmark" aria-hidden="true"></span>
       </a>
       <p>Your business. Your AI workforce. One platform. A father &amp; son build from Perth, WA.</p>
@@ -1369,13 +1404,13 @@
     </div>
     <div class="foot-col">
       <h4>Product</h4>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
+      <a href="/bots/">Bots</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/pricing/">Pricing</a>
     </div>
     <div class="foot-col">
       <h4>Company</h4>
-      <a href="#faq">FAQ</a>
+      <a href="/faq/">FAQ</a>
       <a href="#launch">Get started</a>
       <a href="https://app.harperlinks.com" class="js-signin" target="_blank" rel="noopener" style="display:none">Sign in</a>
       <a href="/privacy">Privacy</a>
@@ -1397,7 +1432,15 @@
   var CTA_URL = "";
 
   /* Customer dashboard — where "Sign in" goes. Update when deployed. */
-  var DASHBOARD_URL = "https://app.harperlinks.com";
+  /* Opened from localhost (local testing), every dashboard link and API call
+     goes to the local dashboard on :4799 instead of the live one. */
+  var HL_APP = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:4799" : "https://app.harperlinks.com";
+  if (HL_APP !== "https://app.harperlinks.com") {
+    document.querySelectorAll('a[href^="https://app.harperlinks.com"]').forEach(function (a) {
+      a.href = a.getAttribute("href").replace("https://app.harperlinks.com", HL_APP);
+    });
+  }
+  var DASHBOARD_URL = HL_APP;
   if (DASHBOARD_URL) document.querySelectorAll('.js-signin').forEach(function(a){
     a.href = DASHBOARD_URL; a.style.display = ''; a.target = '_blank'; a.rel = 'noopener';
   });
@@ -1411,8 +1454,13 @@
      next" message instead of a dead end.
      ==================================================================== */
   var STRIPE_LINKS = {
-    professional: "https://buy.stripe.com/28E8wJa4s1YRbb58mp0Fi00",   // A$249/mo · 7-day free trial
-    business:     "https://buy.stripe.com/dRmdR36Sg6f7a71fOR0Fi01",   // A$499/mo · 7-day free trial
+    // Professional and Business now check out through the dashboard too, so
+    // the launch offer (50% off for the first 10, 30% for the next 30) is put
+    // on the checkout automatically. A fixed payment link can't do that.
+    // Old links, kept for reference: buy.stripe.com/28E8wJa4s1YRbb58mp0Fi00
+    // (Professional), buy.stripe.com/dRmdR36Sg6f7a71fOR0Fi01 (Business).
+    professional: "",
+    business:     "",
     // Deliberately EMPTY. "Talk to us" must open a conversation, not charge
     // A$999 on the spot — the no-link fallback below does exactly that.
     enterprise:   "",
@@ -1426,8 +1474,36 @@
 
   // Plans with no Stripe link that should still be buyable. Everything else
   // with no link opens a conversation instead.
-  var CHECKOUT_API = "https://app.harperlinks.com/api/public/checkout";
-  var BUYABLE_VIA_API = { starter: true };
+  var CHECKOUT_API = HL_APP + "/api/public/checkout";
+  var BUYABLE_VIA_API = { starter: true, professional: true, business: true };
+
+  // The live launch offer: how many founding/early spots are left, and what
+  // each plan costs with it. It moves on by itself in the dashboard.
+  (function(){
+    fetch(HL_APP + "/api/public/launch-offer").then(function(r){ return r.json(); }).then(function(st){
+      var o = st && st.offer;
+      if(!o) return;
+      var note = document.getElementById('launchOffer');
+      if(note){
+        note.querySelector('span').innerHTML = (o.tier === "founding" ? "<b>Founding offer:</b> " : "<b>Early-member offer:</b> ") +
+          o.percent + "% off for life \u2014 " + o.spotsLeft + " of " + o.slots + " spots left";
+        note.hidden = false;
+      }
+      document.querySelectorAll('a.price-cta[data-plan]').forEach(function(a){
+        var plan = a.dataset.plan;
+        var card = a.closest('.price-card'), amt = card && card.querySelector('.price-amt b');
+        if(!BUYABLE_VIA_API[plan] || !o.prices || !o.prices[plan]){
+          // same row, empty, so every card's price lines up
+          if(amt && !card.querySelector('.price-was')) amt.parentNode.insertAdjacentHTML('beforebegin', '<div class="price-was" aria-hidden="true"></div>');
+          return;
+        }
+        if(!amt || card.querySelector('.price-off')) return;
+        var full = Number(amt.textContent.replace(/[^0-9.]/g, ""));
+        amt.parentNode.insertAdjacentHTML('beforebegin', '<div class="price-was"><s>A$' + full + '</s><span class="price-off">' + o.percent + '% off for life</span></div>');
+        amt.textContent = "A$" + o.prices[plan].toFixed(2);
+      });
+    }).catch(function(){ /* no offer shown is the safe failure */ });
+  })();
 
   (function(){
     document.querySelectorAll('a.price-cta[data-plan]').forEach(function(a){
@@ -2360,6 +2436,7 @@
 </style>
 
 <script src="/assets/characters.js"></script>
+<script src="/assets/bots-shop.js" defer></script>
 <button class="hw-fab" id="hwFab" aria-label="Chat with the HarperLinks assistant"></button>
 <div class="hw-panel" id="hwPanel" role="dialog" aria-label="HarperLinks assistant">
   <div class="hw-head"><span class="hw-pav" id="hwPav" aria-hidden="true"></span><span class="hw-ptitle"><b id="hwTitle">Ask HarperLinks</b><span class="hw-sub"><i class="hw-on" aria-hidden="true"></i><i id="hwRole"></i></span></span><button id="hwSound" aria-label="Toggle sound" title="Toggle sound (s)"></button><button id="hwClose" aria-label="Close chat">×</button></div>
@@ -2407,7 +2484,7 @@
      check. Anyone signed in at app.harperlinks.com looked signed out here.
      app.harperlinks.com is the same site as harperlinks.com, so the cookie
      travels, and the page's CSP already allowed both hosts. */
-  var AGENT_URL = "https://app.harperlinks.com";
+  var AGENT_URL = (typeof HL_APP !== "undefined") ? HL_APP : "https://app.harperlinks.com";
 
   var fab = document.getElementById('hwFab'), panel = document.getElementById('hwPanel');
   var msgs = document.getElementById('hwMsgs'), form = document.getElementById('hwForm'), input = document.getElementById('hwInput');
@@ -3169,7 +3246,7 @@
      here. Read it from the same place rather than reaching for a global that
      doesn't exist — a ReferenceError at submit time would have looked like
      the server was down. */
-  var ASK_URL = "https://app.harperlinks.com";
+  var ASK_URL = (typeof HL_APP !== "undefined") ? HL_APP : "https://app.harperlinks.com";
 
   var list = document.getElementById('faqList');
   if (!list) return;
