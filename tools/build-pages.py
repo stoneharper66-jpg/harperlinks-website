@@ -43,6 +43,21 @@ def refresh_bots():
         print("bots.json: kept existing copy (%s)" % e.__class__.__name__)
 
 
+def stamp_assets(html):
+    """Add ?v=<fingerprint> to every /assets/*.js|css link. The host tells
+    browsers to keep assets for a year, so a changed file needs a new
+    address or returning visitors never see it."""
+    import hashlib
+    def rep(m):
+        p = os.path.join(ROOT, m.group(1).lstrip("/"))
+        try:
+            h = hashlib.sha1(open(p, "rb").read()).hexdigest()[:10]
+        except OSError:
+            return m.group(0)
+        return m.group(1) + "?v=" + h
+    return re.sub(r'(/assets/[A-Za-z0-9_.-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?(?=["\'])', rep, html)
+
+
 def build():
     src = open(SRC, encoding="utf-8").read()
     for slug, folder, title, desc, main in PAGES:
@@ -65,6 +80,7 @@ def build():
         html = html.replace('<a class="skip" href="#top">', '<a class="skip" href="#%s">' % main, 1)
         # mark the current page in the nav
         html = re.sub(r'data-nav="%s"' % slug, 'data-nav="%s" aria-current="page"' % slug, html)
+        html = stamp_assets(html)
         path = os.path.join(ROOT, folder, "index.html") if folder else os.path.join(ROOT, "index.html")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
