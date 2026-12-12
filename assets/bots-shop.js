@@ -135,7 +135,7 @@
     hl.appendChild(face({ shape: "robot", color: "#3E7BEA" }, "bs-head-face"));
     var ht = el("div");
     ht.appendChild(el("h1", "bs-title", "Bot shop"));
-    ht.appendChild(el("p", "bs-sub", data.bots.length + " ready-made specialists for small businesses. Add one and it joins your AI team."));
+    ht.appendChild(el("p", "bs-sub", data.bots.length + " ready-made specialists for your business. Add one and it joins your AI team."));
     hl.appendChild(ht); head.appendChild(hl); root.appendChild(head);
 
     var bar = el("div", "bs-bar");
