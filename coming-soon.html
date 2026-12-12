@@ -571,6 +571,8 @@
       .then(function (x) {
         if (!x.ok) { var er = new Error(x.j.error || "Something went wrong. Try again?"); er.field = x.j.field; throw er; }
         claim = { first: data.name.split(" ")[0], email: data.email, percent: x.j.percent, clientNo: x.j.clientNo, already: x.j.already };
+        claim.token = x.j.token; claim.detailsDone = x.j.detailsDone;
+        remember(x.j.viewKey);
         details.website = data.noWebsite ? "" : data.website;
         if (window.gtag) gtag("event", "claim_launch_spot", { tier: x.j.tier });
         celebrate();
@@ -583,10 +585,37 @@
 
   /* The form lifts away, the card eases to its new size, and their client
      number rolls in with a burst of confetti. */
-  function celebrate() {
+  /* Their spot, remembered on this device: a refresh shows it again instead
+     of the empty form, and the robot can say "yes, HL-001 is yours". The
+     key is read-only; the server checks it on every visit. */
+  var SPOT = "hl-spot";
+  function spotKey() { try { var v = JSON.parse(localStorage.getItem(SPOT) || "null"); return v && v.key || ""; } catch (e) { return ""; } }
+  function remember(key) {
+    if (!key || !claim) return;
+    try { localStorage.setItem(SPOT, JSON.stringify({ key: key, first: claim.first, email: claim.email, percent: claim.percent, clientNo: claim.clientNo, detailsDone: !!claim.detailsDone })); } catch (e) {}
+  }
+  function restore() {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem(SPOT) || "null"); } catch (e) {}
+    if (!v || !v.key || !v.clientNo) return;
+    // show it straight away from this device, then check with the server
+    claim = { first: v.first, email: v.email, percent: v.percent, clientNo: v.clientNo, already: true, detailsDone: v.detailsDone, restored: true };
+    celebrate(true);
+    post("/api/public/reserve/status", { key: v.key }).then(function (x) {
+      if (x.ok && x.j.found) {
+        claim.percent = x.j.percent; claim.clientNo = x.j.clientNo; claim.detailsDone = x.j.detailsDone;
+        remember(v.key);
+      } else if (x.j && x.j.found === false) {
+        // released or removed: forget it and show the form again
+        try { localStorage.removeItem(SPOT); } catch (e) {}
+        location.reload();
+      }
+    }).catch(function () {});
+  }
+  function celebrate(instant) {
     card.style.height = card.offsetHeight + "px";
-    s1.classList.add("out");
-    wait(280).then(function () {
+    if (!instant) s1.classList.add("out"); else s1.hidden = true;
+    (instant ? Promise.resolve() : wait(280)).then(function () {
       s1.hidden = true; s2.hidden = false; s2.classList.add("in");
       document.getElementById("thread").hidden = true; document.getElementById("answer").hidden = true;
       s2.insertBefore(prog, s2.firstChild);
@@ -804,7 +833,7 @@
   // state: "done" (told Harper), "todo" (chose Later), "unknown" (no token)
   function finish(state) {
     var stage = document.querySelector(".stage");
-    stage.classList.add("party"); setTimeout(function () { stage.classList.remove("party"); }, 1500);
+    if (!claim.restored) { stage.classList.add("party"); setTimeout(function () { stage.classList.remove("party"); }, 1500); }
     setProg(state === "todo" ? 1 : 2, 0);
     var two = state === "done"
       ? '<li class="done"><span class="n">' + ICON.tick + "</span><div><b>Harper has your business details</b><span>Stone and Terry read them" + (details.website ? " and look over your website" : "") + ", so your AI team is ready on day one.</span></div></li>"
@@ -928,7 +957,7 @@
     var c = chats[who], persona = who;
     busy = true; rin.value = ""; rin.style.height = ""; c.t.me(q);
     var put = c.t.typing();
-    post("/api/public/ask", { visitorId: vid, message: q, persona: persona === "general" ? undefined : persona })
+    post("/api/public/ask", { visitorId: vid, message: q, persona: persona === "general" ? undefined : persona, spotKey: spotKey() || undefined })
       .then(function (x) { return put(md(x.j.reply || x.j.error || "I couldn't answer that just now. Try again in a moment?")); })
       .catch(function () { return put("I can't reach the team right now. Try again in a moment?"); })
       .then(function () { busy = false; });
@@ -938,6 +967,7 @@
   rin.addEventListener("input", function () { rin.style.height = "auto"; rin.style.height = Math.min(120, rin.scrollHeight + 2) + "px"; });
   // Only show the robot when the assistant is actually reachable.
   post("/api/public/ask", { visitorId: vid, message: "" }).then(function (x) { if (x.ok && R) R.show(); }).catch(function () {});
+  restore();
 })();
 </script>
 </body>
